@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android Java Data - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring</a>
+            <a href="mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="ai-overview.html" class="nav-link">AI</a>
+            <a href="../glossary/index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <h1>Data Storage in Android (Java)</h1>
+            <p class="glossary-meta">Difficulty: Intermediate | Estimated reading time: 20 minutes</p>
+
+            <h2>Storage Options Overview</h2>
+            <p>
+                Android provides multiple data persistence mechanisms, each suited for different use 
+                cases. Choosing the right storage solution is critical for app performance and user experience:
+            </p>
+            <table>
+                <tr>
+                    <th>Storage</th>
+                    <th>Best For</th>
+                    <th>Persists After Uninstall</th>
+                </tr>
+                <tr>
+                    <td><a href="../glossary/sharedpreferences.html" class="term-link">SharedPreferences</a></td>
+                    <td>Key-value settings</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td><a href="../glossary/sqlite.html" class="term-link">SQLite</a></td>
+                    <td>Structured relational data</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>Internal Storage</td>
+                    <td>Private files (images, documents)</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>External Storage</td>
+                    <td>Shared media files</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>Cloud (Firebase, etc.)</td>
+                    <td>Cross-device sync</td>
+                    <td>Yes</td>
+                </tr>
+            </table>
+
+            <h2>SharedPreferences</h2>
+            <p>
+                The simplest storage API for small key-value pairs like user settings, flags, and tokens:
+            </p>
+
+            <pre><code>public class SettingsManager {
+    
+    private static final String PREFS_NAME = "app_settings";
+    private static final String KEY_DARK_MODE = "dark_mode";
+    private static final String KEY_USERNAME = "username";
+    private static final String KEY_NOTIFICATIONS = "notifications_enabled";
+    
+    private final SharedPreferences prefs;
+    
+    public SettingsManager(Context context) {
+        this.prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+    }
+    
+    // Write data
+    public void setDarkMode(boolean enabled) {
+        prefs.edit()
+            .putBoolean(KEY_DARK_MODE, enabled)
+            .apply(); // apply() is async, commit() is synchronous
+    }
+    
+    public void setUsername(String username) {
+        prefs.edit()
+            .putString(KEY_USERNAME, username)
+            .apply();
+    }
+    
+    // Read data
+    public boolean isDarkMode() {
+        return prefs.getBoolean(KEY_DARK_MODE, false);
+    }
+    
+    public String getUsername() {
+        return prefs.getString(KEY_USERNAME, null);
+    }
+    
+    // Listen for changes
+    public void registerListener(SharedPreferences.OnSharedPreferenceChangeListener listener) {
+        prefs.registerOnSharedPreferenceChangeListener(listener);
+    }
+}</code></pre>
+
+            <div class="info-box warning">
+                <strong>Security Warning:</strong> Never store sensitive data (passwords, tokens) in 
+                SharedPreferences without encryption. Use <code>EncryptedSharedPreferences</code> from 
+                AndroidX Security library:
+                <pre><code>MasterKey masterKey = new MasterKey.Builder(context)
+    .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
+    .build();
+
+SharedPreferences encryptedPrefs = EncryptedSharedPreferences.create(
+    context,
+    "secret_prefs",
+    masterKey,
+    EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+    EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+);</code></pre>
+            </div>
+
+            <h2>SQLite Database</h2>
+            <p>
+                <a href="../glossary/sqlite.html" class="term-link">SQLite</a> is the built-in 
+                relational database for structured data. Use <code>SQLiteOpenHelper</code> to manage 
+                schema creation and migrations:
+            </p>
+
+            <pre><code>public class AppDatabase extends SQLiteOpenHelper {
+    
+    private static final String DATABASE_NAME = "app.db";
+    private static final int DATABASE_VERSION = 2; // Increment on schema change
+    
+    public AppDatabase(Context context) {
+        super(context, DATABASE_NAME, null, DATABASE_VERSION);
+    }
+    
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE tasks (" +
+            "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+            "title TEXT NOT NULL," +
+            "description TEXT," +
+            "priority INTEGER DEFAULT 0," +
+            "completed INTEGER DEFAULT 0," +
+            "created_at INTEGER" +
+            ")");
+        
+        db.execSQL("CREATE INDEX idx_tasks_completed ON tasks(completed)");
+    }
+    
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE tasks ADD COLUMN due_date INTEGER");
+        }
+        // Add more migrations as versions increase
+    }
+    
+    // CRUD Operations
+    public long insertTask(Task task) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("title", task.getTitle());
+        values.put("description", task.getDescription());
+        values.put("priority", task.getPriority());
+        values.put("created_at", System.currentTimeMillis());
+        
+        return db.insert("tasks", null, values);
+    }
+    
+    public List&lt;Task&gt; getPendingTasks() {
+        List&lt;Task&gt; tasks = new ArrayList&lt;&gt;();
+        SQLiteDatabase db = getReadableDatabase();
+        
+        Cursor cursor = db.query("tasks", null,
+            "completed = ?", new String[]{"0"},
+            null, null, "priority DESC, created_at DESC");
+        
+        while (cursor.moveToNext()) {
+            tasks.add(new Task(
+                cursor.getLong(cursor.getColumnIndexOrThrow("id")),
+                cursor.getString(cursor.getColumnIndexOrThrow("title")),
+                cursor.getString(cursor.getColumnIndexOrThrow("description")),
+                cursor.getInt(cursor.getColumnIndexOrThrow("priority"))
+            ));
+        }
+        cursor.close();
+        return tasks;
+    }
+    
+    public int updateTaskCompletion(long taskId, boolean completed) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("completed", completed ? 1 : 0);
+        return db.update("tasks", values, "id = ?", new String[]{String.valueOf(taskId)});
+    }
+    
+    public int deleteTask(long taskId) {
+        SQLiteDatabase db = getWritableDatabase();
+        return db.delete("tasks", "id = ?", new String[]{String.valueOf(taskId)});
+    }
+}</code></pre>
+
+            <h2>Networking with HttpURLConnection</h2>
+            <p>
+                Android requires network operations on background threads. Here's a complete pattern 
+                using AsyncTask (legacy but widely used) and modern alternatives:
+            </p>
+
+            <pre><code>// Modern approach: ExecutorService + Handler
+public class NetworkManager {
+    
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    
+    public void fetchUsers(NetworkCallback&lt;List&lt;User&gt;&gt; callback) {
+        executor.execute(() -> {
+            try {
+                URL url = new URL("https://api.example.com/users");
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("GET");
+                conn.setRequestProperty("Accept", "application/json");
+                conn.setConnectTimeout(10000);
+                conn.setReadTimeout(10000);
+                
+                int responseCode = conn.getResponseCode();
+                if (responseCode == HttpURLConnection.HTTP_OK) {
+                    BufferedReader reader = new BufferedReader(
+                        new InputStreamReader(conn.getInputStream()));
+                    StringBuilder response = new StringBuilder();
+                    String line;
+                    while ((line = reader.readLine()) != null) {
+                        response.append(line);
+                    }
+                    reader.close();
+                    
+                    // Parse JSON
+                    List&lt;User&gt; users = parseUsersJson(response.toString());
+                    mainHandler.post(() -> callback.onSuccess(users));
+                } else {
+                    mainHandler.post(() -> callback.onError(
+                        new IOException("HTTP " + responseCode)));
+                }
+                conn.disconnect();
+            } catch (Exception e) {
+                mainHandler.post(() -> callback.onError(e));
+            }
+        });
+    }
+    
+    private List&lt;User&gt; parseUsersJson(String json) throws JSONException {
+        List&lt;User&gt; users = new ArrayList&lt;&gt;();
+        JSONArray array = new JSONArray(json);
+        for (int i = 0; i < array.length(); i++) {
+            JSONObject obj = array.getJSONObject(i);
+            users.add(new User(
+                obj.getLong("id"),
+                obj.getString("name"),
+                obj.getString("email")
+            ));
+        }
+        return users;
+    }
+    
+    public interface NetworkCallback&lt;T&gt; {
+        void onSuccess(T result);
+        void onError(Exception e);
+    }
+}
+
+// Usage in Activity
+networkManager.fetchUsers(new NetworkManager.NetworkCallback&lt;List&lt;User&gt;&gt;() {
+    @Override
+    public void onSuccess(List&lt;User&gt; users) {
+        adapter.setUsers(users);
+        progressBar.setVisibility(View.GONE);
+    }
+    
+    @Override
+    public void onError(Exception e) {
+        Toast.makeText(MainActivity.this, 
+            "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        progressBar.setVisibility(View.GONE);
+    }
+});</code></pre>
+
+            <h2>Content Providers</h2>
+            <p>
+                Content Providers enable secure data sharing between apps and provide a consistent 
+                CRUD interface using URIs:
+            </p>
+
+            <pre><code>public class TaskProvider extends ContentProvider {
+    
+    public static final String AUTHORITY = "com.example.provider";
+    public static final Uri CONTENT_URI = Uri.parse("content://" + AUTHORITY + "/tasks");
+    
+    private static final int TASKS = 1;
+    private static final int TASK_ID = 2;
+    
+    private static final UriMatcher matcher = new UriMatcher(UriMatcher.NO_MATCH);
+    static {
+        matcher.addURI(AUTHORITY, "tasks", TASKS);
+        matcher.addURI(AUTHORITY, "tasks/#", TASK_ID);
+    }
+    
+    private AppDatabase db;
+    
+    @Override
+    public boolean onCreate() {
+        db = new AppDatabase(getContext());
+        return true;
+    }
+    
+    @Override
+    public Cursor query(Uri uri, String[] projection, String selection,
+                        String[] selectionArgs, String sortOrder) {
+        SQLiteDatabase database = db.getReadableDatabase();
+        Cursor cursor;
+        
+        switch (matcher.match(uri)) {
+            case TASKS:
+                cursor = database.query("tasks", projection, selection,
+                    selectionArgs, null, null, sortOrder);
+                break;
+            case TASK_ID:
+                cursor = database.query("tasks", projection, "id = ?",
+                    new String[]{uri.getLastPathSegment()}, null, null, sortOrder);
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown URI: " + uri);
+        }
+        
+        cursor.setNotificationUri(getContext().getContentResolver(), uri);
+        return cursor;
+    }
+    
+    @Override
+    public Uri insert(Uri uri, ContentValues values) {
+        // Implementation omitted for brevity
+        return null;
+    }
+    
+    @Override
+    public String getType(Uri uri) {
+        switch (matcher.match(uri)) {
+            case TASKS: return "vnd.android.cursor.dir/vnd.example.tasks";
+            case TASK_ID: return "vnd.android.cursor.item/vnd.example.tasks";
+            default: throw new IllegalArgumentException("Unknown URI: " + uri);
+        }
+    }
+    
+    // delete() and update() implementations omitted
+}</code></pre>
+
+            <h2>Modern Data Architecture</h2>
+            <p>
+                For production apps, consider these modern Android architecture components:
+            </p>
+            <ul>
+                <li><strong>ViewModel:</strong> Survives configuration changes, separates UI logic</li>
+                <li><strong>LiveData:</strong> Observable data holder with lifecycle awareness</li>
+                <li><strong>Room:</strong> Abstraction layer over SQLite with compile-time SQL validation</li>
+                <li><strong>WorkManager:</strong> Deferred, guaranteed background work</li>
+                <li><strong>DataStore:</strong> Modern replacement for SharedPreferences (Kotlin coroutines-based)</li>
+            </ul>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> For new projects, migrate from raw SQLite to 
+                <a href="../glossary/room.html">Room</a> (or use it from the start in Kotlin projects). 
+                Room eliminates boilerplate, provides compile-time SQL validation, and integrates 
+                seamlessly with LiveData and coroutines.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/sharedpreferences.html">SharedPreferences</a></li>
+                    <li><a href="../glossary/sqlite.html">SQLite</a></li>
+                    <li><a href="../glossary/room.html">Room</a></li>
+                    <li><a href="../glossary/json.html">JSON</a></li>
+                    <li><a href="../glossary/rest-api.html">REST API</a></li>
+                    <li><a href="android-java-overview.html">Android Java Overview</a></li>
+                    <li><a href="android-java-ui.html">Android Java UI</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

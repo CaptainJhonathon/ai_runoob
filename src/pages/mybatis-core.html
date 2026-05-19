@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyBatis Core - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring</a>
+            <a href="mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="ai-overview.html" class="nav-link">AI</a>
+            <a href="../glossary/index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="../index.html#java-ecosystem">Java Ecosystem</a> / MyBatis Core
+            </nav>
+
+            <h1>MyBatis Core Concepts</h1>
+            <p class="glossary-meta">Difficulty: Intermediate | Estimated reading time: 20 minutes</p>
+
+            <h2>Configuration</h2>
+            <p>
+                MyBatis can be configured via XML or Java-based configuration. The XML approach is 
+                more common and provides clear separation of concerns.
+            </p>
+
+            <h3>XML Configuration (mybatis-config.xml)</h3>
+            <pre><code>&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE configuration
+  PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-config.dtd"&gt;
+&lt;configuration&gt;
+    &lt;properties resource="db.properties"/&gt;
+    
+    &lt;settings&gt;
+        &lt;setting name="cacheEnabled" value="true"/&gt;
+        &lt;setting name="lazyLoadingEnabled" value="true"/&gt;
+        &lt;setting name="mapUnderscoreToCamelCase" value="true"/&gt;
+    &lt;/settings&gt;
+    
+    &lt;typeAliases&gt;
+        &lt;package name="com.example.domain"/&gt;
+    &lt;/typeAliases&gt;
+    
+    &lt;environments default="development"&gt;
+        &lt;environment id="development"&gt;
+            &lt;transactionManager type="JDBC"/&gt;
+            &lt;dataSource type="POOLED"&gt;
+                &lt;property name="driver" value="${jdbc.driver}"/&gt;
+                &lt;property name="url" value="${jdbc.url}"/&gt;
+                &lt;property name="username" value="${jdbc.username}"/&gt;
+                &lt;property name="password" value="${jdbc.password}"/&gt;
+            &lt;/dataSource&gt;
+        &lt;/environment&gt;
+    &lt;/environments&gt;
+    
+    &lt;mappers&gt;
+        &lt;mapper resource="mappers/UserMapper.xml"/&gt;
+        &lt;mapper class="com.example.mappers.OrderMapper"/&gt;
+    &lt;/mappers&gt;
+&lt;/configuration&gt;</code></pre>
+
+            <h2>Mapper XML</h2>
+            <p>
+                XML mappers separate SQL from Java code. This is the traditional and most powerful 
+                way to define <a href="../glossary/sql-mapping.html" class="term-link">SQL mappings</a> 
+                in MyBatis.
+            </p>
+
+            <pre><code>&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd"&gt;
+
+&lt;mapper namespace="com.example.mappers.UserMapper"&gt;
+    
+    &lt;resultMap id="userResultMap" type="User"&gt;
+        &lt;id property="id" column="user_id"/&gt;
+        &lt;result property="username" column="user_name"/&gt;
+        &lt;result property="email" column="user_email"/&gt;
+        &lt;result property="createdAt" column="created_at"/&gt;
+        &lt;association property="department" javaType="Department"&gt;
+            &lt;id property="id" column="dept_id"/&gt;
+            &lt;result property="name" column="dept_name"/&gt;
+        &lt;/association&gt;
+        &lt;collection property="roles" ofType="Role"&gt;
+            &lt;id property="id" column="role_id"/&gt;
+            &lt;result property="name" column="role_name"/&gt;
+        &lt;/collection&gt;
+    &lt;/resultMap&gt;
+    
+    &lt;select id="findById" resultMap="userResultMap"&gt;
+        SELECT 
+            u.id as user_id,
+            u.username as user_name,
+            u.email as user_email,
+            u.created_at,
+            d.id as dept_id,
+            d.name as dept_name,
+            r.id as role_id,
+            r.name as role_name
+        FROM users u
+        LEFT JOIN departments d ON u.dept_id = d.id
+        LEFT JOIN user_roles ur ON u.id = ur.user_id
+        LEFT JOIN roles r ON ur.role_id = r.id
+        WHERE u.id = #{id}
+    &lt;/select&gt;
+    
+    &lt;insert id="insert" useGeneratedKeys="true" keyProperty="id"&gt;
+        INSERT INTO users (username, email, dept_id, created_at)
+        VALUES (#{username}, #{email}, #{department.id}, NOW())
+    &lt;/insert&gt;
+    
+    &lt;update id="update"&gt;
+        UPDATE users
+        SET username = #{username},
+            email = #{email},
+            dept_id = #{department.id}
+        WHERE id = #{id}
+    &lt;/update&gt;
+    
+    &lt;delete id="delete"&gt;
+        DELETE FROM users WHERE id = #{id}
+    &lt;/delete&gt;
+    
+&lt;/mapper&gt;</code></pre>
+
+            <h2>Dynamic SQL</h2>
+            <p>
+                MyBatis's <a href="../glossary/dynamic-sql.html" class="term-link">dynamic SQL</a> 
+                elements eliminate string concatenation and make conditional queries clean:
+            </p>
+
+            <pre><code>&lt;select id="searchUsers" resultType="User"&gt;
+    SELECT * FROM users
+    &lt;where&gt;
+        &lt;if test="username != null"&gt;
+            AND username LIKE CONCAT('%', #{username}, '%')
+        &lt;/if&gt;
+        &lt;if test="email != null"&gt;
+            AND email = #{email}
+        &lt;/if&gt;
+        &lt;if test="status != null"&gt;
+            AND status = #{status}
+        &lt;/if&gt;
+        &lt;if test="roleIds != null and roleIds.size() > 0"&gt;
+            AND id IN (
+                SELECT user_id FROM user_roles
+                WHERE role_id IN
+                &lt;foreach item="roleId" index="index" collection="roleIds"
+                         open="(" separator="," close=")"&gt;
+                    #{roleId}
+                &lt;/foreach&gt;
+            )
+        &lt;/if&gt;
+    &lt;/where&gt;
+    ORDER BY created_at DESC
+    &lt;if test="limit != null"&gt;
+        LIMIT #{limit} OFFSET #{offset}
+    &lt;/if&gt;
+&lt;/select&gt;</code></pre>
+
+            <h3>Dynamic SQL Elements</h3>
+            <table>
+                <tr>
+                    <th>Element</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;if&gt;</code></td>
+                    <td>Conditional inclusion</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;choose&gt;/&lt;when&gt;/&lt;otherwise&gt;</code></td>
+                    <td>Switch-like conditional</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;where&gt;</code></td>
+                    <td>Smart WHERE clause (handles AND/OR)</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;set&gt;</code></td>
+                    <td>Smart SET clause for UPDATE</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;foreach&gt;</code></td>
+                    <td>Iterate over collections</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;trim&gt;</code></td>
+                    <td>Custom prefix/suffix trimming</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;bind&gt;</code></td>
+                    <td>Create variables for reuse</td>
+                </tr>
+            </table>
+
+            <h2>Annotation-Based Mappers</h2>
+            <p>
+                For simpler queries, annotations reduce XML verbosity:
+            </p>
+
+            <pre><code>public interface UserMapper {
+    
+    @Select("SELECT * FROM users WHERE id = #{id}")
+    @Results(id = "userMap", value = {
+        @Result(property = "id", column = "user_id"),
+        @Result(property = "department", column = "dept_id",
+                one = @One(select = "com.example.mappers.DeptMapper.findById"))
+    })
+    User findById(Long id);
+    
+    @Insert("INSERT INTO users(username, email) VALUES(#{username}, #{email})")
+    @Options(useGeneratedKeys = true, keyProperty = "id")
+    int insert(User user);
+    
+    @UpdateProvider(type = UserSqlProvider.class, method = "updateSql")
+    int update(User user);
+    
+    @Delete("DELETE FROM users WHERE id = #{id}")
+    int delete(Long id);
+    
+    @Select("SELECT * FROM users")
+    List&lt;User&gt; findAll();
+}
+
+// Provider class for complex dynamic SQL
+public class UserSqlProvider {
+    public String updateSql(User user) {
+        return new SQL() {{
+            UPDATE("users");
+            if (user.getUsername() != null) SET("username = #{username}");
+            if (user.getEmail() != null) SET("email = #{email}");
+            WHERE("id = #{id}");
+        }}.toString();
+    }
+}</code></pre>
+
+            <h2>Result Mapping Strategies</h2>
+            <p>
+                MyBatis provides multiple ways to map query results to objects, from automatic 
+                to highly customized <a href="../glossary/result-map.html" class="term-link">result maps</a>:
+            </p>
+
+            <pre><code>// 1. Automatic mapping (column names match property names)
+@Select("SELECT id, username, email FROM users")
+List&lt;User&gt; findAllAuto();
+
+// 2. Alias-based mapping
+@Select("SELECT id, user_name as username, user_email as email FROM users")
+List&lt;User&gt; findAllAlias();
+
+// 3. ResultMap reference
+@Select("SELECT * FROM users WHERE id = #{id}")
+@ResultMap("userResultMap")
+User findByIdMapped(Long id);
+
+// 4. Nested results (single query with joins)
+&lt;resultMap id="userWithOrders" type="User"&gt;
+    &lt;id property="id" column="user_id"/&gt;
+    &lt;result property="username" column="username"/&gt;
+    &lt;collection property="orders" ofType="Order" resultMap="orderMap"/&gt;
+&lt;/resultMap&gt;
+
+// 5. Nested selects (N+1, use with caution)
+&lt;resultMap id="userLazy" type="User"&gt;
+    &lt;id property="id" column="id"/&gt;
+    &lt;collection property="orders" column="id" 
+                select="com.example.OrderMapper.findByUserId"
+                fetchType="lazy"/&gt;
+&lt;/resultMap&gt;</code></pre>
+
+            <div class="info-box warning">
+                <strong>Performance Warning:</strong> Nested selects with <code>fetchType="lazy"</code> 
+                can cause N+1 query problems. For collections that are always needed, prefer nested 
+                results (single query with JOINs) or use aggressive loading.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/sql-mapping.html">SQL Mapping</a></li>
+                    <li><a href="../glossary/dynamic-sql.html">Dynamic SQL</a></li>
+                    <li><a href="../glossary/result-map.html">Result Map</a></li>
+                    <li><a href="../glossary/sql-session.html">SqlSession</a></li>
+                    <li><a href="../glossary/mapper-interface.html">Mapper Interface</a></li>
+                    <li><a href="../glossary/type-handler.html">Type Handler</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

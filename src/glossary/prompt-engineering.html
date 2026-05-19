@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Engineering - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Prompt Engineering
+            </nav>
+
+            <h1>Prompt Engineering</h1>
+            <p class="glossary-meta">Category: AI Application | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>Prompt Engineering</strong> is the art and science of writing instructions (prompts)
+                that get the best possible results from AI language models like ChatGPT. Since these models
+                are trained to predict the next word, the way you phrase your request dramatically affects
+                the quality of the response.
+            </p>
+            <p>
+                There are several key techniques:
+            </p>
+            <ul>
+                <li><strong>Zero-shot prompting:</strong> Ask the model to do something it has never been explicitly trained for, with no examples. Like asking "Translate 'hello' to French" without showing any translation examples.</li>
+                <li><strong>Few-shot prompting:</strong> Give the model a few examples of the task before asking it to perform on a new input. This helps the model understand the pattern.</li>
+                <li><strong>Chain-of-thought:</strong> Encourage the model to think step-by-step before giving the final answer. This dramatically improves reasoning on math and logic problems.</li>
+                <li><strong>System prompts:</strong> Set the overall behavior and constraints for the model, like "You are a helpful coding assistant. Be concise."</li>
+            </ul>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're asking a very smart but literal-minded assistant to help you. If you say
+                "fix this paragraph," they might rewrite it completely in a style you don't like. But if
+                you say "fix the grammar and spelling in this paragraph while keeping the tone casual and
+                friendly," you get exactly what you want.
+            </p>
+            <p>
+                <strong>Zero-shot</strong> is like asking a polyglot to translate a sentence in a language
+                they've never studied — surprisingly, they might succeed because of patterns learned from
+                other languages.
+            </p>
+            <p>
+                <strong>Few-shot</strong> is like showing a new employee three examples of how you format
+                reports, then asking them to format the fourth. They pick up the pattern from the examples.
+            </p>
+            <p>
+                <strong>Chain-of-thought</strong> is like asking a math student to "show their work" instead
+                of just writing the answer. When they explain each step, they're less likely to make careless
+                errors, and you can verify their reasoning.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Prompt engineering is the practice of designing inputs to language models to elicit desired
+                behaviors without modifying model parameters. It exploits the in-context learning capability
+                of large language models — the emergent ability to perform tasks from examples embedded in
+                the prompt context.
+            </p>
+
+            <h3>Zero-Shot Prompting</h3>
+            <p>
+                In zero-shot settings, the model receives only a task description with no examples:
+                <em>P<sub>zero</sub> = [instruction] + [input]</em>. LLMs perform zero-shot tasks through
+                knowledge acquired during pre-training. Performance correlates with model scale — larger
+                models exhibit stronger zero-shot capabilities (Brown et al., 2020).
+            </p>
+
+            <h3>Few-Shot Prompting</h3>
+            <p>
+                Few-shot prompts provide <em>k</em> examples of input-output pairs:
+            </p>
+            <p style="text-align: center;">
+                <em>P<sub>few</sub> = [instruction] + (x<sub>1</sub>, y<sub>1</sub>) + ... + (x<sub>k</sub>, y<sub>k</sub>) + [x<sub>test</sub>]</em>
+            </p>
+            <p>
+                The model learns the task format and mapping from these examples. Research shows that
+                performance improves with more examples up to the context window limit, with diminishing
+                returns typically after 8-32 examples.
+            </p>
+
+            <h3>Chain-of-Thought (CoT)</h3>
+            <p>
+                CoT prompting appends "Let's think step by step" or provides reasoning traces as examples:
+            </p>
+            <p style="text-align: center;">
+                <em>P<sub>cot</sub> = [instruction] + (x<sub>1</sub>, r<sub>1</sub>, y<sub>1</sub>) + ... + [x<sub>test</sub>]</em>
+            </p>
+            <p>
+                where <em>r<sub>i</sub></em> is the reasoning chain. Wei et al. (2022) showed CoT enables
+                LLMs to solve complex reasoning tasks (GSM8K math: 17.9% → 58.1% for PaLM 540B).
+                Variants include:
+            </p>
+            <ul>
+                <li><strong>Zero-shot CoT:</strong> Simply adding "Let's think step by step" to the prompt</li>
+                <li><strong>Self-consistency CoT:</strong> Generate multiple reasoning paths and vote on the answer</li>
+                <li><strong>Tree of Thoughts:</strong> Explore multiple reasoning branches and backtrack from dead ends</li>
+            </ul>
+
+            <h3>System Prompts and Role Prompting</h3>
+            <p>
+                System prompts set global behavior constraints that persist across the conversation:
+            </p>
+            <ul>
+                <li><strong>Role assignment:</strong> "You are an expert Python programmer" activates domain-specific knowledge</li>
+                <li><strong>Output formatting:</strong> "Respond in JSON with keys 'answer' and 'confidence'"</li>
+                <li><strong>Safety constraints:</strong> "Do not provide instructions for illegal activities"</li>
+                <li><strong>Temperature and style:</strong> "Be concise and technical" vs. "Explain like I'm five"</li>
+            </ul>
+
+            <h3>Advanced Techniques</h3>
+            <ul>
+                <li><strong>ReAct (Reasoning + Acting):</strong> Interleaves reasoning with tool use (search, calculator, API calls)</li>
+                <li><strong>Retrieval-Augmented Generation (RAG):</strong> Injects relevant documents into the prompt context</li>
+                <li><strong>Prompt Chaining:</strong> Breaking complex tasks into sequential sub-prompts</li>
+                <li><strong>Automatic Prompt Engineering (APE):</strong> Using LLMs to generate and optimize prompts</li>
+            </ul>
+
+            <pre><code># Prompt Engineering: OpenAI API Example with Structured Prompts
+
+# Note: This example uses the OpenAI API. Install with: pip install openai
+# Set your API key: export OPENAI_API_KEY="your-key-here"
+
+import os
+
+# Simulated API call for demonstration
+# In production, use: from openai import OpenAI
+
+def simulate_llm_response(prompt, system_prompt=""):
+    """Simulate LLM responses for demonstration purposes."""
+    # In real usage, this would be:
+    # client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+    # response = client.chat.completions.create(
+    #     model="gpt-4",
+    #     messages=[
+    #         {"role": "system", "content": system_prompt},
+    #         {"role": "user", "content": prompt}
+    #     ]
+    # )
+    # return response.choices[0].message.content
+
+    # Simulated responses for the tutorial
+    responses = {
+        "zero_shot": "The capital of France is Paris.",
+        "few_shot": "Bonjour",
+        "cot": """Let's solve this step by step:
+1. Roger starts with 5 tennis balls.
+2. He buys 2 cans, each with 3 balls: 2 × 3 = 6 balls.
+3. Total balls: 5 + 6 = 11.
+Answer: 11""",
+        "system": "def factorial(n):\n    if n &lt;= 1:\n        return 1\n    return n * factorial(n - 1)",
+    }
+    return responses.get(prompt, "[Simulated LLM response]")
+
+
+print("=" * 70)
+print("Prompt Engineering Techniques Demo")
+print("=" * 70)
+
+# ========== 1. Zero-Shot Prompting ==========
+print("\n--- 1. Zero-Shot Prompting ---")
+zero_shot_prompt = "What is the capital of France?"
+response = simulate_llm_response("zero_shot")
+print(f"Prompt: {zero_shot_prompt}")
+print(f"Response: {response}")
+print("No examples needed — the model knows this from pre-training!")
+
+
+# ========== 2. Few-Shot Prompting ==========
+print("\n--- 2. Few-Shot Prompting ---")
+few_shot_prompt = """Translate English to French:
+English: Hello
+French: Bonjour
+English: Thank you
+French: Merci
+English: Good morning
+French:"""
+response = simulate_llm_response("few_shot")
+print(f"Prompt:\n{few_shot_prompt}")
+print(f"Response: {response}")
+print("The model learns the translation pattern from just 2 examples!")
+
+
+# ========== 3. Chain-of-Thought Prompting ==========
+print("\n--- 3. Chain-of-Thought Prompting ---")
+cot_prompt = """Q: Roger has 5 tennis balls. He buys 2 more cans of tennis balls.
+Each can has 3 tennis balls. How many tennis balls does he have now?
+A: Let's think step by step."""
+response = simulate_llm_response("cot")
+print(f"Prompt:\n{cot_prompt}")
+print(f"Response:\n{response}")
+print("Step-by-step reasoning dramatically improves math accuracy!")
+
+
+# ========== 4. System Prompt ==========
+print("\n--- 4. System Prompt with Role Assignment ---")
+system_prompt = """You are an expert Python programmer.
+Write clean, well-documented code.
+Include type hints and docstrings."""
+
+user_prompt = "Write a function to calculate the factorial of a number."
+response = simulate_llm_response("system", system_prompt)
+print(f"System: {system_prompt}")
+print(f"User: {user_prompt}")
+print(f"Response:\n{response}")
+print("The system prompt sets the behavior and code style!")
+
+
+# ========== 5. Structured Output Prompting ==========
+print("\n--- 5. Structured Output Prompting ---")
+structured_prompt = """Analyze the sentiment of the following text.
+Respond ONLY in valid JSON format with this structure:
+{
+    "sentiment": "positive|negative|neutral",
+    "confidence": 0.0-1.0,
+    "key_phrases": ["phrase1", "phrase2"]
+}
+
+Text: "I absolutely love this product! It exceeded all my expectations."
+
+JSON:"""
+print(f"Prompt:\n{structured_prompt}")
+print("[Model would output valid JSON for downstream processing]")
+print("Structured outputs enable reliable integration with applications!")
+
+
+# ========== 6. Prompt Comparison ==========
+print("\n" + "=" * 70)
+print("Prompt Engineering Best Practices")
+print("=" * 70)
+best_practices = [
+    "Be specific and clear about what you want",
+    "Use delimiters (###, \"\"\") to separate instructions from context",
+    "Provide examples for complex or niche tasks (few-shot)",
+    "Ask the model to think step-by-step for reasoning tasks (CoT)",
+    "Specify output format when structure matters",
+    "Use system prompts to set persistent behavior",
+    "Iterate and refine prompts based on output quality",
+    "Keep prompts concise — context windows are limited",
+]
+for i, practice in enumerate(best_practices, 1):
+    print(f"{i}. {practice}")
+
+print("\n" + "=" * 70)
+print("Note: To run with a real LLM, install openai and set your API key:")
+print("  pip install openai")
+print("  export OPENAI_API_KEY='your-key'")
+print("=" * 70)</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="large-language-model.html">Large Language Model</a></li>
+                    <li><a href="transformer.html">Transformer</a></li>
+                    <li><a href="tokenization.html">Tokenization</a></li>
+                    <li><a href="few-shot-learning.html">Few-Shot Learning</a></li>
+                    <li><a href="retrieval-augmented-generation.html">Retrieval-Augmented Generation</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

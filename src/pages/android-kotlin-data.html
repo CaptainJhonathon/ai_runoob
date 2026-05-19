@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android Kotlin Data - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring</a>
+            <a href="mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="ai-overview.html" class="nav-link">AI</a>
+            <a href="../glossary/index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <h1>Data Layer in Android (Kotlin)</h1>
+            <p class="glossary-meta">Difficulty: Intermediate | Estimated reading time: 20 minutes</p>
+
+            <h2>Modern Android Data Architecture</h2>
+            <p>
+                Modern Android apps follow a layered architecture with clear separation of concerns. 
+                The data layer handles all data operations — local persistence, remote API calls, and 
+                caching — exposing clean APIs to the UI layer through repositories.
+            </p>
+            <pre><code>+------------------------------------------+
+|              UI Layer                      |
+|  (Activities, Fragments, Composables)      |
++--------------------+---------------------+
+|           ViewModel / Presenter            |
+|  (Business logic, state management)        |
++--------------------+---------------------+
+|           Repository                       |
+|  (Single source of truth, data coordination)|
++--------------------+---------------------+
+|     Local Data      |    Remote Data       |
+|  (Room, DataStore)  |  (Retrofit, Ktor)    |
++--------------------+---------------------+</code></pre>
+
+            <h2>Room Persistence Library</h2>
+            <p>
+                <a href="../glossary/room.html" class="term-link">Room</a> is Google's abstraction 
+                layer over SQLite. It provides compile-time SQL validation, reduces boilerplate, and 
+                integrates seamlessly with Kotlin coroutines and Flow:
+            </p>
+
+            <pre><code>// Entity
+@Entity(tableName = "tasks")
+data class Task(
+    @PrimaryKey(autoGenerate = true)
+    val id: Long = 0,
+    val title: String,
+    val description: String? = null,
+    val priority: Int = 0,
+    val completed: Boolean = false,
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+// DAO (Data Access Object)
+@Dao
+interface TaskDao {
+    
+    @Query("SELECT * FROM tasks ORDER BY priority DESC, createdAt DESC")
+    fun getAllTasks(): Flow&lt;List&lt;Task&gt;&gt;  // Reactive stream
+    
+    @Query("SELECT * FROM tasks WHERE completed = 0 ORDER BY priority DESC")
+    fun getPendingTasks(): Flow&lt;List&lt;Task&gt;&gt;
+    
+    @Query("SELECT * FROM tasks WHERE id = :taskId")
+    suspend fun getTaskById(taskId: Long): Task?
+    
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertTask(task: Task): Long
+    
+    @Insert
+    suspend fun insertTasks(tasks: List&lt;Task&gt;)
+    
+    @Update
+    suspend fun updateTask(task: Task)
+    
+    @Delete
+    suspend fun deleteTask(task: Task)
+    
+    @Query("DELETE FROM tasks WHERE completed = 1")
+    suspend fun deleteCompletedTasks()
+    
+    @Query("SELECT COUNT(*) FROM tasks WHERE completed = 0")
+    fun getPendingCount(): Flow&lt;Int&gt;
+}
+
+// Database
+@Database(entities = [Task::class], version = 2)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun taskDao(): TaskDao
+}
+
+// Repository
+class TaskRepository(private val taskDao: TaskDao) {
+    
+    val allTasks: Flow&lt;List&lt;Task&gt;&gt; = taskDao.getAllTasks()
+    val pendingTasks: Flow&lt;List&lt;Task&gt;&gt; = taskDao.getPendingTasks()
+    val pendingCount: Flow&lt;Int&gt; = taskDao.getPendingCount()
+    
+    suspend fun addTask(title: String, description: String? = null) {
+        taskDao.insertTask(Task(title = title, description = description))
+    }
+    
+    suspend fun toggleTask(task: Task) {
+        taskDao.updateTask(task.copy(completed = !task.completed))
+    }
+    
+    suspend fun deleteTask(task: Task) {
+        taskDao.deleteTask(task)
+    }
+}</code></pre>
+
+            <h2>Retrofit for Network Operations</h2>
+            <p>
+                <a href="../glossary/retrofit.html" class="term-link">Retrofit</a> is the standard 
+                HTTP client for Android. Combined with Kotlin coroutines and Moshi/Gson, it provides 
+                type-safe API consumption:
+            </p>
+
+            <pre><code>// API Interface
+interface TaskApiService {
+    
+    @GET("tasks")
+    suspend fun getTasks(): List&lt;TaskDto&gt;
+    
+    @GET("tasks/{id}")
+    suspend fun getTask(@Path("id") id: Long): TaskDto
+    
+    @POST("tasks")
+    suspend fun createTask(@Body task: CreateTaskRequest): TaskDto
+    
+    @PUT("tasks/{id}")
+    suspend fun updateTask(
+        @Path("id") id: Long,
+        @Body task: UpdateTaskRequest
+    ): TaskDto
+    
+    @DELETE("tasks/{id}")
+    suspend fun deleteTask(@Path("id") id: Long)
+}
+
+// DTOs (Data Transfer Objects)
+data class TaskDto(
+    val id: Long,
+    val title: String,
+    val description: String?,
+    val priority: Int,
+    val completed: Boolean,
+    val createdAt: String
+)
+
+// Retrofit setup
+object RetrofitClient {
+    
+    private val loggingInterceptor = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BODY
+    }
+    
+    private val client = OkHttpClient.Builder()
+        .addInterceptor(loggingInterceptor)
+        .addInterceptor { chain ->
+            val request = chain.request().newBuilder()
+                .addHeader("Authorization", "Bearer ${getToken()}")
+                .build()
+            chain.proceed(request)
+        }
+        .build()
+    
+    private val retrofit = Retrofit.Builder()
+        .baseUrl("https://api.example.com/")
+        .client(client)
+        .addConverterFactory(MoshiConverterFactory.create())
+        .build()
+    
+    val apiService: TaskApiService = retrofit.create(TaskApiService::class.java)
+}</code></pre>
+
+            <h2>Repository Pattern with Offline-First</h2>
+            <p>
+                A production repository coordinates local and remote data sources, implementing 
+                offline-first strategy:
+            </p>
+
+            <pre><code>class TaskRepository(
+    private val localDataSource: TaskDao,
+    private val remoteDataSource: TaskApiService,
+    private val networkMonitor: NetworkMonitor
+) {
+    // Offline-first: always emit local data first
+    fun getTasks(): Flow&lt;Result&lt;List&lt;Task&gt;&gt;&gt; = flow {
+        emit(Result.Loading)
+        
+        // Emit cached data immediately
+        localDataSource.getAllTasks().collect { localTasks ->
+            emit(Result.Success(localTasks))
+            
+            // Sync with remote if online
+            if (networkMonitor.isOnline) {
+                try {
+                    val remoteTasks = remoteDataSource.getTasks()
+                        .map { it.toEntity() }
+                    localDataSource.insertTasks(remoteTasks)
+                } catch (e: Exception) {
+                    emit(Result.Error(e.message ?: "Sync failed"))
+                }
+            }
+        }
+    }.catch { e ->
+        emit(Result.Error(e.message ?: "Unknown error"))
+    }
+    
+    suspend fun syncTasks() {
+        if (!networkMonitor.isOnline) return
+        
+        val remoteTasks = remoteDataSource.getTasks().map { it.toEntity() }
+        localDataSource.insertTasks(remoteTasks)
+    }
+    
+    suspend fun createTask(title: String, description: String?) {
+        val task = Task(title = title, description = description)
+        val localId = localDataSource.insertTask(task)
+        
+        if (networkMonitor.isOnline) {
+            try {
+                val remoteTask = remoteDataSource.createTask(
+                    CreateTaskRequest(title, description)
+                )
+                // Update with server-generated ID
+                localDataSource.updateTask(
+                    task.copy(id = remoteTask.id)
+                )
+            } catch (e: Exception) {
+                // Queue for later sync
+            }
+        }
+    }
+}
+
+// Result sealed class for UI state
+sealed class Result&lt;out T&gt; {
+    data class Success&lt;T&gt;(val data: T) : Result&lt;T&gt;()
+    data class Error(val message: String) : Result&lt;Nothing&gt;()
+    object Loading : Result&lt;Nothing&gt;()
+}</code></pre>
+
+            <h2>DataStore — Modern Preferences</h2>
+            <p>
+                DataStore replaces SharedPreferences with a type-safe, coroutine-based API:
+            </p>
+
+            <pre><code>class SettingsDataStore(private val context: Context) {
+    
+    private val dataStore: DataStore&lt;Preferences&gt; = context.dataStore
+    
+    companion object {
+        val DARK_MODE = booleanPreferencesKey("dark_mode")
+        val NOTIFICATIONS = booleanPreferencesKey("notifications")
+        val USER_NAME = stringPreferencesKey("user_name")
+        val LAST_SYNC = longPreferencesKey("last_sync")
+    }
+    
+    val darkMode: Flow&lt;Boolean&gt; = dataStore.data
+        .map { preferences -> preferences[DARK_MODE] ?: false }
+        .catch { emit(false) }
+    
+    val userName: Flow&lt;String&gt; = dataStore.data
+        .map { preferences -> preferences[USER_NAME] ?: "" }
+    
+    suspend fun setDarkMode(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[DARK_MODE] = enabled
+        }
+    }
+    
+    suspend fun setUserName(name: String) {
+        dataStore.edit { preferences ->
+            preferences[USER_NAME] = name
+        }
+    }
+    
+    suspend fun updateLastSync() {
+        dataStore.edit { preferences ->
+            preferences[LAST_SYNC] = System.currentTimeMillis()
+        }
+    }
+}
+
+// Proto DataStore for typed objects
+object UserSerializer : Serializer&lt;UserPreferences&gt; {
+    override val defaultValue: UserPreferences = UserPreferences.getDefaultInstance()
+    
+    override suspend fun readFrom(input: InputStream): UserPreferences {
+        return UserPreferences.parseFrom(input)
+    }
+    
+    override suspend fun writeTo(t: UserPreferences, output: OutputStream) {
+        t.writeTo(output)
+    }
+}</code></pre>
+
+            <h2>Complete ViewModel Example</h2>
+            <pre><code>class TaskViewModel(
+    private val repository: TaskRepository,
+    private val settings: SettingsDataStore
+) : ViewModel() {
+    
+    private val _uiState = MutableStateFlow(TaskUiState())
+    val uiState: StateFlow&lt;TaskUiState&gt; = _uiState.asStateFlow()
+    
+    val tasks: StateFlow&lt;List&lt;Task&gt;&gt; = repository.allTasks
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    
+    val pendingCount: StateFlow&lt;Int&gt; = repository.pendingCount
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+    
+    val isDarkMode: StateFlow&lt;Boolean&gt; = settings.darkMode
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+    
+    init {
+        loadTasks()
+    }
+    
+    private fun loadTasks() {
+        viewModelScope.launch {
+            repository.getTasks().collect { result ->
+                _uiState.update { current ->
+                    when (result) {
+                        is Result.Loading -> current.copy(isLoading = true)
+                        is Result.Success -> current.copy(
+                            isLoading = false,
+                            tasks = result.data
+                        )
+                        is Result.Error -> current.copy(
+                            isLoading = false,
+                            errorMessage = result.message
+                        )
+                    }
+                }
+            }
+        }
+    }
+    
+    fun addTask(title: String, description: String?) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+            try {
+                repository.createTask(title, description)
+            } catch (e: Exception) {
+                _uiState.update { it.copy(errorMessage = e.message) }
+            }
+        }
+    }
+    
+    fun toggleDarkMode(enabled: Boolean) {
+        viewModelScope.launch {
+            settings.setDarkMode(enabled)
+        }
+    }
+    
+    fun dismissError() {
+        _uiState.update { it.copy(errorMessage = null) }
+    }
+}
+
+data class TaskUiState(
+    val isLoading: Boolean = false,
+    val tasks: List&lt;Task&gt; = emptyList(),
+    val errorMessage: String? = null
+)</code></pre>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Use <code>stateIn()</code> to convert cold Flows 
+                into hot StateFlows in ViewModels. The <code>SharingStarted.WhileSubscribed(5000)</code> 
+                strategy keeps the upstream active for 5 seconds after the last subscriber disappears, 
+                preventing unnecessary restarts during configuration changes.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/room.html">Room</a></li>
+                    <li><a href="../glossary/retrofit.html">Retrofit</a></li>
+                    <li><a href="../glossary/viewmodel.html">ViewModel</a></li>
+                    <li><a href="../glossary/livedata.html">LiveData</a></li>
+                    <li><a href="../glossary/coroutine.html">Coroutines</a></li>
+                    <li><a href="../glossary/json.html">JSON</a></li>
+                    <li><a href="../glossary/rest-api.html">REST API</a></li>
+                    <li><a href="android-kotlin-overview.html">Android Kotlin Overview</a></li>
+                    <li><a href="android-kotlin-ui.html">Android Kotlin UI</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

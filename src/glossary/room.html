@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Room
+            </nav>
+
+            <h1>Room Persistence Library</h1>
+            <p class="glossary-meta">Category: Android Data | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                Room is Google's abstraction layer over SQLite for Android. It lets you work with a 
+                database using Java/Kotlin objects instead of raw SQL. Room validates your SQL at 
+                compile time, generates boilerplate code automatically, and integrates seamlessly with 
+                coroutines and LiveData.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine managing a library. Raw SQLite is like manually cataloging every book with 
+                index cards — powerful but tedious. Room is like having a digital library system where 
+                you scan the book's barcode (define an Entity), and the system automatically handles 
+                shelving, searching, and checkout tracking. You focus on using the library, not 
+                managing the catalog system.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Room consists of three main components:
+            </p>
+            <ul>
+                <li><strong>Entity:</strong> A table in the database (annotated data class)</li>
+                <li><strong>DAO:</strong> Data Access Object — methods to query the database</li>
+                <li><strong>Database:</strong> Holder class that ties entities and DAOs together</li>
+            </ul>
+
+            <h3>Room Components</h3>
+            <pre><code>// Entity
+@Entity(tableName = "tasks")
+data class Task(
+    @PrimaryKey(autoGenerate = true)
+    val id: Long = 0,
+    val title: String,
+    val description: String? = null,
+    val completed: Boolean = false,
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+// DAO
+@Dao
+interface TaskDao {
+    @Query("SELECT * FROM tasks ORDER BY createdAt DESC")
+    fun getAllTasks(): Flow&lt;List&lt;Task&gt;&gt;
+    
+    @Query("SELECT * FROM tasks WHERE id = :taskId")
+    suspend fun getTaskById(taskId: Long): Task?
+    
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertTask(task: Task): Long
+    
+    @Update
+    suspend fun updateTask(task: Task)
+    
+    @Delete
+    suspend fun deleteTask(task: Task)
+    
+    @Query("DELETE FROM tasks WHERE completed = 1")
+    suspend fun deleteCompletedTasks()
+}
+
+// Database
+@Database(entities = [Task::class], version = 2)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun taskDao(): TaskDao
+}</code></pre>
+
+            <h2>Room Migrations</h2>
+            <pre><code>val MIGRATION_1_2 = object : Migration(1, 2) {
+    override fun migrate(database: SupportSQLiteDatabase) {
+        database.execSQL("ALTER TABLE tasks ADD COLUMN priority INTEGER DEFAULT 0")
+    }
+}
+
+val db = Room.databaseBuilder(context, AppDatabase::class.java, "app.db")
+    .addMigrations(MIGRATION_1_2)
+    .build()</code></pre>
+
+            <h2>Room vs Raw SQLite</h2>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>SQLite</th>
+                    <th>Room</th>
+                </tr>
+                <tr>
+                    <td>Boilerplate</td>
+                    <td>Lots (Cursor, ContentValues)</td>
+                    <td>Minimal</td>
+                </tr>
+                <tr>
+                    <td>SQL Validation</td>
+                    <td>Runtime only</td>
+                    <td>Compile time</td>
+                </tr>
+                <tr>
+                    <td>Coroutines</td>
+                    <td>Manual</td>
+                    <td>Built-in (suspend functions)</td>
+                </tr>
+                <tr>
+                    <td>Reactive</td>
+                    <td>Manual</td>
+                    <td>Flow return types</td>
+                </tr>
+                <tr>
+                    <td>Migrations</td>
+                    <td>Manual</td>
+                    <td>Migration classes</td>
+                </tr>
+            </table>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="sqlite.html">SQLite</a></li>
+                    <li><a href="coroutine.html">Coroutines</a></li>
+                    <li><a href="livedata.html">LiveData</a></li>
+                    <li><a href="viewmodel.html">ViewModel</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

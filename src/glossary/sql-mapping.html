@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Mapping - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / SQL Mapping
+            </nav>
+
+            <h1>SQL Mapping</h1>
+            <p class="glossary-meta">Category: Data Access | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                SQL Mapping is the process of connecting SQL database queries to your programming code. 
+                Instead of writing raw JDBC code (which is verbose and repetitive), a SQL mapper lets 
+                you define SQL statements and automatically converts database rows into Java objects 
+                and vice versa.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're a translator at a conference. On one side, people speak "Database" 
+                (tables, rows, columns). On the other side, people speak "Java" (objects, classes, 
+                fields). Your job is to translate between these two languages seamlessly. A SQL mapper 
+                is like having an automatic translator device — you tell it what you want to say, 
+                and it handles the translation perfectly every time.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                SQL Mapping frameworks (like MyBatis, Hibernate, JPA) bridge the gap between relational 
+                databases and object-oriented programming. They handle:
+            </p>
+            <ul>
+                <li><strong>Result Mapping:</strong> Converting JDBC ResultSet rows to Java objects</li>
+                <li><strong>Parameter Mapping:</strong> Converting Java objects to SQL parameters</li>
+                <li><strong>SQL Execution:</strong> Running queries and managing connections</li>
+                <li><strong>Relationship Mapping:</strong> Handling one-to-many, many-to-one associations</li>
+            </ul>
+
+            <h3>Without SQL Mapper (Raw JDBC)</h3>
+            <pre><code>// Verbose, error-prone, lots of boilerplate
+public User findById(Long id) throws SQLException {
+    String sql = "SELECT * FROM users WHERE id = ?";
+    try (Connection conn = dataSource.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setLong(1, id);
+        ResultSet rs = ps.executeQuery();
+        if (rs.next()) {
+            User user = new User();
+            user.setId(rs.getLong("id"));
+            user.setName(rs.getString("name"));
+            user.setEmail(rs.getString("email"));
+            return user;
+        }
+        return null;
+    }
+}</code></pre>
+
+            <h3>With SQL Mapper (MyBatis)</h3>
+            <pre><code>// Clean, declarative, focused on business logic
+public interface UserMapper {
+    @Select("SELECT * FROM users WHERE id = #{id}")
+    User findById(Long id);
+}</code></pre>
+
+            <h2>Types of SQL Mapping</h2>
+            <table>
+                <tr>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td>Automatic</td>
+                    <td>Framework generates SQL for you</td>
+                    <td>Hibernate, Spring Data JPA</td>
+                </tr>
+                <tr>
+                    <td>Manual</td>
+                    <td>You write SQL, framework maps results</td>
+                    <td>MyBatis, Spring JDBC</td>
+                </tr>
+                <tr>
+                    <td>Hybrid</td>
+                    <td>Auto-generated with custom SQL override</td>
+                    <td>MyBatis-Plus, Spring Data JDBC</td>
+                </tr>
+            </table>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="orm.html">Object-Relational Mapping (ORM)</a></li>
+                    <li><a href="jpa.html">JPA (Java Persistence API)</a></li>
+                    <li><a href="hibernate.html">Hibernate</a></li>
+                    <li><a href="dao.html">Data Access Object (DAO)</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyBatis Advanced - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring</a>
+            <a href="mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="ai-overview.html" class="nav-link">AI</a>
+            <a href="../glossary/index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="../index.html#java-ecosystem">Java Ecosystem</a> / MyBatis Advanced
+            </nav>
+
+            <h1>MyBatis Advanced Features</h1>
+            <p class="glossary-meta">Difficulty: Advanced | Estimated reading time: 20 minutes</p>
+
+            <h2>Caching</h2>
+            <p>
+                MyBatis provides a two-level <a href="../glossary/mybatis-cache.html" class="term-link">caching</a> 
+                system that can significantly reduce database load. Understanding when and how to use 
+                each level is critical for production performance.
+            </p>
+
+            <h3>First-Level Cache (Local Cache)</h3>
+            <p>
+                Enabled by default. Caches results within a single <code>SqlSession</code>. When you 
+                execute the same query twice in the same session, the second execution returns cached 
+                results without hitting the database.
+            </p>
+            <pre><code>try (SqlSession session = factory.openSession()) {
+    UserMapper mapper = session.getMapper(UserMapper.class);
+    
+    // First query — hits database
+    User u1 = mapper.findById(1L);
+    
+    // Second query — returns cached result (same session)
+    User u2 = mapper.findById(1L);
+    
+    System.out.println(u1 == u2); // true — same object reference
+}</code></pre>
+
+            <h3>Second-Level Cache (Global Cache)</h3>
+            <p>
+                Shared across <code>SqlSession</code> instances. Must be explicitly enabled per mapper 
+                and requires a cache implementation.
+            </p>
+            <pre><code>// mybatis-config.xml
+&lt;settings&gt;
+    &lt;setting name="cacheEnabled" value="true"/&gt;
+&lt;/settings&gt;
+
+// Mapper XML
+&lt;mapper namespace="com.example.mappers.UserMapper"&gt;
+    &lt;cache eviction="LRU" flushInterval="60000" size="512" readOnly="true"/&gt;
+    
+    &lt;select id="findById" resultType="User" useCache="true"&gt;
+        SELECT * FROM users WHERE id = #{id}
+    &lt;/select&gt;
+    
+    &lt;insert id="insert" flushCache="true"&gt;
+        INSERT INTO users (username, email, created_at)
+        VALUES (#{username}, #{email}, NOW())
+    &lt;/insert&gt;
+&lt;/mapper&gt;
+
+// Or with annotations
+@CacheNamespace(eviction = LruCache.class, flushInterval = 60000)
+public interface UserMapper {
+    @Select("SELECT * FROM users WHERE id = #{id}")
+    User findById(Long id);
+
+    @Insert("INSERT INTO users (username, email) VALUES (#{username}, #{email})")
+    @Options(useGeneratedKeys = true, keyProperty = "id")
+    void insert(User user);
+}</code></pre>
+
+            <h3>Cache Configuration Options</h3>
+            <table>
+                <tr>
+                    <th>Attribute</th>
+                    <th>Description</th>
+                    <th>Default</th>
+                </tr>
+                <tr>
+                    <td><code>eviction</code></td>
+                    <td>Eviction policy: LRU, FIFO, SOFT, WEAK</td>
+                    <td>LRU</td>
+                </tr>
+                <tr>
+                    <td><code>flushInterval</code></td>
+                    <td>Auto-flush interval (ms)</td>
+                    <td>No auto-flush</td>
+                </tr>
+                <tr>
+                    <td><code>size</code></td>
+                    <td>Max cached entries</td>
+                    <td>1024</td>
+                </tr>
+                <tr>
+                    <td><code>readOnly</code></td>
+                    <td>True = shared references (faster); False = copies (safer)</td>
+                    <td>false</td>
+                </tr>
+                <tr>
+                    <td><code>blocking</code></td>
+                    <td>Prevents cache stampede</td>
+                    <td>false</td>
+                </tr>
+            </table>
+
+            <h2>Type Handlers</h2>
+            <p>
+                <a href="../glossary/type-handler.html" class="term-link">Type handlers</a> bridge 
+                the gap between Java types and JDBC types. MyBatis ships with handlers for common types, 
+                but you can create custom handlers for domain-specific conversions.
+            </p>
+
+            <pre><code>// Custom handler: JSON column ↔ Java object
+@MappedTypes(JsonData.class)
+@MappedJdbcTypes(JdbcType.VARCHAR)
+public class JsonTypeHandler extends BaseTypeHandler&lt;JsonData&gt; {
+    private static final ObjectMapper mapper = new ObjectMapper();
+    
+    @Override
+    public void setNonNullParameter(PreparedStatement ps, int i, 
+            JsonData parameter, JdbcType jdbcType) throws SQLException {
+        try {
+            ps.setString(i, mapper.writeValueAsString(parameter));
+        } catch (JsonProcessingException e) {
+            throw new SQLException("Failed to serialize JSON", e);
+        }
+    }
+    
+    @Override
+    public JsonData getNullableResult(ResultSet rs, String columnName) 
+            throws SQLException {
+        return parseJson(rs.getString(columnName));
+    }
+    
+    private JsonData parseJson(String json) {
+        if (json == null) return null;
+        try {
+            return mapper.readValue(json, JsonData.class);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException("Failed to parse JSON", e);
+        }
+    }
+    
+    // getNullableResult(ResultSet, int) and getNullableResult(CallableStatement, int)
+    // implementations omitted for brevity
+}
+
+// Register in mybatis-config.xml
+&lt;typeHandlers&gt;
+    &lt;typeHandler javaType="com.example.JsonData" 
+                 jdbcType="VARCHAR"
+                 handler="com.example.handlers.JsonTypeHandler"/&gt;
+&lt;/typeHandlers&gt;</code></pre>
+
+            <h2>Plugins (Interceptors)</h2>
+            <p>
+                MyBatis plugins let you intercept calls to core components (Executor, ParameterHandler, 
+                ResultSetHandler, StatementHandler) to add cross-cutting concerns like logging, 
+                performance monitoring, or pagination.
+            </p>
+
+            <pre><code>@Intercepts({
+    @Signature(type = Executor.class, method = "query",
+               args = {MappedStatement.class, Object.class, 
+                       RowBounds.class, ResultHandler.class})
+})
+public class QueryPerformancePlugin implements Interceptor {
+    
+    @Override
+    public Object intercept(Invocation invocation) throws Throwable {
+        MappedStatement ms = (MappedStatement) invocation.getArgs()[0];
+        String statementId = ms.getId();
+        
+        long start = System.currentTimeMillis();
+        try {
+            return invocation.proceed();
+        } finally {
+            long duration = System.currentTimeMillis() - start;
+            if (duration > 1000) {
+                System.err.println("SLOW QUERY [" + duration + "ms]: " + statementId);
+            }
+        }
+    }
+    
+    @Override
+    public Object plugin(Object target) {
+        return Plugin.wrap(target, this);
+    }
+    
+    @Override
+    public void setProperties(Properties properties) {}
+}
+
+// Register in configuration
+&lt;plugins&gt;
+    &lt;plugin interceptor="com.example.plugins.QueryPerformancePlugin"/&gt;
+&lt;/plugins&gt;</code></pre>
+
+            <h2>Batch Operations</h2>
+            <p>
+                For high-volume inserts/updates, MyBatis supports <a href="../glossary/batch-operation.html" class="term-link">batch execution</a> 
+                mode which groups statements and sends them to the database in batches:
+            </p>
+
+            <pre><code>// Batch insert example
+SqlSessionFactory factory = new SqlSessionFactoryBuilder()
+    .build(Resources.getResourceAsStream("mybatis-config.xml"));
+
+// Open session in BATCH mode
+try (SqlSession session = factory.openSession(ExecutorType.BATCH)) {
+    UserMapper mapper = session.getMapper(UserMapper.class);
+    
+    List&lt;User&gt; users = generateUsers(10000);
+    
+    for (int i = 0; i < users.size(); i++) {
+        mapper.insert(users.get(i));
+        
+        // Flush every 1000 statements to prevent memory issues
+        if (i > 0 && i % 1000 == 0) {
+            session.flushStatements();
+        }
+    }
+    
+    session.commit();
+}
+
+// Alternative: use foreach in XML for smaller batches
+&lt;insert id="batchInsert"&gt;
+    INSERT INTO users (username, email) VALUES
+    &lt;foreach collection="list" item="user" separator=","&gt;
+        (#{user.username}, #{user.email})
+    &lt;/foreach&gt;
+&lt;/insert&gt;</code></pre>
+
+            <h2>Stored Procedures</h2>
+            <pre><code>&lt;select id="callGetUserById" statementType="CALLABLE"&gt;
+    {CALL get_user_by_id(
+        #{id, mode=IN},
+        #{username, mode=OUT, jdbcType=VARCHAR},
+        #{email, mode=OUT, jdbcType=VARCHAR}
+    )}
+&lt;/select&gt;
+
+// Java call
+Map&lt;String, Object&gt; params = new HashMap&lt;&gt;();
+params.put("id", 1L);
+mapper.callGetUserById(params);
+String username = (String) params.get("username");
+String email = (String) params.get("email");</code></pre>
+
+            <h2>Discriminator (Polymorphic Mapping)</h2>
+            <p>
+                Map rows to different subclasses based on a column value:
+            </p>
+            <pre><code>&lt;resultMap id="vehicleResult" type="Vehicle"&gt;
+    &lt;id property="id" column="id"/&gt;
+    &lt;result property="manufacturer" column="manufacturer"/&gt;
+    
+    &lt;discriminator javaType="int" column="vehicle_type"&gt;
+        &lt;case value="1" resultType="Car"&gt;
+            &lt;result property="doorCount" column="door_count"/&gt;
+        &lt;/case&gt;
+        &lt;case value="2" resultType="Truck"&gt;
+            &lt;result property="payloadCapacity" column="payload_capacity"/&gt;
+        &lt;/case&gt;
+        &lt;case value="3" resultType="Motorcycle"&gt;
+            &lt;result property="hasSidecar" column="has_sidecar"/&gt;
+        &lt;/case&gt;
+    &lt;/discriminator&gt;
+&lt;/resultMap&gt;</code></pre>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> For production systems, consider using 
+                <a href="mybatis-spring-overview.html">MyBatis-Spring</a> with declarative 
+                transactions. Manual SqlSession management is error-prone and doesn't integrate 
+                with Spring's transaction propagation.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/mybatis-cache.html">MyBatis Cache</a></li>
+                    <li><a href="../glossary/type-handler.html">Type Handler</a></li>
+                    <li><a href="../glossary/batch-operation.html">Batch Operation</a></li>
+                    <li><a href="../glossary/sql-session.html">SqlSession</a></li>
+                    <li><a href="mybatis-spring-overview.html">MyBatis-Spring Integration</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

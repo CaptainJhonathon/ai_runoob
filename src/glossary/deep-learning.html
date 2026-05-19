@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Learning - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Deep Learning
+            </nav>
+
+            <h1>Deep Learning</h1>
+            <p class="glossary-meta">Category: AI Core | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>Deep Learning</strong> is machine learning using neural networks with many layers —
+                hence "deep." While a simple neural network might have 1-2 hidden layers, deep networks can
+                have dozens or even hundreds of layers.
+            </p>
+            <p>
+                The magic of deep learning is <strong>feature hierarchy</strong>. Early layers learn simple
+                patterns (edges in images, individual letters in text), middle layers combine these into
+                complex features (shapes, words), and deep layers recognize high-level concepts (faces,
+                sentences, emotions). The network learns these features automatically from raw data, without
+                humans hand-crafting them.
+            </p>
+            <p>
+                <strong>End-to-end learning</strong> means the network goes directly from raw input (like
+                pixels) to final output (like "this is a cat") without intermediate manual steps.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine recognizing a face in a crowd. Your brain doesn't immediately see "John." Instead,
+                it processes the image in stages: first detecting edges and colors, then combining edges into
+                shapes like eyes and noses, then recognizing facial features, and finally matching the whole
+                face to your memory of John.
+            </p>
+            <p>
+                A deep neural network does the same thing. The first layer might detect light and dark pixels.
+                The next layer sees edges. Then corners and curves. Then eye shapes, mouth shapes. Finally,
+                a deep layer says "this combination of features matches a face I know." Each layer builds
+                on what the previous layer discovered — like a pyramid of understanding.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Deep Learning refers to neural networks with multiple hidden layers (typically ≥ 3) that learn
+                hierarchical representations of data. The depth enables the composition of features: layer <em>l</em>
+                learns features that are functions of features from layer <em>l-1</em>, creating increasingly
+                abstract representations.
+            </p>
+
+            <h3>Feature Hierarchy</h3>
+            <p>
+                In a deep convolutional network for image classification:
+            </p>
+            <ul>
+                <li><strong>Layer 1-2:</strong> Edge detectors (Gabor-like filters, oriented edges)</li>
+                <li><strong>Layer 3-4:</strong> Texture and pattern detectors (corners, simple shapes)</li>
+                <li><strong>Layer 5-6:</strong> Object part detectors (eyes, wheels, door handles)</li>
+                <li><strong>Layer 7+:</strong> Object and scene detectors (faces, cars, landscapes)</li>
+            </ul>
+            <p>
+                This emergent hierarchy arises naturally from gradient-based optimization — the network discovers
+                whatever feature decomposition minimizes the loss function.
+            </p>
+
+            <h3>End-to-End Learning</h3>
+            <p>
+                Traditional ML pipelines require manual feature engineering: domain experts design features,
+                then a classifier operates on those features. Deep learning replaces this with a single
+                differentiable function <em>f<sub>θ</sub>: X → Y</em> where all parameters <em>θ</em> are
+                learned jointly via backpropagation. This eliminates brittle hand-engineered components
+                and allows the model to optimize the entire pipeline for the end objective.
+            </p>
+
+            <h3>Key Architectural Innovations</h3>
+            <ul>
+                <li><strong>ReLU Activation:</strong> Mitigates vanishing gradients, enabling deeper networks</li>
+                <li><strong>Batch Normalization:</strong> Stabilizes training by normalizing layer inputs</li>
+                <li><strong>Residual Connections (ResNet):</strong> Skip connections allow gradients to flow through very deep networks (&gt;100 layers)</li>
+                <li><strong>Attention Mechanisms:</strong> Enable dynamic feature weighting (foundation of Transformers)</li>
+            </ul>
+
+            <h3>Computational Requirements</h3>
+            <p>
+                Deep learning's success is tightly coupled with GPU acceleration. Modern deep networks contain
+                millions to billions of parameters and require massive datasets. Training GPT-3 (175B parameters)
+                consumed an estimated 3.14 × 10<sup>23</sup> FLOPs.
+            </p>
+
+            <pre><code># Deep Learning: PyTorch nn.Module with 2 Hidden Layers
+
+import torch
+import torch.nn as nn
+import torch.optim as optim
+
+class DeepClassifier(nn.Module):
+    """A deep neural network with 2 hidden layers for classification."""
+
+    def __init__(self, input_size, hidden_size, num_classes):
+        super(DeepClassifier, self).__init__()
+
+        # Layer 1: input -> hidden
+        self.fc1 = nn.Linear(input_size, hidden_size)
+        self.bn1 = nn.BatchNorm1d(hidden_size)
+        self.relu1 = nn.ReLU()
+        self.dropout1 = nn.Dropout(0.3)
+
+        # Layer 2: hidden -> hidden (deeper!)
+        self.fc2 = nn.Linear(hidden_size, hidden_size)
+        self.bn2 = nn.BatchNorm1d(hidden_size)
+        self.relu2 = nn.ReLU()
+        self.dropout2 = nn.Dropout(0.3)
+
+        # Output layer: hidden -> classes
+        self.fc3 = nn.Linear(hidden_size, num_classes)
+
+    def forward(self, x):
+        # First hidden layer with batch norm, ReLU, and dropout
+        out = self.fc1(x)
+        out = self.bn1(out)
+        out = self.relu1(out)
+        out = self.dropout1(out)
+
+        # Second hidden layer (depth!)
+        out = self.fc2(out)
+        out = self.bn2(out)
+        out = self.relu2(out)
+        out = self.dropout2(out)
+
+        # Output (logits - no activation for CrossEntropyLoss)
+        out = self.fc3(out)
+        return out
+
+# Create model: 10 input features, 128 hidden units, 3 classes
+model = DeepClassifier(input_size=10, hidden_size=128, num_classes=3)
+
+# Print architecture
+print(model)
+print(f"\nTotal trainable parameters: {sum(p.numel() for p in model.parameters()):,}")
+
+# Example forward pass with dummy data
+batch_size = 4
+dummy_input = torch.randn(batch_size, 10)
+output = model(dummy_input)
+print(f"\nInput shape:  {dummy_input.shape}")
+print(f"Output shape: {output.shape}")  # [batch_size, num_classes]
+
+# Training setup
+criterion = nn.CrossEntropyLoss()
+optimizer = optim.Adam(model.parameters(), lr=0.001)
+
+# Dummy training step
+targets = torch.tensor([0, 2, 1, 0])  # class labels
+loss = criterion(output, targets)
+loss.backward()
+optimizer.step()
+
+print(f"Loss: {loss.item():.4f}")</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="neural-network.html">Neural Network</a></li>
+                    <li><a href="machine-learning.html">Machine Learning</a></li>
+                    <li><a href="convolutional-neural-network.html">Convolutional Neural Network</a></li>
+                    <li><a href="transformer.html">Transformer</a></li>
+                    <li><a href="backpropagation.html">Backpropagation</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

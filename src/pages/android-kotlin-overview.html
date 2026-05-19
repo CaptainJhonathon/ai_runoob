@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android Kotlin Overview - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring</a>
+            <a href="mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="android-kotlin-overview.html" class="nav-link active">Android Kotlin</a>
+            <a href="ai-overview.html" class="nav-link">AI</a>
+            <a href="../glossary/index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <h1>Android Development with Kotlin</h1>
+            <p class="glossary-meta">Difficulty: Beginner | Estimated reading time: 15 minutes</p>
+
+            <h2>Why Kotlin for Android?</h2>
+            <p>
+                In 2017, Google announced <strong>Kotlin</strong> as an officially supported language for 
+                Android development. By 2019, it became Google's preferred language. Kotlin addresses many 
+                of Java's pain points while maintaining full interoperability:
+            </p>
+            <ul>
+                <li><strong>Concise syntax:</strong> 40% fewer lines of code on average</li>
+                <li><strong><a href="../glossary/null-safety.html" class="term-link">Null safety</a>:</strong> Compile-time null checking eliminates NullPointerExceptions</li>
+                <li><strong>Extension functions:</strong> Add functionality to existing classes without inheritance</li>
+                <li><strong>Data classes:</strong> One-line class declarations for POJOs</li>
+                <li><strong><a href="../glossary/coroutine.html" class="term-link">Coroutines</a>:</strong> Lightweight concurrency without callback hell</li>
+                <li><strong>Smart casts:</strong> Automatic type casting after null checks</li>
+            </ul>
+
+            <h2>Kotlin vs Java for Android</h2>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Java</th>
+                    <th>Kotlin</th>
+                </tr>
+                <tr>
+                    <td>Null Safety</td>
+                    <td>Optional annotations</td>
+                    <td>Built into type system</td>
+                </tr>
+                <tr>
+                    <td>Boilerplate</td>
+                    <td>Getters, setters, equals, hashCode</td>
+                    <td>Auto-generated or unnecessary</td>
+                </tr>
+                <tr>
+                    <td>Singletons</td>
+                    <td>Complex patterns</td>
+                    <td><code>object</code> keyword</td>
+                </tr>
+                <tr>
+                    <td>Default Arguments</td>
+                    <td>Method overloading</td>
+                    <td>Native support</td>
+                </tr>
+                <tr>
+                    <td>Async Code</td>
+                    <td>Callbacks, RxJava</td>
+                    <td>Coroutines (suspending functions)</td>
+                </tr>
+                <tr>
+                    <td>Interoperability</td>
+                    <td>N/A</td>
+                    <td>100% with Java</td>
+                </tr>
+            </table>
+
+            <h2>Null Safety in Practice</h2>
+            <p>
+                <a href="../glossary/null-safety.html" class="term-link">Null safety</a> is Kotlin's 
+                most impactful feature for Android. The compiler distinguishes between nullable and 
+                non-nullable types:
+            </p>
+
+            <pre><code>// Kotlin null safety examples
+
+var name: String = "John"      // Non-nullable — can never be null
+var nickname: String? = null   // Nullable — can be null
+
+// Safe call operator ?.
+val length = nickname?.length   // Returns null if nickname is null
+
+// Elvis operator ?:
+val displayName = nickname ?: "Anonymous"  // Use default if null
+
+// Not-null assertion !! (avoid when possible)
+val forcedLength = nickname!!.length  // NPE if null — unsafe!
+
+// Safe cast
+val number = value as? Int ?: 0
+
+// In Android context
+class MainActivity : AppCompatActivity() {
+    
+    // lateinit for properties initialized in onCreate
+    private lateinit var recyclerView: RecyclerView
+    private var adapter: UserAdapter? = null  // Nullable
+    
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        
+        recyclerView = findViewById(R.id.recyclerView)  // Initialized here
+        
+        // Safe call with let
+        adapter?.let { 
+            recyclerView.adapter = it 
+        }
+        
+        // Or use apply for configuration
+        recyclerView.apply {
+            layoutManager = LinearLayoutManager(this@MainActivity)
+            setHasFixedSize(true)
+        }
+    }
+}</code></pre>
+
+            <h2>Data Classes</h2>
+            <p>
+                Data classes automatically generate equals(), hashCode(), toString(), copy(), and 
+                componentN() functions:
+            </p>
+
+            <pre><code>// Java: ~50 lines of boilerplate
+// Kotlin: 1 line
+data class User(
+    val id: Long,
+    val name: String,
+    val email: String,
+    val avatarUrl: String? = null  // Default value
+)
+
+// Usage
+val user = User(1, "John", "john@example.com")
+val updated = user.copy(name = "John Doe")  // Copy with modification
+val (id, name, email) = user  // Destructuring
+
+// In ViewHolder
+fun bind(user: User) {
+    binding.nameText.text = user.name
+    binding.emailText.text = user.email
+    user.avatarUrl?.let { url ->
+        Glide.with(binding.root).load(url).into(binding.avatarImage)
+    }
+}</code></pre>
+
+            <h2>Coroutines for Async Operations</h2>
+            <p>
+                <a href="../glossary/coroutine.html" class="term-link">Kotlin Coroutines</a> simplify 
+                asynchronous programming by allowing sequential-looking code that runs asynchronously:
+            </p>
+
+            <pre><code>class UserRepository(private val api: UserApiService) {
+    
+    // Suspending function — can be paused and resumed
+    suspend fun fetchUser(userId: Long): User = withContext(Dispatchers.IO) {
+        val response = api.getUser(userId)
+        if (response.isSuccessful) {
+            response.body() ?: throw IllegalStateException("Empty response")
+        } else {
+            throw HttpException(response)
+        }
+    }
+    
+    suspend fun fetchUsers(): List&lt;User&gt; = withContext(Dispatchers.IO) {
+        api.getUsers().body() ?: emptyList()
+    }
+    
+    // Concurrent execution
+    suspend fun fetchUserDetails(userId: Long): UserDetails = coroutineScope {
+        val userDeferred = async { fetchUser(userId) }
+        val ordersDeferred = async { fetchOrders(userId) }
+        
+        UserDetails(
+            user = userDeferred.await(),
+            orders = ordersDeferred.await()
+        )
+    }
+}
+
+// In ViewModel
+class UserViewModel(private val repository: UserRepository) : ViewModel() {
+    
+    private val _users = MutableLiveData&lt;List&lt;User&gt;&gt;()
+    val users: LiveData&lt;List&lt;User&gt;&gt; = _users
+    
+    private val _loading = MutableLiveData&lt;Boolean&gt;()
+    val loading: LiveData&lt;Boolean&gt; = _loading
+    
+    fun loadUsers() {
+        viewModelScope.launch {
+            _loading.value = true
+            try {
+                _users.value = repository.fetchUsers()
+            } catch (e: Exception) {
+                // Handle error
+            } finally {
+                _loading.value = false
+            }
+        }
+    }
+}</code></pre>
+
+            <h2>Kotlin Android Extensions</h2>
+            <p>
+                Modern Kotlin Android development uses ViewBinding instead of the deprecated 
+                Kotlin Android Extensions:
+            </p>
+
+            <pre><code>// build.gradle.kts
+android {
+    buildFeatures {
+        viewBinding = true
+    }
+}
+
+// Activity with ViewBinding
+class MainActivity : AppCompatActivity() {
+    
+    private lateinit var binding: ActivityMainBinding
+    
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        
+        // Type-safe view access — no findViewById!
+        binding.titleText.text = "Welcome"
+        binding.submitButton.setOnClickListener { 
+            handleSubmit() 
+        }
+        
+        // Scoped configuration
+        binding.recyclerView.apply {
+            layoutManager = LinearLayoutManager(this@MainActivity)
+            adapter = userAdapter
+            addItemDecoration(DividerItemDecoration(context, VERTICAL))
+        }
+    }
+}</code></pre>
+
+            <h2>Extension Functions</h2>
+            <p>
+                Add new functions to existing classes without inheritance or decorators:
+            </p>
+            <pre><code>// Extension function for Context
+fun Context.showToast(message: String, duration: Int = Toast.LENGTH_SHORT) {
+    Toast.makeText(this, message, duration).show()
+}
+
+// Extension for View visibility
+fun View.visible() { visibility = View.VISIBLE }
+fun View.gone() { visibility = View.GONE }
+fun View.invisible() { visibility = View.INVISIBLE }
+
+// Extension for String validation
+fun String?.isValidEmail(): Boolean {
+    return !this.isNullOrBlank() && 
+           Patterns.EMAIL_ADDRESS.matcher(this).matches()
+}
+
+// Usage
+context.showToast("Hello!")
+binding.progressBar.gone()
+if (emailInput.text.toString().isValidEmail()) {
+    submitForm()
+} else {
+    showError("Invalid email address")
+}</code></pre>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Use <code>viewModelScope</code> (or 
+                <code>lifecycleScope</code>) for coroutines tied to Android lifecycle. These scopes 
+                automatically cancel when the ViewModel/Activity is destroyed, preventing memory leaks 
+                and crashes from updating destroyed views.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/coroutine.html">Coroutines</a></li>
+                    <li><a href="../glossary/null-safety.html">Null Safety</a></li>
+                    <li><a href="../glossary/viewmodel.html">ViewModel</a></li>
+                    <li><a href="../glossary/livedata.html">LiveData</a></li>
+                    <li><a href="android-kotlin-ui.html">Android Kotlin UI</a></li>
+                    <li><a href="android-kotlin-data.html">Android Kotlin Data</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

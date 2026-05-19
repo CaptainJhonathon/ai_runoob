@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transformer - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Transformer
+            </nav>
+
+            <h1>Transformer</h1>
+            <p class="glossary-meta">Category: AI Core | Difficulty: Advanced</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                A <strong>Transformer</strong> is a type of neural network architecture that processes
+                entire sequences of data at once rather than one item at a time. It uses a mechanism
+                called <strong>attention</strong> to understand relationships between all parts of the
+                input simultaneously.
+            </p>
+            <p>
+                Transformers are the foundation of modern language models like GPT and BERT. Before
+                Transformers, models like RNNs read text word by word, which was slow and struggled
+                with long-distance relationships. Transformers can see the whole sentence at once.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine reading a complex legal contract. Instead of reading it sentence by sentence
+                and trying to remember everything, you spread all pages on a table and can instantly
+                see connections between any two clauses — even if they are 20 pages apart. The
+                Transformer does exactly this: it looks at every word in relation to every other word
+                at the same time.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Introduced in the 2017 paper "Attention Is All You Need" by Vaswani et al., the
+                Transformer architecture consists of an <strong>encoder</strong> and a <strong>decoder</strong>,
+                each built from stacked layers of two sub-layers:
+            </p>
+            <ul>
+                <li><strong>Multi-Head Self-Attention:</strong> Computes attention scores between all positions in parallel using multiple "heads" that learn different types of relationships</li>
+                <li><strong>Position-wise Feed-Forward Network:</strong> Applies the same fully-connected network independently to each position</li>
+            </ul>
+            <p>
+                Key innovations include:
+            </p>
+            <ul>
+                <li><strong>Self-Attention:</strong> Allows each position to attend to all positions in the same sequence</li>
+                <li><strong>Positional Encoding:</strong> Injects sequence order information since the model has no recurrent structure</li>
+                <li><strong>Layer Normalization &amp; Residual Connections:</strong> Stabilize training of very deep networks</li>
+            </ul>
+
+            <pre><code>import torch
+import torch.nn as nn
+import math
+
+class SelfAttention(nn.Module):
+    def __init__(self, embed_dim, num_heads):
+        super().__init__()
+        self.num_heads = num_heads
+        self.head_dim = embed_dim // num_heads
+        self.scale = self.head_dim ** -0.5
+
+        self.qkv = nn.Linear(embed_dim, embed_dim * 3)
+        self.out = nn.Linear(embed_dim, embed_dim)
+
+    def forward(self, x):
+        B, N, C = x.shape
+        qkv = self.qkv(x).reshape(B, N, 3, self.num_heads, self.head_dim)
+        qkv = qkv.permute(2, 0, 3, 1, 4)
+        q, k, v = qkv[0], qkv[1], qkv[2]
+
+        attn = (q @ k.transpose(-2, -1)) * self.scale
+        attn = attn.softmax(dim=-1)
+
+        x = (attn @ v).transpose(1, 2).reshape(B, N, C)
+        return self.out(x)
+
+# Example usage
+x = torch.randn(2, 10, 64)  # batch=2, seq_len=10, embed=64
+attn = SelfAttention(embed_dim=64, num_heads=4)
+output = attn(x)
+print(f"Output shape: {output.shape}")  # [2, 10, 64]</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="large-language-model.html">Large Language Model</a></li>
+                    <li><a href="neural-network.html">Neural Network</a></li>
+                    <li><a href="deep-learning.html">Deep Learning</a></li>
+                    <li><a href="embedding.html">Embedding</a></li>
+                    <li><a href="tokenization.html">Tokenization</a></li>
+                    <li><a href="../pages/ai-deep-learning.html">Deep Learning Tutorial</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

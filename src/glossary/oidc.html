@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenID Connect (OIDC) - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / OpenID Connect (OIDC)
+            </nav>
+
+            <h1>OpenID Connect (OIDC)</h1>
+            <p class="glossary-meta">Category: Authentication Protocol | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                OpenID Connect is an authentication layer built on top of <a href="oauth2.html">OAuth2</a>. 
+                While OAuth2 handles authorization ("what can this app do?"), OIDC handles authentication 
+                ("who is this user?"). It provides a standardized way for applications to verify a user's 
+                identity and obtain basic profile information.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine a conference where OAuth2 is like your ticket that grants access to different 
+                rooms (authorization). OIDC is like the badge you wear that shows your name, photo, 
+                and job title (identity information). The ticket gets you in, but the badge tells 
+                everyone who you are. OIDC adds identity to the access-granting capabilities of OAuth2.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                OIDC extends OAuth2 by adding an identity layer. When a client requests authentication, 
+                the identity provider returns an <strong>ID Token</strong> in addition to the access token.
+            </p>
+            <p>Key components:</p>
+            <ul>
+                <li><strong>ID Token:</strong> A JWT containing user identity claims (name, email, sub)</li>
+                <li><strong>UserInfo Endpoint:</strong> API to fetch additional user profile data</li>
+                <li><strong>Discovery Document:</strong> Standardized URL (<code>/.well-known/openid-configuration</code>) with provider metadata</li>
+                <li><strong>Scopes:</strong> <code>openid</code> (required), <code>profile</code>, <code>email</code>, <code>address</code>, <code>phone</code></li>
+            </ul>
+
+            <h3>OIDC ID Token (JWT) Structure</h3>
+            <pre><code>{
+  "header": {
+    "alg": "RS256",
+    "kid": "key-id-1"
+  },
+  "payload": {
+    "iss": "https://accounts.google.com",
+    "sub": "1234567890",
+    "aud": "my-client-id",
+    "exp": 1704067200,
+    "iat": 1704063600,
+    "name": "John Doe",
+    "email": "john@example.com",
+    "picture": "https://example.com/photo.jpg"
+  }
+}</code></pre>
+
+            <h3>Spring Security OIDC Configuration</h3>
+            <pre><code>@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+    
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/").permitAll()
+                .anyRequest().authenticated()
+            )
+            .oauth2Login(oauth2 -> oauth2
+                .userInfoEndpoint(userInfo -> userInfo
+                    .oidcUserService(this.oidcUserService())
+                )
+            );
+        return http.build();
+    }
+    
+    private OAuth2UserService&lt;OidcUserRequest, OidcUser&gt; oidcUserService() {
+        OidcUserService delegate = new OidcUserService();
+        return (userRequest) -> {
+            OidcUser oidcUser = delegate.loadUser(userRequest);
+            // Map OIDC claims to application roles
+            return oidcUser;
+        };
+    }
+}</code></pre>
+
+            <h2>OIDC vs OAuth2</h2>
+            <table>
+                <tr>
+                    <th>Aspect</th>
+                    <th>OAuth2</th>
+                    <th>OIDC</th>
+                </tr>
+                <tr>
+                    <td>Purpose</td>
+                    <td>Authorization (access)</td>
+                    <td>Authentication (identity)</td>
+                </tr>
+                <tr>
+                    <td>Token</td>
+                    <td>Access Token</td>
+                    <td>ID Token + Access Token</td>
+                </tr>
+                <tr>
+                    <td>User Info</td>
+                    <td>Not standardized</td>
+                    <td>Standardized claims</td>
+                </tr>
+                <tr>
+                    <td>Use Case</td>
+                    <td>API access</td>
+                    <td>"Sign in with..."</td>
+                </tr>
+            </table>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Always prefer OIDC over plain OAuth2 for user 
+                authentication. OIDC's standardized ID Token format and discovery mechanism make 
+                integration more reliable and secure than custom OAuth2 user info handling.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="oauth2.html">OAuth2</a></li>
+                    <li><a href="jwt.html">JSON Web Token (JWT)</a></li>
+                    <li><a href="authentication.html">Authentication</a></li>
+                    <li><a href="authorization.html">Authorization</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -17,21 +17,19 @@
     <nav class="main-nav">
         <div class="container">
             <a href="../index.html" class="nav-link">Home</a>
-            <a href="spring-overview.html" class="nav-link">Spring Overview</a>
-            <a href="spring-core.html" class="nav-link">Spring Core</a>
-            <a href="spring-boot.html" class="nav-link active">Spring Boot</a>
-            <a href="spring-data.html" class="nav-link">Spring Data</a>
-            <a href="spring-security.html" class="nav-link">Spring Security</a>
-            <a href="spring-web.html" class="nav-link">Spring Web/MVC</a>
+            <a href="spring-overview.html" class="nav-link">Spring</a>
+            <a href="mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="ai-overview.html" class="nav-link">AI</a>
+            <a href="../glossary/index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
         </div>
     </nav>
 
     <main class="container">
         <article class="tutorial-content">
-            <nav class="breadcrumb">
-                <a href="../index.html">Home</a> / Spring Boot
-            </nav>
-
             <h1>Spring Boot: Rapid Application Development</h1>
             <p class="glossary-meta">Difficulty: Intermediate | Estimated reading time: 20 minutes</p>
 
@@ -161,7 +159,16 @@ public class MailProperties {
     private String password;
     private boolean tls = true;
     
-    // Getters and setters...
+    public String getHost() { return host; }
+    public void setHost(String host) { this.host = host; }
+    public int getPort() { return port; }
+    public void setPort(int port) { this.port = port; }
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+    public boolean isTls() { return tls; }
+    public void setTls(boolean tls) { this.tls = tls; }
 }
 
 // Enable configuration properties
@@ -207,7 +214,13 @@ public class AppConfig { }</code></pre>
                 and slice tests:
             </p>
 
-            <pre><code>@SpringBootTest
+            <pre><code>import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+
+@SpringBootTest
 class OrderServiceIntegrationTest {
     
     @Autowired
@@ -215,8 +228,10 @@ class OrderServiceIntegrationTest {
     
     @Test
     void shouldCreateOrder() {
-        Order order = orderService.createOrder(new OrderRequest(...));
+        OrderRequest request = new OrderRequest("Product A", 2, new BigDecimal("29.99"));
+        Order order = orderService.createOrder(request);
         assertThat(order.getId()).isNotNull();
+        assertThat(order.getStatus()).isEqualTo(OrderStatus.CREATED);
     }
 }
 
@@ -232,11 +247,13 @@ class OrderControllerTest {
     
     @Test
     void shouldReturnOrder() throws Exception {
-        when(orderService.findById(1L)).thenReturn(new Order(...));
+        Order mockOrder = new Order(1L, "Product A", 2, OrderStatus.CREATED);
+        when(orderService.findById(1L)).thenReturn(mockOrder);
         
         mockMvc.perform(get("/orders/1"))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$.id").value(1));
+            .andExpect(jsonPath("$.id").value(1))
+            .andExpect(jsonPath("$.productName").value("Product A"));
     }
 }</code></pre>
 

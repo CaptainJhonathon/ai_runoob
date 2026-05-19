@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apache Maven - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Apache Maven
+            </nav>
+
+            <h1>Apache Maven</h1>
+            <p class="glossary-meta">Category: Build Tool | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                Maven is a build automation tool for Java projects. It helps you compile your code, 
+                download required libraries (dependencies), run tests, and package your application into 
+                a runnable file. You describe your project in a single XML file called <code>pom.xml</code>, 
+                and Maven handles all the complex build steps for you.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're baking a cake. Instead of manually measuring flour, checking if you have 
+                eggs, preheating the oven, and timing the baking, you have a smart kitchen assistant. 
+                You tell the assistant "I want a chocolate cake" (your pom.xml), and it automatically 
+                fetches all ingredients, measures them, mixes them, bakes at the right temperature, and 
+                tells you when it's done. Maven is that smart assistant for Java projects.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Maven uses a declarative approach to project management based on the concept of a 
+                Project Object Model (POM). Key features include:
+            </p>
+            <ul>
+                <li><strong>Dependency Management:</strong> Automatically downloads libraries from Maven Central</li>
+                <li><strong>Build Lifecycle:</strong> Standardized phases: validate → compile → test → package → verify → install → deploy</li>
+                <li><strong>Plugins:</strong> Extensible via plugins for additional functionality</li>
+                <li><strong>Convention over Configuration:</strong> Sensible defaults reduce boilerplate</li>
+                <li><strong>Multi-module Projects:</strong> Supports complex project structures</li>
+            </ul>
+
+            <h3>Sample pom.xml</h3>
+            <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;project&gt;
+    &lt;parent&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+        &lt;version&gt;3.2.0&lt;/version&gt;
+    &lt;/parent&gt;
+    
+    &lt;groupId&gt;com.example&lt;/groupId&gt;
+    &lt;artifactId&gt;my-app&lt;/artifactId&gt;
+    &lt;version&gt;1.0.0&lt;/version&gt;
+    
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+&lt;/project&gt;</code></pre>
+
+            <h2>Common Maven Commands</h2>
+            <table>
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>mvn clean</code></td>
+                    <td>Remove build artifacts</td>
+                </tr>
+                <tr>
+                    <td><code>mvn compile</code></td>
+                    <td>Compile source code</td>
+                </tr>
+                <tr>
+                    <td><code>mvn test</code></td>
+                    <td>Run unit tests</td>
+                </tr>
+                <tr>
+                    <td><code>mvn package</code></td>
+                    <td>Build JAR/WAR file</td>
+                </tr>
+                <tr>
+                    <td><code>mvn spring-boot:run</code></td>
+                    <td>Run Spring Boot application</td>
+                </tr>
+            </table>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="gradle.html">Gradle</a></li>
+                    <li><a href="auto-configuration.html">Auto-Configuration</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

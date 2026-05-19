@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batch Operation - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Batch Operation
+            </nav>
+
+            <h1>Batch Operation</h1>
+            <p class="glossary-meta">Category: Database | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                A Batch Operation groups multiple database statements together and sends them to the 
+                database in one go, rather than one at a time. This dramatically improves performance 
+                for bulk insert, update, or delete operations — often by 10x or more.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're sending letters to 100 friends. You could walk to the mailbox 100 times, 
+                once per letter. Or you could put all 100 letters in a bag, walk once, and drop them all 
+                off. Batch operations are like using the bag — one trip instead of 100, saving enormous 
+                time and effort.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Without batching, each INSERT requires a network round-trip to the database. With batching, 
+                multiple statements are accumulated client-side and sent together, reducing network overhead.
+            </p>
+
+            <h3>MyBatis Batch Example</h3>
+            <pre><code>// Open session in BATCH mode
+try (SqlSession session = factory.openSession(ExecutorType.BATCH)) {
+    UserMapper mapper = session.getMapper(UserMapper.class);
+    
+    List&lt;User&gt; users = generateUsers(10000);
+    
+    for (int i = 0; i < users.size(); i++) {
+        mapper.insert(users.get(i));
+        
+        // Flush every 1000 to prevent memory issues
+        if (i > 0 && i % 1000 == 0) {
+            session.flushStatements();
+        }
+    }
+    
+    session.commit();
+}
+
+// Alternative: single multi-row INSERT
+&lt;insert id="batchInsert"&gt;
+    INSERT INTO users (name, email) VALUES
+    &lt;foreach collection="list" item="user" separator=","&gt;
+        (#{user.name}, #{user.email})
+    &lt;/foreach&gt;
+&lt;/insert&gt;</code></pre>
+
+            <h3>Performance Comparison</h3>
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>10,000 Rows</th>
+                    <th>Relative Speed</th>
+                </tr>
+                <tr>
+                    <td>Individual INSERTs</td>
+                    <td>~60 seconds</td>
+                    <td>1x (baseline)</td>
+                </tr>
+                <tr>
+                    <td>BATCH executor</td>
+                    <td>~3 seconds</td>
+                    <td>20x faster</td>
+                </tr>
+                <tr>
+                    <td>Multi-row INSERT</td>
+                    <td>~1 second</td>
+                    <td>60x faster</td>
+                </tr>
+            </table>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> For very large batches (100k+ rows), combine both 
+                approaches: use BATCH executor with periodic multi-row INSERTs. Also consider disabling 
+                indexes before bulk loading and re-enabling after — this can improve performance by 
+                another 5-10x.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="sql-session.html">SqlSession</a></li>
+                    <li><a href="mapper-interface.html">Mapper Interface</a></li>
+                    <li><a href="transaction.html">Database Transaction</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

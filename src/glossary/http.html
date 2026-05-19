@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / HTTP
+            </nav>
+
+            <h1>HTTP (Hypertext Transfer Protocol)</h1>
+            <p class="glossary-meta">Category: Network Protocol | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                HTTP is the language that web browsers and web servers use to talk to each other. When 
+                you type a URL in your browser, it sends an HTTP request to the server, and the server 
+                sends back an HTTP response containing the web page, image, or data you requested. It's 
+                the foundation of all web communication.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine HTTP as the postal service for the internet. When you want to send a letter 
+                (request), you put it in an envelope with the recipient's address (URL), add stamps 
+                (headers), and drop it in a mailbox. The postal service delivers it, and the recipient 
+                sends a reply letter back (response) with their own envelope and contents. HTTP is the 
+                standardized format for these "letters" between computers.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                HTTP is an application-layer protocol for transmitting hypermedia documents. It operates 
+                as a request-response protocol between a client and server.
+            </p>
+
+            <h3>HTTP Request Structure</h3>
+            <pre><code>GET /api/users/123 HTTP/1.1
+Host: example.com
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+Content-Type: application/json
+
+{ "name": "John Doe" }  // Request body (for POST/PUT/PATCH)</code></pre>
+
+            <h3>HTTP Response Structure</h3>
+            <pre><code>HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 123
+Cache-Control: max-age=3600
+
+{
+  "id": 123,
+  "name": "John Doe",
+  "email": "john@example.com"
+}</code></pre>
+
+            <h3>Common HTTP Methods</h3>
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>Description</th>
+                    <th>Idempotent</th>
+                </tr>
+                <tr>
+                    <td><code>GET</code></td>
+                    <td>Retrieve a resource</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td><code>POST</code></td>
+                    <td>Create a new resource</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td><code>PUT</code></td>
+                    <td>Update/replace a resource</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td><code>PATCH</code></td>
+                    <td>Partial update</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td><code>DELETE</code></td>
+                    <td>Remove a resource</td>
+                    <td>Yes</td>
+                </tr>
+            </table>
+
+            <h3>HTTP Status Codes</h3>
+            <table>
+                <tr>
+                    <th>Range</th>
+                    <th>Category</th>
+                    <th>Examples</th>
+                </tr>
+                <tr>
+                    <td>2xx</td>
+                    <td>Success</td>
+                    <td>200 OK, 201 Created, 204 No Content</td>
+                </tr>
+                <tr>
+                    <td>3xx</td>
+                    <td>Redirection</td>
+                    <td>301 Moved Permanently, 302 Found</td>
+                </tr>
+                <tr>
+                    <td>4xx</td>
+                    <td>Client Error</td>
+                    <td>400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found</td>
+                </tr>
+                <tr>
+                    <td>5xx</td>
+                    <td>Server Error</td>
+                    <td>500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable</td>
+                </tr>
+            </table>
+
+            <h2>HTTP Versions</h2>
+            <ul>
+                <li><strong>HTTP/1.1:</strong> Persistent connections, chunked transfers (1997)</li>
+                <li><strong>HTTP/2:</strong> Multiplexing, header compression, server push (2015)</li>
+                <li><strong>HTTP/3:</strong> QUIC protocol, reduced latency, better mobile performance (2022)</li>
+            </ul>
+
+            <h3>Spring HTTP Handling</h3>
+            <pre><code>@RestController
+public class UserController {
+    
+    @GetMapping("/users/{id}")
+    public ResponseEntity&lt;User&gt; getUser(@PathVariable Long id) {
+        return userService.findById(id)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
+    }
+    
+    @PostMapping("/users")
+    public ResponseEntity&lt;User&gt; createUser(@RequestBody @Valid User user) {
+        User created = userService.save(user);
+        URI location = ServletUriComponentsBuilder
+            .fromCurrentRequest()
+            .path("/{id}")
+            .buildAndExpand(created.getId())
+            .toUri();
+        
+        return ResponseEntity.created(location).body(created);
+    }
+}</code></pre>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Always use appropriate HTTP status codes in your 
+                API responses. Returning 200 OK for every response (including errors) makes API 
+                debugging difficult for clients. Use 201 for created resources, 204 for deletions, 
+                and proper 4xx codes for client errors.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="rest-api.html">REST API</a></li>
+                    <li><a href="json.html">JSON</a></li>
+                    <li><a href="servlet-api.html">Servlet API</a></li>
+                    <li><a href="cors.html">CORS</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

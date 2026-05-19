@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SharedPreferences - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / SharedPreferences
+            </nav>
+
+            <h1>SharedPreferences</h1>
+            <p class="glossary-meta">Category: Android Storage | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                SharedPreferences is Android's built-in key-value storage system for small amounts of 
+                data like user settings, flags, and simple preferences. It stores data in XML files and 
+                provides a simple API for reading and writing primitive types (booleans, ints, strings).
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Think of SharedPreferences like the settings panel on your phone. It stores simple 
+                toggles and values: "Wi-Fi is on," "Brightness is at 70%," "Ringtone is set to Jazz." 
+                It's not for storing photos or documents — just small configuration values that persist 
+                between app restarts.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                SharedPreferences stores data as key-value pairs in XML files located in the app's 
+                private directory. It's suitable for:
+            </p>
+            <ul>
+                <li>User preferences (dark mode, notifications)</li>
+                <li>App state flags (first launch, onboarding completed)</li>
+                <li>Simple cached values</li>
+                <li>Authentication tokens (use EncryptedSharedPreferences)</li>
+            </ul>
+
+            <h3>Basic Usage</h3>
+            <pre><code>// Get SharedPreferences instance
+val prefs = getSharedPreferences("app_settings", Context.MODE_PRIVATE)
+
+// Write data
+prefs.edit().apply {
+    putBoolean("dark_mode", true)
+    putString("username", "john_doe")
+    putInt("font_size", 16)
+    apply()  // Async write (recommended)
+    // commit()  // Synchronous write
+}
+
+// Read data
+val darkMode = prefs.getBoolean("dark_mode", false)
+val username = prefs.getString("username", null)
+val fontSize = prefs.getInt("font_size", 14)
+
+// Listen for changes
+prefs.registerOnSharedPreferenceChangeListener { _, key ->
+    if (key == "dark_mode") {
+        updateTheme()
+    }
+}</code></pre>
+
+            <h2>SharedPreferences vs DataStore</h2>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>SharedPreferences</th>
+                    <th>DataStore</th>
+                </tr>
+                <tr>
+                    <td>API</td>
+                    <td>Synchronous</td>
+                    <td>Asynchronous (Kotlin coroutines/Flow)</td>
+                </tr>
+                <tr>
+                    <td>Type Safety</td>
+                    <td>No (key strings)</td>
+                    <td>Yes (typed with Protocol Buffers)</td>
+                </tr>
+                <tr>
+                    <td>Error Handling</td>
+                    <td>Can corrupt on I/O errors</td>
+                    <td>Transaction-safe</td>
+                </tr>
+                <tr>
+                    <td>Migration</td>
+                    <td>Manual</td>
+                    <td>Built-in SharedPreferences migration</td>
+                </tr>
+            </table>
+
+            <div class="info-box warning">
+                <strong>Security Warning:</strong> SharedPreferences files are stored in plain XML and 
+                are accessible on rooted devices. Never store passwords, API keys, or sensitive tokens 
+                in plain SharedPreferences. Use <code>EncryptedSharedPreferences</code> from AndroidX 
+                Security for sensitive data.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="sqlite.html">SQLite</a></li>
+                    <li><a href="room.html">Room</a></li>
+                    <li><a href="json.html">JSON</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

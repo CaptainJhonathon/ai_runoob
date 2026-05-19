@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coroutines - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Coroutines
+            </nav>
+
+            <h1>Kotlin Coroutines</h1>
+            <p class="glossary-meta">Category: Kotlin | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                Coroutines are a Kotlin feature that makes asynchronous programming look like regular 
+                sequential code. Instead of nested callbacks ("callback hell"), you write code that 
+                reads top-to-bottom, with special keywords (<code>suspend</code>, <code>async</code>, 
+                <code>await</code>) that handle the asynchronous parts behind the scenes.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're cooking dinner. Traditional async programming is like starting pasta, 
+                then standing around waiting for water to boil before you can start the sauce. Coroutines 
+                are like being a skilled chef — you start the pasta, then while it cooks, you make the 
+                sauce. The "suspend" keyword is like setting a timer: "check the pasta in 10 minutes, 
+                until then do something else." Everything happens in the right order, but you never 
+                waste time waiting.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Coroutines are lightweight threads that can be suspended and resumed. Unlike OS threads 
+                (which are expensive — ~1MB each), you can have millions of coroutines running concurrently.
+            </p>
+
+            <h3>Basic Coroutine</h3>
+            <pre><code>// Launch a coroutine in the GlobalScope
+GlobalScope.launch {
+    delay(1000L)  // Non-blocking wait for 1 second
+    println("World!")
+}
+println("Hello,")
+// Output: Hello, (pause 1s) World!
+
+// Structured concurrency — preferred approach
+class MainViewModel : ViewModel() {
+    
+    fun loadData() {
+        viewModelScope.launch {
+            // Runs in Main dispatcher (UI thread)
+            val data = fetchData()  // suspend function
+            updateUi(data)
+        }
+    }
+    
+    private suspend fun fetchData(): Data {
+        return withContext(Dispatchers.IO) {
+            // Switches to IO dispatcher for network/DB
+            apiService.getData()
+        }
+    }
+}</code></pre>
+
+            <h3>Async/Await for Concurrent Operations</h3>
+            <pre><code>suspend fun fetchUserData(userId: String): UserData {
+    return coroutineScope {
+        val userDeferred = async { api.getUser(userId) }
+        val ordersDeferred = async { api.getOrders(userId) }
+        val preferencesDeferred = async { api.getPreferences(userId) }
+        
+        // All three run concurrently!
+        UserData(
+            user = userDeferred.await(),
+            orders = ordersDeferred.await(),
+            preferences = preferencesDeferred.await()
+        )
+    }
+}</code></pre>
+
+            <h3>Flow for Streams of Data</h3>
+            <pre><code>// Cold stream — emits values over time
+fun getMessages(): Flow&lt;Message&gt; = flow {
+    while (true) {
+        val message = fetchLatestMessage()
+        emit(message)
+        delay(5000)
+    }
+}
+
+// Collect in UI
+viewModelScope.launch {
+    getMessages()
+        .filter { it.isUnread }
+        .map { it.toUiModel() }
+        .catch { e -> handleError(e) }
+        .collect { message ->
+            displayMessage(message)
+        }
+}</code></pre>
+
+            <h2>Dispatchers</h2>
+            <table>
+                <tr>
+                    <th>Dispatcher</th>
+                    <th>Use For</th>
+                    <th>Thread Pool</th>
+                </tr>
+                <tr>
+                    <td><code>Dispatchers.Main</code></td>
+                    <td>UI updates</td>
+                    <td>Main thread</td>
+                </tr>
+                <tr>
+                    <td><code>Dispatchers.IO</code></td>
+                    <td>Network, database, files</td>
+                    <td>64 threads (elastic)</td>
+                </tr>
+                <tr>
+                    <td><code>Dispatchers.Default</code></td>
+                    <td>CPU-intensive work</td>
+                    <td>CPU cores count</td>
+                </tr>
+                <tr>
+                    <td><code>Dispatchers.Unconfined</code></td>
+                    <td>Testing, special cases</td>
+                    <td>Caller thread</td>
+                </tr>
+            </table>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="null-safety.html">Null Safety</a></li>
+                    <li><a href="viewmodel.html">ViewModel</a></li>
+                    <li><a href="livedata.html">LiveData</a></li>
+                    <li><a href="retrofit.html">Retrofit</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

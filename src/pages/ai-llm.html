@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Large Language Models &amp; AI Applications - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring</a>
+            <a href="mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="ai-overview.html" class="nav-link active">AI</a>
+            <a href="../glossary/index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="ai-overview.html">AI</a> / Large Language Models &amp; Applications
+            </nav>
+
+            <h1>Large Language Models &amp; AI Applications</h1>
+            <p class="glossary-meta">Difficulty: Intermediate | Estimated reading time: 20 minutes</p>
+
+            <h2>What are Large Language Models?</h2>
+            <p>
+                A <a href="../glossary/large-language-model.html" class="term-link">Large Language Model (LLM)</a>
+                is a neural network trained on vast amounts of text data to understand and generate human language.
+                Models like GPT-4, Claude, and LLaMA contain billions (even trillions) of parameters and can perform
+                tasks they were not explicitly trained for — a capability called <strong>emergent behavior</strong>.
+            </p>
+            <p>
+                LLMs are built on the <a href="../glossary/transformer.html" class="term-link">Transformer</a>
+                architecture. They process text as sequences of <a href="../glossary/tokenization.html" class="term-link">tokens</a>,
+                convert them into <a href="../glossary/embedding.html" class="term-link">embeddings</a>
+                (dense vector representations), and use self-attention to capture relationships between
+                words regardless of their distance in the text.
+            </p>
+
+            <h3>How LLMs Work: A Simplified View</h3>
+            <ol>
+                <li><strong>Tokenization:</strong> Text is split into tokens (words, subwords, or characters). "Hello world" might become ["Hello", " world"].</li>
+                <li><strong>Embedding:</strong> Each token is converted to a high-dimensional vector that captures semantic meaning.</li>
+                <li><strong>Attention Layers:</strong> The model computes relationships between all tokens simultaneously, understanding context and dependencies.</li>
+                <li><strong>Prediction:</strong> The model predicts the next token (or fills in masked tokens) based on the context.</li>
+            </ol>
+
+            <pre><code># Tokenization example using Hugging Face
+from transformers import AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained("gpt2")
+
+text = "Large language models understand context."
+tokens = tokenizer.encode(text)
+print(f"Tokens: {tokens}")
+# Tokens: [1212, 318, 4071, 8511, 1634, 1807, 13]
+
+decoded = tokenizer.decode(tokens)
+print(f"Decoded: {decoded}")
+# Decoded: "Large language models understand context."
+
+# Vocabulary size
+print(f"Vocab size: {tokenizer.vocab_size}")
+# Vocab size: 50257</code></pre>
+
+            <h2>Prompt Engineering</h2>
+            <p>
+                <a href="../glossary/prompt-engineering.html" class="term-link">Prompt engineering</a> is
+                the practice of crafting inputs (prompts) to get the best possible output from an LLM.
+                Since LLMs are trained to predict the next token, the way you phrase your request
+                dramatically affects the quality of the response.
+            </p>
+
+            <h3>Core Techniques</h3>
+
+            <h4>1. Zero-Shot Prompting</h4>
+            <p>
+                Ask the model to perform a task without any examples. Works well for straightforward
+                tasks the model has seen during training.
+            </p>
+            <pre><code>Prompt: "Classify the sentiment of this review as positive, neutral, or negative:
+Review: 'The battery life is incredible but the camera is disappointing.'"</code></pre>
+
+            <h4>2. Few-Shot Prompting</h4>
+            <p>
+                Provide a few examples of the desired input-output pattern before the actual task.
+                This guides the model toward the expected format and reasoning style.
+            </p>
+            <pre><code>Prompt: "Convert these natural language requests to SQL:
+
+Request: Show all users older than 25
+SQL: SELECT * FROM users WHERE age > 25;
+
+Request: Count orders by status
+SQL: SELECT status, COUNT(*) FROM orders GROUP BY status;
+
+Request: Find the top 5 products by revenue
+SQL:"</code></pre>
+
+            <h4>3. Chain-of-Thought (CoT)</h4>
+            <p>
+                Encourage the model to show its reasoning step by step. This dramatically improves
+                performance on math, logic, and multi-step problems.
+            </p>
+            <pre><code>Prompt: "A train travels 60 km in 30 minutes. How far will it travel in 2 hours?
+Let's think step by step."</code></pre>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Be specific and explicit in your prompts. Instead of
+                "Write about dogs," try "Write a 300-word blog post about Golden Retrievers for first-time
+                dog owners, covering temperament, exercise needs, and grooming. Use a friendly, encouraging
+                tone." Specificity reduces ambiguity and improves output quality.
+            </div>
+
+            <h2>Fine-Tuning vs. RAG</h2>
+            <p>
+                When building applications with LLMs, you have two primary approaches to adapt a model
+                to your specific domain:
+            </p>
+
+            <table>
+                <tr>
+                    <th>Approach</th>
+                    <th>How it works</th>
+                    <th>Best For</th>
+                    <th>Cost</th>
+                </tr>
+                <tr>
+                    <td><strong>Fine-Tuning</strong></td>
+                    <td>Continue training the model on your labeled dataset</td>
+                    <td>Changing model behavior, style, or format</td>
+                    <td>High (GPU time, data curation)</td>
+                </tr>
+                <tr>
+                    <td><strong>RAG</strong></td>
+                    <td>Retrieve relevant documents, append to prompt</td>
+                    <td>Adding domain knowledge without retraining</td>
+                    <td>Low (vector DB + API calls)</td>
+                </tr>
+            </table>
+
+            <h3>Retrieval-Augmented Generation (RAG)</h3>
+            <p>
+                RAG combines an LLM with a vector database. When a user asks a question, the system:
+            </p>
+            <ol>
+                <li>Converts the query to an embedding vector</li>
+                <li>Searches a vector database for semantically similar documents</li>
+                <li>Appends the retrieved context to the prompt</li>
+                <li>Generates an answer grounded in the retrieved facts</li>
+            </ol>
+
+            <pre><code># Simple RAG pipeline with Hugging Face
+from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
+import numpy as np
+
+# 1. Load embedding model
+embedder = SentenceTransformer('all-MiniLM-L6-v2')
+
+# 2. Index documents
+documents = [
+    "Python is a high-level programming language.",
+    "Java is used for enterprise applications.",
+    "JavaScript runs in web browsers.",
+    "PyTorch is a deep learning framework.",
+]
+doc_embeddings = embedder.encode(documents)
+
+# 3. Query
+query = "What is used for machine learning?"
+query_embedding = embedder.encode([query])
+
+# 4. Retrieve top-k similar documents
+similarities = cosine_similarity(query_embedding, doc_embeddings)[0]
+top_idx = np.argmax(similarities)
+
+print(f"Query: {query}")
+print(f"Top match: {documents[top_idx]}")
+print(f"Similarity: {similarities[top_idx]:.3f}")
+# Top match: "PyTorch is a deep learning framework."</code></pre>
+
+            <h2>Building AI Applications</h2>
+
+            <h3>Using the OpenAI API</h3>
+            <p>
+                The simplest way to integrate LLMs into your application is through APIs. OpenAI's
+                API provides access to GPT-4, GPT-3.5, and embedding models with a straightforward
+                HTTP interface.
+            </p>
+
+            <pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+
+# Chat completion
+response = client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=[
+        {"role": "system", "content": "You are a helpful coding assistant."},
+        {"role": "user", "content": "Explain Python list comprehensions with examples."}
+    ],
+    temperature=0.7,
+    max_tokens=500
+)
+
+print(response.choices[0].message.content)
+
+# Streaming response (for real-time UI updates)
+stream = client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=[{"role": "user", "content": "Write a haiku about programming."}],
+    stream=True
+)
+
+for chunk in stream:
+    if chunk.choices[0].delta.content:
+        print(chunk.choices[0].delta.content, end="")</code></pre>
+
+            <h3>Using Hugging Face Transformers</h3>
+            <p>
+                For on-premise or offline deployment, Hugging Face provides open-source models you
+                can run locally. This avoids API costs and keeps data private.
+            </p>
+
+            <pre><code>from transformers import pipeline
+
+# Sentiment analysis
+classifier = pipeline("sentiment-analysis")
+result = classifier("I love this product!")
+print(result)
+# [{'label': 'POSITIVE', 'score': 0.9998}]
+
+# Named Entity Recognition
+ner = pipeline("ner", grouped_entities=True)
+text = "Apple was founded by Steve Jobs in California."
+print(ner(text))
+# [{'entity_group': 'ORG', 'word': 'Apple'},
+#  {'entity_group': 'PER', 'word': 'Steve Jobs'},
+#  {'entity_group': 'LOC', 'word': 'California'}]
+
+# Text generation
+generator = pipeline("text-generation", model="gpt2")
+output = generator("The future of AI is", max_length=30, num_return_sequences=1)
+print(output[0]["generated_text"])</code></pre>
+
+            <h2>Ethical Considerations</h2>
+            <p>
+                Building with AI comes with significant responsibilities. Be aware of these challenges:
+            </p>
+
+            <h3>Hallucinations</h3>
+            <p>
+                LLMs can generate plausible-sounding but factually incorrect information. Always
+                validate outputs, especially for medical, legal, or financial advice. RAG helps
+                ground responses in verified sources.
+            </p>
+
+            <h3>Bias</h3>
+            <p>
+                Models inherit biases from their training data. They may produce stereotypes,
+                discriminatory language, or unfair outcomes. Audit your applications for bias,
+                use diverse training data, and implement content moderation.
+            </p>
+
+            <h3>Privacy</h3>
+            <p>
+                Sending sensitive data to third-party APIs may violate regulations (GDPR, HIPAA).
+                Use on-premise models, data anonymization, or private cloud deployments when
+                handling personal information.
+            </p>
+
+            <h3>Environmental Impact</h3>
+            <p>
+                Training large models consumes significant energy. Consider using smaller, efficient
+                models (DistilBERT, Phi-3, Llama-3-8B) when they meet your requirements. Fine-tuning
+                a small model often outperforms prompting a large one.
+            </p>
+
+            <div class="info-box warning">
+                <strong>Warning:</strong> Never deploy LLM outputs directly to users without review
+                in high-stakes domains (healthcare, legal, finance). Always implement human-in-the-loop
+                validation and clear disclaimers.
+            </div>
+
+            <h2>Summary</h2>
+            <p>
+                Large Language Models have democratized AI application development. With a few lines
+                of Python, you can build chatbots, content generators, code assistants, and semantic
+                search engines. The key skills are:
+            </p>
+            <ul>
+                <li><strong>Prompt engineering</strong> — Crafting effective inputs</li>
+                <li><strong>RAG</strong> — Grounding models in your data</li>
+                <li><strong>API integration</strong> — Connecting LLMs to applications</li>
+                <li><strong>Evaluation</strong> — Measuring output quality systematically</li>
+                <li><strong>Ethics</strong> — Building responsibly</li>
+            </ul>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/large-language-model.html">Large Language Model</a></li>
+                    <li><a href="../glossary/transformer.html">Transformer</a></li>
+                    <li><a href="../glossary/tokenization.html">Tokenization</a></li>
+                    <li><a href="../glossary/embedding.html">Embedding</a></li>
+                    <li><a href="../glossary/prompt-engineering.html">Prompt Engineering</a></li>
+                    <li><a href="../glossary/neural-network.html">Neural Network</a></li>
+                    <li><a href="../glossary/deep-learning.html">Deep Learning</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

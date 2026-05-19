@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recurrent Neural Network - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Recurrent Neural Network
+            </nav>
+
+            <h1>Recurrent Neural Network</h1>
+            <p class="glossary-meta">Category: AI Architecture | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                A <strong>Recurrent Neural Network (RNN)</strong> is a neural network designed for sequential
+                data — things that come in order, like sentences, time series, or music. Unlike regular networks
+                that process each input independently, RNNs have <strong>memory</strong>: they remember what
+                they've seen before and use that context to understand the current input.
+            </p>
+            <p>
+                The basic RNN reads one word at a time, updating its internal state (memory) with each word.
+                When it reads "bank" in "I sat by the river bank," its memory contains "river," so it knows
+                this "bank" means the side of a river, not a financial institution.
+            </p>
+            <p>
+                However, basic RNNs struggle with long sequences — they forget early information. Two powerful
+                variants solve this:
+            </p>
+            <ul>
+                <li><strong>LSTM (Long Short-Term Memory):</strong> Uses "gates" to carefully control what information to remember and what to forget. Like a smart filing system.</li>
+                <li><strong>GRU (Gated Recurrent Unit):</strong> A simplified version of LSTM with fewer gates but similar performance. Faster to train.</li>
+            </ul>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine reading a mystery novel one sentence at a time, but you can only remember the last few
+                sentences. A basic RNN is like this — by chapter 10, you've forgotten the clues from chapter 1.
+                This is the "vanishing memory" problem.
+            </p>
+            <p>
+                An <strong>LSTM</strong> is like a detective with a detailed case file. For each new piece of
+                information, they decide: "Write this in the file" (input gate), "Erase this old detail"
+                (forget gate), "This is relevant to the current investigation" (output gate). They can
+                preserve crucial clues from hundreds of pages ago while filtering out irrelevant details.
+            </p>
+            <p>
+                A <strong>GRU</strong> is like a streamlined detective who combines some of these decisions.
+                Instead of three separate gates, they use two combined gates, making decisions faster while
+                still maintaining a good case file.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Recurrent Neural Networks process variable-length sequences by maintaining a hidden state
+                <em>h<sub>t</sub></em> that captures information from previous time steps. The core recurrence
+                relation is:
+            </p>
+            <p style="text-align: center;">
+                <em>h<sub>t</sub> = σ(W<sub>hh</sub>h<sub>t-1</sub> + W<sub>xh</sub>x<sub>t</sub> + b<sub>h</sub>)</em><br>
+                <em>y<sub>t</sub> = W<sub>hy</sub>h<sub>t</sub> + b<sub>y</sub></em>
+            </p>
+            <p>
+                where <em>h<sub>t</sub></em> is the hidden state at time <em>t</em>, <em>x<sub>t</sub></em> is
+                the input, and <em>y<sub>t</sub></em> is the output. The same parameters <em>W</em> are reused
+                at every time step (weight sharing).
+            </p>
+
+            <h3>LSTM (Long Short-Term Memory)</h3>
+            <p>
+                Introduced by Hochreiter &amp; Schmidhuber (1997), LSTMs address vanishing gradients through
+                a cell state <em>c<sub>t</sub></em> and three gating mechanisms:
+            </p>
+            <p style="text-align: center;">
+                <em>f<sub>t</sub> = σ(W<sub>f</sub> · [h<sub>t-1</sub>, x<sub>t</sub>] + b<sub>f</sub>)</em> &nbsp; (forget gate)<br>
+                <em>i<sub>t</sub> = σ(W<sub>i</sub> · [h<sub>t-1</sub>, x<sub>t</sub>] + b<sub>i</sub>)</em> &nbsp; (input gate)<br>
+                <em>o<sub>t</sub> = σ(W<sub>o</sub> · [h<sub>t-1</sub>, x<sub>t</sub>] + b<sub>o</sub>)</em> &nbsp; (output gate)<br>
+                <em>č<sub>t</sub> = tanh(W<sub>c</sub> · [h<sub>t-1</sub>, x<sub>t</sub>] + b<sub>c</sub>)</em> &nbsp; (candidate memory)<br>
+                <em>c<sub>t</sub> = f<sub>t</sub> ⊙ c<sub>t-1</sub> + i<sub>t</sub> ⊙ č<sub>t</sub></em> &nbsp; (cell state update)<br>
+                <em>h<sub>t</sub> = o<sub>t</sub> ⊙ tanh(c<sub>t</sub>)</em> &nbsp; (hidden state)
+            </p>
+            <p>
+                The cell state acts as a conveyor belt, allowing gradients to flow unchanged through time,
+                mitigating vanishing gradients.
+            </p>
+
+            <h3>GRU (Gated Recurrent Unit)</h3>
+            <p>
+                Introduced by Cho et al. (2014), GRUs simplify LSTMs by merging cell and hidden states and
+                using only two gates:
+            </p>
+            <p style="text-align: center;">
+                <em>z<sub>t</sub> = σ(W<sub>z</sub> · [h<sub>t-1</sub>, x<sub>t</sub>])</em> &nbsp; (update gate)<br>
+                <em>r<sub>t</sub> = σ(W<sub>r</sub> · [h<sub>t-1</sub>, x<sub>t</sub>])</em> &nbsp; (reset gate)<br>
+                <em>h̃<sub>t</sub> = tanh(W · [r<sub>t</sub> ⊙ h<sub>t-1</sub>, x<sub>t</sub>])</em> &nbsp; (candidate activation)<br>
+                <em>h<sub>t</sub> = (1 - z<sub>t</sub>) ⊙ h<sub>t-1</sub> + z<sub>t</sub> ⊙ h̃<sub>t</sub></em>
+            </p>
+            <p>
+                GRUs have fewer parameters than LSTMs and often achieve comparable performance with faster training.
+            </p>
+
+            <h3>Applications</h3>
+            <ul>
+                <li><strong>NLP:</strong> Language modeling, machine translation, named entity recognition</li>
+                <li><strong>Time Series:</strong> Stock prediction, weather forecasting, anomaly detection</li>
+                <li><strong>Speech:</strong> Speech recognition, text-to-speech synthesis</li>
+                <li><strong>Music:</strong> Composition, genre classification</li>
+            </ul>
+            <p>
+                Note: While RNNs dominated sequential modeling for years, Transformers have largely superseded
+                them in NLP due to superior parallelization and long-range dependency modeling.
+            </p>
+
+            <pre><code># Recurrent Neural Network: PyTorch nn.LSTM Example
+
+import torch
+import torch.nn as nn
+
+class LSTMTextClassifier(nn.Module):
+    """An LSTM-based classifier for text sentiment analysis."""
+
+    def __init__(self, vocab_size, embed_dim, hidden_dim, num_classes, num_layers=2):
+        super(LSTMTextClassifier, self).__init__()
+
+        # Embedding layer: convert word indices to dense vectors
+        self.embedding = nn.Embedding(vocab_size, embed_dim, padding_idx=0)
+
+        # LSTM layer(s)
+        self.lstm = nn.LSTM(
+            input_size=embed_dim,
+            hidden_size=hidden_dim,
+            num_layers=num_layers,
+            batch_first=True,       # input format: (batch, seq, features)
+            dropout=0.3,            # dropout between LSTM layers
+            bidirectional=True      # process sequence both forward and backward
+        )
+
+        # Classifier: bidirectional LSTM has 2*hidden_dim output
+        self.fc = nn.Linear(hidden_dim * 2, num_classes)
+
+    def forward(self, x):
+        # x: [batch_size, seq_length] (word indices)
+
+        # Embed words
+        embedded = self.embedding(x)  # [batch, seq, embed_dim]
+
+        # LSTM forward pass
+        # lstm_out: [batch, seq, hidden*2]
+        # hidden: [num_layers*2, batch, hidden]
+        # cell: [num_layers*2, batch, hidden]
+        lstm_out, (hidden, cell) = self.lstm(embedded)
+
+        # Concatenate final forward and backward hidden states
+        # hidden shape: [num_layers*2, batch, hidden_dim]
+        # We want the last layer's forward and backward states
+        forward_hidden = hidden[-2, :, :]   # last layer, forward direction
+        backward_hidden = hidden[-1, :, :]  # last layer, backward direction
+
+        # Concatenate both directions
+        combined = torch.cat((forward_hidden, backward_hidden), dim=1)
+        # combined: [batch, hidden_dim * 2]
+
+        # Classify
+        output = self.fc(combined)  # [batch, num_classes]
+        return output
+
+
+# Model parameters
+vocab_size = 10000    # Size of vocabulary
+embed_dim = 128       # Embedding dimension
+hidden_dim = 256      # LSTM hidden state size
+num_classes = 2       # Binary classification (positive/negative)
+num_layers = 2
+
+model = LSTMTextClassifier(vocab_size, embed_dim, hidden_dim, num_classes, num_layers)
+print(model)
+
+# Count parameters
+total_params = sum(p.numel() for p in model.parameters())
+print(f"\nTotal parameters: {total_params:,}")
+
+# Simulate forward pass with a batch of text sequences
+batch_size = 4
+seq_length = 20  # words per sentence
+
+# Random word indices (in practice, these come from tokenization)
+dummy_input = torch.randint(0, vocab_size, (batch_size, seq_length))
+
+output = model(dummy_input)
+print(f"\nInput shape:  {dummy_input.shape}")
+print(f"Output shape: {output.shape}")  # [batch_size, num_classes]
+
+# Demonstrate LSTM's hidden state evolution
+print("\n--- LSTM Hidden State Demonstration ---")
+single_lstm = nn.LSTM(input_size=10, hidden_size=5, batch_first=True)
+
+# A sequence of 3 time steps, batch of 1
+seq_input = torch.randn(1, 3, 10)
+print(f"Sequence input shape: {seq_input.shape}")
+
+# Process the sequence
+lstm_out, (h_n, c_n) = single_lstm(seq_input)
+print(f"LSTM output shape: {lstm_out.shape}")  # [1, 3, 5] - hidden state at each step
+print(f"Final hidden state: {h_n.shape}")      # [1, 1, 5]
+print(f"Final cell state:   {c_n.shape}")      # [1, 1, 5]
+
+print("\nThe cell state (c_n) carries long-term memory across the sequence,")
+print("while the hidden state (h_n) represents the current output.")
+
+# Show how LSTM handles variable-length sequences with packing
+from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
+
+lengths = torch.tensor([5, 3, 4])  # 3 sequences of different lengths
+padded_seq = torch.randn(3, 5, 10)  # padded to max length 5
+packed = pack_padded_sequence(padded_seq, lengths, batch_first=True, enforce_sorted=False)
+packed_out, _ = single_lstm(packed)
+output_padded, output_lengths = pad_packed_sequence(packed_out, batch_first=True)
+print(f"\nPacked sequence output shape: {output_padded.shape}")
+print("PyTorch automatically handles variable lengths via packing!")</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="neural-network.html">Neural Network</a></li>
+                    <li><a href="deep-learning.html">Deep Learning</a></li>
+                    <li><a href="transformer.html">Transformer</a></li>
+                    <li><a href="tokenization.html">Tokenization</a></li>
+                    <li><a href="machine-learning.html">Machine Learning</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

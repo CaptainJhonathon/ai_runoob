@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLite - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / SQLite
+            </nav>
+
+            <h1>SQLite</h1>
+            <p class="glossary-meta">Category: Database | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                SQLite is a lightweight database engine built into Android (and many other platforms). 
+                Unlike client-server databases like MySQL or PostgreSQL, SQLite stores the entire database 
+                in a single file on the device. It's perfect for mobile apps that need structured data 
+                storage without requiring a separate database server.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine SQLite as a filing cabinet that lives inside your desk. All your files (data) 
+                are organized in folders (tables) with labels (columns). When you need something, you 
+                open the right drawer and find it instantly. There's no need to call a warehouse 
+                (database server) or wait for delivery — everything is right there in your desk.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                SQLite is a self-contained, serverless, zero-configuration SQL database engine. In Android, 
+                it's accessed through the <code>android.database.sqlite</code> package or higher-level 
+                abstractions like Room.
+            </p>
+
+            <h3>Key Characteristics</h3>
+            <ul>
+                <li><strong>Serverless:</strong> No separate server process</li>
+                <li><strong>Zero-config:</strong> No setup or administration needed</li>
+                <li><strong>Single file:</strong> Entire database in one cross-platform file</li>
+                <li><strong>Small footprint:</strong> ~1MB library size</li>
+                <li><strong>ACID compliant:</strong> Supports transactions</li>
+            </ul>
+
+            <h3>Android SQLiteOpenHelper</h3>
+            <pre><code>public class AppDatabase extends SQLiteOpenHelper {
+    
+    private static final String DB_NAME = "app.db";
+    private static final int DB_VERSION = 2;
+    
+    public AppDatabase(Context context) {
+        super(context, DB_NAME, null, DB_VERSION);
+    }
+    
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE notes (" +
+            "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+            "title TEXT NOT NULL," +
+            "content TEXT," +
+            "created_at INTEGER" +
+        ")");
+    }
+    
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldV, int newV) {
+        if (oldV < 2) {
+            db.execSQL("ALTER TABLE notes ADD COLUMN priority INTEGER");
+        }
+    }
+}</code></pre>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> For new Android projects, use Room instead of raw 
+                SQLite. Room provides compile-time SQL validation, reduces boilerplate by ~70%, and 
+                integrates with coroutines and LiveData. Only use raw SQLite when you need complex 
+                queries that Room cannot express.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="room.html">Room</a></li>
+                    <li><a href="sharedpreferences.html">SharedPreferences</a></li>
+                    <li><a href="jpa.html">JPA (Java Persistence API)</a></li>
+                    <li><a href="orm.html">Object-Relational Mapping (ORM)</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

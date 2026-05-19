@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result Map - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Result Map
+            </nav>
+
+            <h1>Result Map</h1>
+            <p class="glossary-meta">Category: Data Mapping | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                A Result Map defines how database columns should be mapped to Java object properties. 
+                When your database column names don't exactly match your Java field names (which is 
+                common — databases use snake_case like <code>user_name</code> while Java uses camelCase 
+                like <code>userName</code>), a Result Map tells the mapper which column goes to which field.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're moving to a new apartment. The boxes are labeled with your old address 
+                format ("Kitchen - Drawer 1"), but your new apartment has a different layout. A Result 
+                Map is like your moving plan — it specifies that "Kitchen - Drawer 1" goes to the 
+                "Kitchen Island - Left Drawer," ensuring everything ends up in the right place even 
+                though the naming is different.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                In MyBatis, result maps provide fine-grained control over how query results are 
+                transformed into objects. They handle:
+            </p>
+            <ul>
+                <li><strong>Column-to-property mapping:</strong> When names differ</li>
+                <li><strong>Type conversion:</strong> Database types to Java types</li>
+                <li><strong>Nested objects:</strong> One-to-one associations</li>
+                <li><strong>Collections:</strong> One-to-many relationships</li>
+                <li><strong>Discriminators:</strong> Polymorphic mapping</li>
+            </ul>
+
+            <h3>Basic Result Map</h3>
+            <pre><code>&lt;resultMap id="userResultMap" type="User"&gt;
+    &lt;id property="id" column="user_id"/&gt;
+    &lt;result property="userName" column="user_name"/&gt;
+    &lt;result property="emailAddress" column="email_addr"/&gt;
+    &lt;result property="createdAt" column="created_at"/&gt;
+&lt;/resultMap&gt;
+
+&lt;select id="findById" resultMap="userResultMap"&gt;
+    SELECT user_id, user_name, email_addr, created_at
+    FROM users WHERE user_id = #{id}
+&lt;/select&gt;</code></pre>
+
+            <h3>Advanced Result Map with Associations</h3>
+            <pre><code>&lt;resultMap id="orderWithUserResult" type="Order"&gt;
+    &lt;id property="id" column="order_id"/&gt;
+    &lt;result property="totalAmount" column="total_amount"/&gt;
+    &lt;result property="orderDate" column="order_date"/&gt;
+    
+    &lt;!-- One-to-one: nested object --&gt;
+    &lt;association property="customer" javaType="User"&gt;
+        &lt;id property="id" column="user_id"/&gt;
+        &lt;result property="userName" column="user_name"/&gt;
+        &lt;result property="email" column="email"/&gt;
+    &lt;/association&gt;
+    
+    &lt;!-- One-to-many: collection --&gt;
+    &lt;collection property="items" ofType="OrderItem"&gt;
+        &lt;id property="id" column="item_id"/&gt;
+        &lt;result property="productName" column="product_name"/&gt;
+        &lt;result property="quantity" column="quantity"/&gt;
+        &lt;result property="unitPrice" column="unit_price"/&gt;
+    &lt;/collection&gt;
+&lt;/resultMap&gt;</code></pre>
+
+            <h2>Auto-Mapping</h2>
+            <p>
+                MyBatis can also auto-map results when column names match property names (or with 
+                <code>mapUnderscoreToCamelCase</code> enabled):
+            </p>
+            <pre><code>// With mapUnderscoreToCamelCase=true:
+// Column "user_name" automatically maps to property "userName"
+
+@Select("SELECT * FROM users WHERE id = #{id}")
+User findById(Long id);  // No resultMap needed!</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="sql-mapping.html">SQL Mapping</a></li>
+                    <li><a href="orm.html">Object-Relational Mapping (ORM)</a></li>
+                    <li><a href="jpa.html">JPA (Java Persistence API)</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

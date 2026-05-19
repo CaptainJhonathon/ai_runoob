@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fragment - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Fragment
+            </nav>
+
+            <h1>Fragment (Android)</h1>
+            <p class="glossary-meta">Category: Android Component | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                A Fragment is a reusable piece of UI that can be embedded in an Activity. Think of it 
+                as a modular section of a screen — like a sidebar, a content panel, or a tab. Multiple 
+                Fragments can be combined in a single Activity, and the same Fragment can be reused 
+                across different Activities.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine a modular sofa. Each piece (Fragment) is a complete, self-contained seating unit 
+                with its own cushions and structure. You can arrange multiple pieces together to form a 
+                large sofa (Activity), or use a single piece as a standalone chair. You can also move 
+                pieces between rooms (Activities) because each piece works independently.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Fragments were introduced in Android 3.0 (API 11) to support more flexible UI designs, 
+                especially for tablets where multiple panes are shown side by side. Each Fragment has 
+                its own lifecycle, receives its own input events, and can be added or removed while 
+                the Activity is running.
+            </p>
+
+            <h3>Fragment Lifecycle</h3>
+            <pre><code>public class ProductListFragment extends Fragment {
+    
+    @Override
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        // Fragment attached to Activity
+    }
+    
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // Initialize non-UI resources
+    }
+    
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        // Inflate and return the Fragment's layout
+        return inflater.inflate(R.layout.fragment_product_list, container, false);
+    }
+    
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        // Setup views, observe ViewModel
+    }
+    
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        // Clean up view references
+    }
+}</code></pre>
+
+            <h2>Fragment vs Activity</h2>
+            <table>
+                <tr>
+                    <th>Aspect</th>
+                    <th>Activity</th>
+                    <th>Fragment</th>
+                </tr>
+                <tr>
+                    <td>Scope</td>
+                    <td>Full screen</td>
+                    <td>Portion of screen</td>
+                </tr>
+                <tr>
+                    <td>Reusability</td>
+                    <td>Less reusable</td>
+                    <td>Highly reusable</td>
+                </tr>
+                <tr>
+                    <td>Lifecycle</td>
+                    <td>Managed by system</td>
+                    <td>Managed by parent Activity</td>
+                </tr>
+                <tr>
+                    <td>Back Stack</td>
+                    <td>System back stack</td>
+                    <td>FragmentManager back stack</td>
+                </tr>
+            </table>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="activity.html">Activity</a></li>
+                    <li><a href="android-lifecycle.html">Android Lifecycle</a></li>
+                    <li><a href="intent.html">Intent</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

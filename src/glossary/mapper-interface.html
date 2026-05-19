@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapper Interface - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Mapper Interface
+            </nav>
+
+            <h1>Mapper Interface</h1>
+            <p class="glossary-meta">Category: MyBatis | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                A Mapper Interface in MyBatis is a Java interface that defines database operations as 
+                methods. You declare the method signature and the SQL, and MyBatis automatically generates 
+                the implementation at runtime. You never write the actual implementation class — MyBatis 
+                creates it for you using dynamic proxies.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Think of a mapper interface like a restaurant menu. The menu lists dishes (methods) with 
+                descriptions (SQL), but the menu itself doesn't cook anything. When you order, the kitchen 
+                (MyBatis) prepares the dish based on the menu description. You interact with the menu, 
+                not the kitchen directly.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Mapper interfaces are the primary way to define database operations in MyBatis. At runtime, 
+                MyBatis uses JDK dynamic proxies to create implementation objects that execute the mapped SQL.
+            </p>
+
+            <h3>Annotation-Based Mapper</h3>
+            <pre><code>@Mapper
+public interface UserMapper {
+    
+    @Select("SELECT * FROM users WHERE id = #{id}")
+    User findById(Long id);
+    
+    @Select("SELECT * FROM users WHERE status = #{status}")
+    List&lt;User&gt; findByStatus(String status);
+    
+    @Insert("INSERT INTO users(name, email) VALUES(#{name}, #{email})")
+    @Options(useGeneratedKeys = true, keyProperty = "id")
+    void insert(User user);
+    
+    @Update("UPDATE users SET name = #{name}, email = #{email} WHERE id = #{id}")
+    void update(User user);
+    
+    @Delete("DELETE FROM users WHERE id = #{id}")
+    void delete(Long id);
+}</code></pre>
+
+            <h3>XML-Based Mapper</h3>
+            <pre><code>// Java interface (no annotations)
+public interface OrderMapper {
+    Order findById(Long id);
+    List&lt;Order&gt; findByCustomerId(Long customerId);
+    void insert(Order order);
+}
+
+// XML mapping (OrderMapper.xml)
+&lt;mapper namespace="com.example.mappers.OrderMapper"&gt;
+    &lt;select id="findById" resultType="Order"&gt;
+        SELECT * FROM orders WHERE id = #{id}
+    &lt;/select&gt;
+    
+    &lt;select id="findByCustomerId" resultType="Order"&gt;
+        SELECT * FROM orders WHERE customer_id = #{customerId}
+    &lt;/select&gt;
+    
+    &lt;insert id="insert" useGeneratedKeys="true" keyProperty="id"&gt;
+        INSERT INTO orders(customer_id, total, status)
+        VALUES(#{customerId}, #{total}, #{status})
+    &lt;/insert&gt;
+&lt;/mapper&gt;</code></pre>
+
+            <h2>Mapper Scanning</h2>
+            <p>
+                In Spring applications, use <code>@MapperScan</code> to automatically register all 
+                mapper interfaces as beans:
+            </p>
+            <pre><code>@Configuration
+@MapperScan("com.example.mappers")
+public class MyBatisConfig {
+    // Mappers are auto-detected and registered as Spring beans
+}</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="sql-mapping.html">SQL Mapping</a></li>
+                    <li><a href="sql-session.html">SqlSession</a></li>
+                    <li><a href="dao.html">Data Access Object (DAO)</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

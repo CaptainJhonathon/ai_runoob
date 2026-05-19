@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSRF - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / CSRF
+            </nav>
+
+            <h1>CSRF (Cross-Site Request Forgery)</h1>
+            <p class="glossary-meta">Category: Web Security | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                CSRF is a type of web attack where a malicious website tricks your browser into performing 
+                actions on another website where you're already logged in. For example, if you're logged 
+                into your bank and then visit a malicious site, that site could secretly send a request 
+                to transfer money from your account without your knowledge.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're at a restaurant and the waiter knows you by face (you're "logged in"). 
+                A prankster at another table writes a note that says "Charge $100 to table 5's bill" 
+                and gives it to a passing waiter. The waiter, recognizing you as the customer at table 5, 
+                processes the charge without verifying it came from you. CSRF protection is like the 
+                waiter asking for your signature or a secret code before processing any charges.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                CSRF exploits the fact that browsers automatically send cookies with every request to 
+                a domain. If a user is authenticated with a session cookie, any request to that domain 
+                — even from a third-party site — will include that cookie.
+            </p>
+            <p>How the attack works:</p>
+            <ol>
+                <li>User logs into <code>bank.com</code> and receives a session cookie</li>
+                <li>User visits <code>evil.com</code> in another tab</li>
+                <li><code>evil.com</code> contains: <code>&lt;img src="https://bank.com/transfer?to=attacker&amount=1000"&gt;</code></li>
+                <li>Browser sends the request to <code>bank.com</code> with the user's cookie</li>
+                <li>Bank processes the transfer because the request appears legitimate</li>
+            </ol>
+
+            <h2>CSRF Protection</h2>
+            <p>
+                Spring Security provides multiple CSRF protection mechanisms:
+            </p>
+            <ul>
+                <li><strong>Synchronizer Token Pattern:</strong> Server generates a unique token per session; forms must include this token</li>
+                <li><strong>SameSite Cookies:</strong> Cookie attribute that prevents cross-origin requests</li>
+                <li><strong>Referer/Origin Header Validation:</strong> Verify the request came from your site</li>
+            </ul>
+
+            <h3>Spring Security CSRF Configuration</h3>
+            <pre><code>@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+    
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+            .csrf(csrf -> csrf
+                .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+            )
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/api/public/**").permitAll()
+                .anyRequest().authenticated()
+            );
+        return http.build();
+    }
+}</code></pre>
+
+            <h3>Frontend: Including CSRF Token</h3>
+            <pre><code>// Fetch CSRF token from cookie or meta tag
+const csrfToken = document.querySelector('meta[name="_csrf"]').content;
+
+fetch('/api/transfer', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-TOKEN': csrfToken  // Include token in header
+    },
+    body: JSON.stringify(data)
+});</code></pre>
+
+            <div class="info-box warning">
+                <strong>Important:</strong> For stateless APIs using JWT or OAuth2, CSRF protection is 
+                typically disabled because the authentication token is not automatically sent by the browser. 
+                However, for session-based authentication (cookies), CSRF protection is essential.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="authentication.html">Authentication</a></li>
+                    <li><a href="authorization.html">Authorization</a></li>
+                    <li><a href="jwt.html">JSON Web Token (JWT)</a></li>
+                    <li><a href="servlet-filter.html">Servlet Filter</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

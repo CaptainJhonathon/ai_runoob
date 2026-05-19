@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servlet API - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Servlet API
+            </nav>
+
+            <h1>Servlet API (Jakarta Servlet)</h1>
+            <p class="glossary-meta">Category: Web Specification | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                The Servlet API is the foundational specification for building web applications in Java. 
+                It defines how a web server (like Tomcat) should receive HTTP requests, pass them to your 
+                Java code, and send responses back to the browser. Spring MVC and Spring Boot build on 
+                top of the Servlet API to provide higher-level abstractions.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Think of the Servlet API as the telephone system. It defines how phones connect, how 
+                dialing works, and how voice is transmitted. Spring MVC is like a smart assistant that 
+                sits on top of the phone system — it answers calls, routes them to the right department, 
+                and takes messages. You rarely interact with the phone system directly; you use the 
+                assistant. But the assistant still needs the phone system to work.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                The Servlet API is part of <a href="jakarta-ee.html">Jakarta EE</a> (formerly Java EE). 
+                It defines a standard way for Java classes (servlets) to handle HTTP requests.
+            </p>
+            <p>Core interfaces and classes:</p>
+            <ul>
+                <li><strong>Servlet:</strong> Base interface all servlets must implement</li>
+                <li><strong>HttpServlet:</strong> Abstract class for HTTP-specific servlets</li>
+                <li><strong>ServletRequest / HttpServletRequest:</strong> Represents an incoming request</li>
+                <li><strong>ServletResponse / HttpServletResponse:</strong> Represents the outgoing response</li>
+                <li><strong>ServletContext:</strong> Shared context for the web application</li>
+                <li><strong>Filter:</strong> Intercepts requests before they reach servlets</li>
+                <li><strong>ServletContainer:</strong> Server that runs servlets (Tomcat, Jetty, Undertow)</li>
+            </ul>
+
+            <h3>Servlet Lifecycle</h3>
+            <pre><code>1. Load & Instantiate
+   → Container creates servlet instance
+
+2. init(ServletConfig config)
+   → One-time initialization
+   → Called once per servlet
+
+3. service(ServletRequest req, ServletResponse res)
+   → Called for EVERY request
+   → For HttpServlet, dispatches to doGet/doPost/etc.
+
+4. destroy()
+   → Cleanup before servlet is removed
+   → Called once when application shuts down</code></pre>
+
+            <h3>Basic Servlet Example</h3>
+            <pre><code>@WebServlet("/hello")
+public class HelloServlet extends HttpServlet {
+    
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) 
+            throws ServletException, IOException {
+        
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+        out.println("&lt;html&gt;&lt;body&gt;");
+        out.println("&lt;h1&gt;Hello, " + req.getParameter("name") + "!&lt;/h1&gt;");
+        out.println("&lt;/body&gt;&lt;/html&gt;");
+    }
+}</code></pre>
+
+            <h3>How Spring Uses Servlets</h3>
+            <pre><code>// Spring MVC's DispatcherServlet is the single servlet
+// that handles ALL requests and routes them to controllers
+
+// web.xml (traditional) or Java config:
+@Bean
+public ServletRegistrationBean&lt;DispatcherServlet&gt; dispatcherServlet() {
+    ServletRegistrationBean&lt;DispatcherServlet&gt; registration = 
+        new ServletRegistrationBean&lt;&gt;(new DispatcherServlet(), "/");
+    registration.setLoadOnStartup(1);
+    return registration;
+}
+
+// Spring Boot auto-configures this for you!
+// The DispatcherServlet receives all requests and delegates
+// to @Controller methods based on @RequestMapping annotations</code></pre>
+
+            <h2>Servlet API Versions</h2>
+            <table>
+                <tr>
+                    <th>Version</th>
+                    <th>Package</th>
+                    <th>Key Features</th>
+                </tr>
+                <tr>
+                    <td>Servlet 4.0</td>
+                    <td>javax.servlet</td>
+                    <td>HTTP/2 push</td>
+                </tr>
+                <tr>
+                    <td>Servlet 5.0</td>
+                    <td>jakarta.servlet</td>
+                    <td>Jakarta namespace migration</td>
+                </tr>
+                <tr>
+                    <td>Servlet 6.0</td>
+                    <td>jakarta.servlet</td>
+                    <td>Virtual threads, session cookie config</td>
+                </tr>
+            </table>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> In modern Spring Boot applications, you rarely write 
+                servlets directly. However, understanding the Servlet API is crucial for debugging 
+                issues with filters, request/response wrappers, and container-specific behavior.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="servlet-filter.html">Servlet Filter</a></li>
+                    <li><a href="rest-api.html">REST API</a></li>
+                    <li><a href="jakarta-ee.html">Jakarta EE</a></li>
+                    <li><a href="bean.html">Spring Bean</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

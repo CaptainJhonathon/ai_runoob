@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JVM (Java Virtual Machine) - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Java Virtual Machine (JVM)
+            </nav>
+
+            <h1>Java Virtual Machine (JVM)</h1>
+            <p class="glossary-meta">Category: Runtime Environment | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                The JVM is a virtual computer that runs Java programs. When you write Java code, it gets 
+                compiled into bytecode — a special format that the JVM understands. The JVM then translates 
+                this bytecode into instructions that your actual computer can execute. This means Java 
+                programs can run on any device that has a JVM, whether it's Windows, Mac, Linux, or even 
+                a smartphone.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Think of the JVM as a universal translator at the United Nations. Speakers from different 
+                countries (different operating systems) all speak their native language, but the translator 
+                (JVM) converts everything into a common language that everyone understands. Java code is 
+                like speaking in this common language — the JVM translates it so any computer can understand it.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                The JVM is an abstract computing machine that enables a computer to run Java programs. 
+                It provides:
+            </p>
+            <ul>
+                <li><strong>Platform Independence:</strong> "Write once, run anywhere" through bytecode</li>
+                <li><strong>Memory Management:</strong> Automatic garbage collection of unused objects</li>
+                <li><strong>Security:</strong> Bytecode verification and sandbox execution</li>
+                <li><strong>Performance:</strong> Just-In-Time (JIT) compilation to native machine code</li>
+                <li><strong>Multithreading:</strong> Built-in support for concurrent execution</li>
+            </ul>
+
+            <h3>JVM Architecture</h3>
+            <pre><code>+------------------------------------------+
+|           Java Source Code (.java)       |
++--------------------+---------------------+
+                     | javac (compile)
+                     v
++------------------------------------------+
+|           Bytecode (.class files)        |
++--------------------+---------------------+
+                     | Class Loader
+                     v
++------------------------------------------+
+|  JVM Runtime Data Areas:                 |
+|  - Method Area (class metadata)          |
+|  - Heap (objects)                        |
+|  - Stack (method calls, local vars)      |
+|  - Program Counter Register              |
+|  - Native Method Stack                   |
++--------------------+---------------------+
+                     | Execution Engine
+                     v
++------------------------------------------+
+|  - Interpreter (executes bytecode)       |
+|  - JIT Compiler (compiles hot code)      |
+|  - Garbage Collector (cleans memory)     |
++--------------------+---------------------+
+                     | Native Interface
+                     v
++------------------------------------------+
+|       Operating System / Hardware        |
++------------------------------------------+</code></pre>
+
+            <h2>JVM Languages</h2>
+            <p>
+                The JVM isn't just for Java. Many languages compile to JVM bytecode:
+            </p>
+            <ul>
+                <li><strong>Kotlin:</strong> Modern, concise alternative to Java (official Android language)</li>
+                <li><strong>Scala:</strong> Functional and object-oriented programming</li>
+                <li><strong>Groovy:</strong> Dynamic language with scripting capabilities</li>
+                <li><strong>Clojure:</strong> Lisp dialect for functional programming</li>
+            </ul>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Understanding JVM internals (garbage collection 
+                algorithms, heap tuning, JIT compilation) is essential for diagnosing performance 
+                issues in production Spring applications.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="bean.html">Spring Bean</a></li>
+                    <li><a href="application-context.html">ApplicationContext</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

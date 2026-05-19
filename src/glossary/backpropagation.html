@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backpropagation - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Backpropagation
+            </nav>
+
+            <h1>Backpropagation</h1>
+            <p class="glossary-meta">Category: AI Math | Difficulty: Advanced</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>Backpropagation</strong> is the algorithm that tells a neural network how much
+                each connection (weight) contributed to the final error. It works backward from the
+                output, distributing blame layer by layer until every weight knows how to adjust.
+            </p>
+            <p>
+                Without backpropagation, training deep networks would be impossible. It is the reason
+                neural networks with hundreds of layers can learn — each layer receives precise
+                feedback about what it did wrong.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine a factory assembly line where the final product is defective. Backpropagation
+                is like tracing the defect backward through each workstation. The last worker made a
+                small error, which was amplified by the worker before them, who used a slightly wrong
+                tool setting. You trace all the way back to the first worker and tell each one exactly
+                how their mistake contributed to the final defect.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Backpropagation is an efficient algorithm for computing gradients in neural networks
+                using the <strong>chain rule</strong> from calculus. It consists of two phases:
+            </p>
+            <ol>
+                <li><strong>Forward Pass:</strong> Compute predictions and loss by propagating input through the network</li>
+                <li><strong>Backward Pass:</strong> Compute gradients of the loss with respect to each parameter by applying the chain rule in reverse</li>
+            </ol>
+            <h3>Chain Rule Application</h3>
+            <p>
+                If loss L depends on y, and y depends on weight w, then:
+                <code>∂L/∂w = (∂L/∂y) * (∂y/∂w)</code>
+            </p>
+            <p>
+                In a multi-layer network, this extends through every layer. The gradient at layer l
+                depends on the gradient at layer l+1, creating a recursive computation that flows
+                backward from output to input.
+            </p>
+            <h3>Vanishing &amp; Exploding Gradients</h3>
+            <ul>
+                <li><strong>Vanishing:</strong> Gradients become extremely small in early layers, preventing learning. Solved by ReLU, residual connections, and batch normalization.</li>
+                <li><strong>Exploding:</strong> Gradients grow exponentially, causing unstable updates. Solved by gradient clipping.</li>
+            </ul>
+
+            <pre><code>import numpy as np
+
+# Manual backpropagation for a 2-layer network
+# Layer 1: z1 = W1*x + b1, a1 = relu(z1)
+# Layer 2: z2 = W2*a1 + b2, a2 = sigmoid(z2)
+# Loss: L = (a2 - y)^2
+
+def relu(x): return np.maximum(0, x)
+def relu_deriv(x): return (x > 0).astype(float)
+def sigmoid(x): return 1 / (1 + np.exp(-x))
+def sigmoid_deriv(x): return sigmoid(x) * (1 - sigmoid(x))
+
+# Initialize
+np.random.seed(42)
+W1 = np.random.randn(2, 3) * 0.1
+b1 = np.zeros((1, 3))
+W2 = np.random.randn(3, 1) * 0.1
+b2 = np.zeros((1, 1))
+
+# Forward pass
+x = np.array([[1.0, 2.0]])      # Input
+y = np.array([[1.0]])           # Target
+
+z1 = x @ W1 + b1
+a1 = relu(z1)
+z2 = a1 @ W2 + b2
+a2 = sigmoid(z2)
+loss = np.mean((a2 - y)**2)
+
+# Backward pass
+dL_da2 = 2 * (a2 - y)
+dL_dz2 = dL_da2 * sigmoid_deriv(z2)
+dL_dW2 = a1.T @ dL_dz2
+dL_db2 = np.sum(dL_dz2, axis=0, keepdims=True)
+
+dL_da1 = dL_dz2 @ W2.T
+dL_dz1 = dL_da1 * relu_deriv(z1)
+dL_dW1 = x.T @ dL_dz1
+dL_db1 = np.sum(dL_dz1, axis=0, keepdims=True)
+
+print(f"Loss: {loss:.4f}")
+print(f"dL/dW2 shape: {dL_dW2.shape}")
+print(f"dL/dW1 shape: {dL_dW1.shape}")</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="gradient-descent.html">Gradient Descent</a></li>
+                    <li><a href="neural-network.html">Neural Network</a></li>
+                    <li><a href="deep-learning.html">Deep Learning</a></li>
+                    <li><a href="activation-function.html">Activation Function</a></li>
+                    <li><a href="../pages/ai-deep-learning.html">Deep Learning Tutorial</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

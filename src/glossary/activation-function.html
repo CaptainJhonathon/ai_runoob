@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activation Function - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Activation Function
+            </nav>
+
+            <h1>Activation Function</h1>
+            <p class="glossary-meta">Category: AI Math | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                An <strong>activation function</strong> is like a decision-maker inside each neuron of a neural
+                network. After a neuron calculates a weighted sum of its inputs, the activation function decides
+                whether and how strongly that neuron should "fire" and pass a signal to the next layer.
+            </p>
+            <p>
+                Without activation functions, a neural network would just be a series of linear calculations,
+                which means it could only learn straight-line relationships. Activation functions introduce
+                non-linearity, allowing networks to learn complex patterns like curves, boundaries, and
+                intricate shapes.
+            </p>
+            <p>
+                The most common activation functions are:
+            </p>
+            <ul>
+                <li><strong>ReLU (Rectified Linear Unit):</strong> If the input is positive, pass it through unchanged; if negative, output zero. Simple and effective.</li>
+                <li><strong>Sigmoid:</strong> Squeezes any input into a value between 0 and 1. Good for probabilities but suffers from vanishing gradients.</li>
+                <li><strong>Tanh:</strong> Similar to sigmoid but outputs values between -1 and 1. Centered around zero, which helps training.</li>
+                <li><strong>Softmax:</strong> Converts a list of numbers into probabilities that sum to 1. Used in the final layer for classification.</li>
+            </ul>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine a thermostat controlling your home's heating. The thermostat receives a temperature
+                reading (weighted input) and must decide whether to turn the heater on and how high.
+            </p>
+            <p>
+                <strong>ReLU</strong> is like a simple on/off switch with a dimmer: if it's cold (positive signal),
+                turn the heat on proportional to how cold it is. If it's warm enough (negative signal), do
+                nothing — heater stays off.
+            </p>
+            <p>
+                <strong>Sigmoid</strong> is like a very cautious thermostat that always outputs something between
+                "completely off" and "full blast." Even when it's slightly chilly, it turns the heat on a little
+                bit. But it's hard to tell the difference between "pretty cold" and "freezing" because it
+                saturates — the response barely changes at extremes.
+            </p>
+            <p>
+                <strong>Softmax</strong> is like a smart home system choosing between heating, cooling, and
+                ventilation. It looks at all three options and assigns each a probability, ensuring they add
+                up to 100%. The system picks the option with the highest probability.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                An activation function <em>σ: R → R</em> introduces non-linearity into a neural network.
+                Without it, composing linear transformations <em>W<sub>2</sub>(W<sub>1</sub>x + b<sub>1</sub>) + b<sub>2</sub></em>
+                would collapse to a single linear transformation, limiting the network to linear decision boundaries.
+            </p>
+
+            <h3>ReLU (Rectified Linear Unit)</h3>
+            <p style="text-align: center;">
+                <em>ReLU(x) = max(0, x)</em>
+            </p>
+            <p>
+                <strong>Pros:</strong> Computationally cheap; avoids vanishing gradient for positive inputs;
+                induces sparsity (many neurons output zero).<br>
+                <strong>Cons:</strong> "Dying ReLU" problem — neurons with negative pre-activations have zero
+                gradient and stop learning. Variants like Leaky ReLU (α = 0.01) and PReLU address this.
+            </p>
+
+            <h3>Sigmoid</h3>
+            <p style="text-align: center;">
+                <em>σ(x) = 1 / (1 + e<sup>-x</sup>)</em>
+            </p>
+            <p>
+                <strong>Pros:</strong> Smooth, differentiable; outputs in (0,1) interpretable as probabilities.<br>
+                <strong>Cons:</strong> Vanishing gradient for |x| &gt; 5 (saturation); outputs not zero-centered,
+                causing zigzag dynamics in gradient descent. Rarely used in hidden layers today.
+            </p>
+
+            <h3>Tanh (Hyperbolic Tangent)</h3>
+            <p style="text-align: center;">
+                <em>tanh(x) = (e<sup>x</sup> - e<sup>-x</sup>) / (e<sup>x</sup> + e<sup>-x</sup>)</em>
+            </p>
+            <p>
+                <strong>Pros:</strong> Zero-centered outputs (-1, 1); stronger gradients than sigmoid.<br>
+                <strong>Cons:</strong> Still suffers from vanishing gradients at extremes. Used in RNNs and
+                some specialized architectures.
+            </p>
+
+            <h3>Softmax</h3>
+            <p style="text-align: center;">
+                <em>softmax(x<sub>i</sub>) = e<sup>x<sub>i</sub></sup> / Σ<sub>j</sub> e<sup>x<sub>j</sub></sup></em>
+            </p>
+            <p>
+                <strong>Pros:</strong> Outputs form a valid probability distribution (sum to 1); amplifies
+                differences (winner-take-all effect).<br>
+                <strong>Cons:</strong> Numerically unstable for large inputs (fixed by subtracting max before
+                exponentiation). Used exclusively in output layers for multi-class classification.
+            </p>
+
+            <h3>Modern Variants</h3>
+            <ul>
+                <li><strong>GELU:</strong> <em>x · Φ(x)</em> where Φ is the Gaussian CDF. Smoother than ReLU; used in BERT, GPT, and Vision Transformers</li>
+                <li><strong>Swish/SiLU:</strong> <em>x · σ(x)</em>. Self-gated activation; outperforms ReLU in deep networks</li>
+                <li><strong>Mish:</strong> <em>x · tanh(softplus(x))</em>. Smooth, non-monotonic; strong performance in computer vision</li>
+            </ul>
+
+            <pre><code># Activation Functions: Plot and Compare with Matplotlib
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define activation functions
+def relu(x):
+    return np.maximum(0, x)
+
+def sigmoid(x):
+    return 1 / (1 + np.exp(-np.clip(x, -500, 500)))
+
+def tanh(x):
+    return np.tanh(x)
+
+def leaky_relu(x, alpha=0.01):
+    return np.where(x &gt; 0, x, alpha * x)
+
+def gelu(x):
+    # Gaussian Error Linear Unit approximation
+    return 0.5 * x * (1 + np.tanh(np.sqrt(2 / np.pi) * (x + 0.044715 * x**3)))
+
+def softmax(x):
+    # For visualization, apply to each element independently
+    exp_x = np.exp(x - np.max(x))
+    return exp_x / np.sum(exp_x)
+
+# Generate input range
+x = np.linspace(-5, 5, 500)
+
+# Create subplots
+fig, axes = plt.subplots(2, 3, figsize=(15, 10))
+fig.suptitle('Common Activation Functions', fontsize=16, fontweight='bold')
+
+functions = [
+    ('ReLU', relu, 'tab:blue'),
+    ('Sigmoid', sigmoid, 'tab:orange'),
+    ('Tanh', tanh, 'tab:green'),
+    ('Leaky ReLU (α=0.01)', leaky_relu, 'tab:red'),
+    ('GELU', gelu, 'tab:purple'),
+    ('Softmax (on range)', lambda x: softmax(x), 'tab:brown')
+]
+
+for ax, (name, func, color) in zip(axes.flat, functions):
+    y = func(x)
+    ax.plot(x, y, color=color, linewidth=2)
+    ax.axhline(y=0, color='black', linewidth=0.5)
+    ax.axvline(x=0, color='black', linewidth=0.5)
+    ax.set_title(name, fontsize=12, fontweight='bold')
+    ax.set_xlabel('x')
+    ax.set_ylabel('f(x)')
+    ax.grid(True, alpha=0.3)
+    ax.set_xlim(-5, 5)
+
+plt.tight_layout()
+plt.savefig('activation_functions.png', dpi=150, bbox_inches='tight')
+print("Saved plot to activation_functions.png")
+
+# Print key properties table
+print("\n" + "=" * 70)
+print("Activation Function Comparison")
+print("=" * 70)
+print(f"{'Function':&lt;20} {'Range':&lt;20} {'Zero-Centered':&lt;15} {'Vanishing Grad'}")
+print("-" * 70)
+print(f"{'ReLU':&lt;20} {'[0, +∞)':&lt;20} {'No':&lt;15} {'No (for x&gt;0)'}")
+print(f"{'Sigmoid':&lt;20} {'(0, 1)':&lt;20} {'No':&lt;15} {'Yes'}")
+print(f"{'Tanh':&lt;20} {'(-1, 1)':&lt;20} {'Yes':&lt;15} {'Yes'}")
+print(f"{'Leaky ReLU':&lt;20} {'(-∞, +∞)':&lt;20} {'No':&lt;15} {'No'}")
+print(f"{'GELU':&lt;20} {'(-∞, +∞)':&lt;20} {'Approximate':&lt;15} {'No'}")
+print(f"{'Softmax':&lt;20} {'(0, 1), sum=1':&lt;20} {'N/A':&lt;15} {'N/A (output)'}")
+print("=" * 70)
+
+# Demonstrate ReLU's dying neuron problem
+print("\n--- ReLU Dying Neuron Demonstration ---")
+negative_input = np.array([-2.0, -1.0, -0.5, 0.0, 0.5, 1.0, 2.0])
+relu_output = relu(negative_input)
+relu_gradient = np.where(negative_input &gt; 0, 1, 0)
+print(f"Input:     {negative_input}")
+print(f"ReLU out:  {relu_output}")
+print(f"Gradient:  {relu_gradient}")
+print("Note: All negative inputs have ZERO gradient — neurons can 'die'!")</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="neural-network.html">Neural Network</a></li>
+                    <li><a href="backpropagation.html">Backpropagation</a></li>
+                    <li><a href="gradient-descent.html">Gradient Descent</a></li>
+                    <li><a href="deep-learning.html">Deep Learning</a></li>
+                    <li><a href="neural-network.html">Perceptron</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

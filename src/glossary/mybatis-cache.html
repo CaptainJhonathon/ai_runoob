@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyBatis Cache - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / MyBatis Cache
+            </nav>
+
+            <h1>MyBatis Cache</h1>
+            <p class="glossary-meta">Category: MyBatis | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                MyBatis Cache stores query results in memory so that identical queries don't need to 
+                hit the database repeatedly. If your app asks "What's user #5's name?" ten times, the 
+                first query goes to the database, and the next nine answers come from memory — much faster.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're a librarian. The first time someone asks for a specific book, you walk 
+                to the shelf, find it, and bring it back. But you're smart — you keep a copy on your 
+                desk. The next ten people who ask for the same book get it instantly from your desk. 
+                MyBatis cache is that desk — it keeps frequently requested data close at hand.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                MyBatis provides a two-level caching architecture:
+            </p>
+
+            <h3>First-Level Cache (Local Session Cache)</h3>
+            <ul>
+                <li>Enabled by default, cannot be disabled</li>
+                <li>Scoped to a single SqlSession</li>
+                <li>Cleared when session is closed or on commit</li>
+                <li>Prevents repeated queries within the same transaction</li>
+            </ul>
+
+            <h3>Second-Level Cache (Global Mapper Cache)</h3>
+            <ul>
+                <li>Disabled by default, must be explicitly enabled</li>
+                <li>Shared across SqlSessions</li>
+                <li>Scoped to a mapper namespace</li>
+                <li>Requires cacheable result objects (Serializable)</li>
+            </ul>
+
+            <pre><code>// Enable second-level cache in mapper XML
+&lt;mapper namespace="com.example.mappers.UserMapper"&gt;
+    &lt;cache 
+        eviction="LRU"
+        flushInterval="60000"
+        size="512"
+        readOnly="false"
+        blocking="true"/&gt;
+    
+    &lt;select id="findById" resultType="User" useCache="true"&gt;
+        SELECT * FROM users WHERE id = #{id}
+    &lt;/select&gt;
+&lt;/mapper&gt;
+
+// Or with annotations
+@CacheNamespace(eviction = LruCache.class, flushInterval = 60000)
+public interface UserMapper { ... }</code></pre>
+
+            <h2>Cache Eviction Policies</h2>
+            <table>
+                <tr>
+                    <th>Policy</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>LRU</code></td>
+                    <td>Least Recently Used — removes oldest accessed entries</td>
+                </tr>
+                <tr>
+                    <td><code>FIFO</code></td>
+                    <td>First In First Out — removes oldest added entries</td>
+                </tr>
+                <tr>
+                    <td><code>SOFT</code></td>
+                    <td>Soft references — garbage collected when memory is low</td>
+                </tr>
+                <tr>
+                    <td><code>WEAK</code></td>
+                    <td>Weak references — garbage collected aggressively</td>
+                </tr>
+            </table>
+
+            <div class="info-box warning">
+                <strong>Cache Consistency:</strong> Second-level cache can cause stale data in 
+                distributed environments. For multi-instance deployments, use a distributed cache 
+                like Redis or Ehcache with clustering support instead of MyBatis's built-in cache.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="sql-session.html">SqlSession</a></li>
+                    <li><a href="mapper-interface.html">Mapper Interface</a></li>
+                    <li><a href="redis.html">Redis</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

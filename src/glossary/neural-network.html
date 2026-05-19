@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Network - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Neural Network
+            </nav>
+
+            <h1>Neural Network</h1>
+            <p class="glossary-meta">Category: AI Core | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                A <strong>Neural Network</strong> is a computer system inspired by the human brain. Just as
+                your brain has billions of neurons connected by synapses, a neural network has artificial
+                "neurons" organized in layers that pass signals to each other.
+            </p>
+            <p>
+                Each neuron receives inputs, multiplies them by <strong>weights</strong> (importance factors),
+                adds a <strong>bias</strong> (a baseline adjustment), and passes the result through an activation
+                function to produce an output. By adjusting weights and biases during training, the network
+                learns to recognize patterns.
+            </p>
+            <p>
+                A simple neural network has three parts: an <strong>input layer</strong> (receives data),
+                <strong>hidden layers</strong> (process the data), and an <strong>output layer</strong> (produces
+                the result).
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine a team of judges evaluating a talent show. Each judge (neuron) looks at different
+                aspects of a performance: one judges singing, another judges dancing, another judges stage
+                presence. Each judge assigns a weight to their criteria — singing might be worth 40%, dancing
+                30%, and stage presence 30%.
+            </p>
+            <p>
+                The judges pass their scores to a head judge (next layer), who combines them with her own
+                weights to make a final decision. During rehearsals (training), the judges adjust their
+                weights based on which performances actually won in the past. Over time, they get better
+                at predicting winners.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                A neural network is a parametric function approximator composed of interconnected computational
+                units called neurons or perceptrons. The foundational unit is the <strong>perceptron</strong>,
+                which computes:
+            </p>
+            <p style="text-align: center;">
+                <em>z = w<sup>T</sup>x + b,  &nbsp;  output = σ(z)</em>
+            </p>
+            <p>
+                where <em>w ∈ R<sup>n</sup></em> is the weight vector, <em>x ∈ R<sup>n</sup></em> is the input,
+                <em>b ∈ R</em> is the bias, and <em>σ</em> is a non-linear activation function.
+            </p>
+
+            <h3>Multi-Layer Architecture</h3>
+            <p>
+                A feedforward neural network with <em>L</em> layers computes:
+            </p>
+            <p style="text-align: center;">
+                <em>a<sup>[l]</sup> = σ(W<sup>[l]</sup>a<sup>[l-1]</sup> + b<sup>[l]</sup>)</em>
+            </p>
+            <p>
+                where <em>W<sup>[l]</sup> ∈ R<sup>n<sub>l</sub> × n<sub>l-1</sub></sup></em> is the weight
+                matrix and <em>b<sup>[l]</sup> ∈ R<sup>n<sub>l</sub></sup></em> is the bias vector for layer <em>l</em>.
+                The <strong>forward pass</strong> propagates input through successive layers to produce the output.
+            </p>
+
+            <h3>Universal Approximation Theorem</h3>
+            <p>
+                A feedforward network with a single hidden layer containing a finite number of neurons can
+                approximate any continuous function on compact subsets of R<sup>n</sup>, given appropriate
+                activation functions. However, deeper networks often learn more efficiently with fewer parameters.
+            </p>
+
+            <h3>Training via Backpropagation</h3>
+            <p>
+                Networks are trained by minimizing a loss function <em>L(θ)</em> where <em>θ = {W, b}</em>.
+                Gradients <em>∂L/∂W</em> and <em>∂L/∂b</em> are computed via the chain rule (backpropagation)
+                and parameters are updated using gradient descent or its variants (Adam, RMSprop).
+            </p>
+
+            <pre><code># Neural Network: Simple NumPy Implementation with Forward Pass
+
+import numpy as np
+
+# Set random seed for reproducibility
+np.random.seed(42)
+
+class SimpleNeuralNetwork:
+    def __init__(self, input_size, hidden_size, output_size):
+        # Initialize weights with Xavier initialization
+        self.W1 = np.random.randn(input_size, hidden_size) * np.sqrt(2.0 / input_size)
+        self.b1 = np.zeros((1, hidden_size))
+        self.W2 = np.random.randn(hidden_size, output_size) * np.sqrt(2.0 / hidden_size)
+        self.b2 = np.zeros((1, output_size))
+
+    def relu(self, z):
+        """ReLU activation: max(0, z)"""
+        return np.maximum(0, z)
+
+    def sigmoid(self, z):
+        """Sigmoid activation for binary output"""
+        return 1 / (1 + np.exp(-np.clip(z, -500, 500)))
+
+    def forward(self, X):
+        """Forward pass through the network"""
+        # Layer 1: input -> hidden
+        self.z1 = np.dot(X, self.W1) + self.b1
+        self.a1 = self.relu(self.z1)
+
+        # Layer 2: hidden -> output
+        self.z2 = np.dot(self.a1, self.W2) + self.b2
+        self.a2 = self.sigmoid(self.z2)
+
+        return self.a2
+
+# Create a network: 2 inputs, 4 hidden neurons, 1 output
+nn = SimpleNeuralNetwork(input_size=2, hidden_size=4, output_size=1)
+
+# Example: XOR-like problem (binary classification)
+X = np.array([[0, 0],
+              [0, 1],
+              [1, 0],
+              [1, 1]])
+
+# Forward pass
+output = nn.forward(X)
+print("Network predictions (before training):")
+for i, x in enumerate(X):
+    print(f"  Input {x} -> Output: {output[i][0]:.4f}")
+
+# Show learned parameters shape
+print(f"\nW1 shape: {nn.W1.shape}  (input -> hidden)")
+print(f"W2 shape: {nn.W2.shape}  (hidden -> output)")
+print(f"Total parameters: {np.prod(nn.W1.shape) + np.prod(nn.b1.shape) + np.prod(nn.W2.shape) + np.prod(nn.b2.shape)}")</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="machine-learning.html">Machine Learning</a></li>
+                    <li><a href="deep-learning.html">Deep Learning</a></li>
+                    <li><a href="neural-network.html">Perceptron</a></li>
+                    <li><a href="backpropagation.html">Backpropagation</a></li>
+                    <li><a href="activation-function.html">Activation Function</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

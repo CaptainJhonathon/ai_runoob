@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokenization - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Tokenization
+            </nav>
+
+            <h1>Tokenization</h1>
+            <p class="glossary-meta">Category: NLP | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>Tokenization</strong> is the process of breaking text into smaller pieces called
+                <strong>tokens</strong> that a computer can understand. Just as you read words one at a time,
+                AI models process tokens one at a time.
+            </p>
+            <p>
+                The simplest approach is <strong>whitespace tokenization</strong>: split text on spaces.
+                "Hello world" becomes [&quot;Hello&quot;, &quot;world&quot;]. But this fails for languages
+                without spaces (like Chinese) and creates problems with punctuation, contractions (&quot;don't&quot;),
+                and rare words.
+            </p>
+            <p>
+                Modern AI uses <strong>subword tokenization</strong>, which breaks words into smaller meaningful
+                pieces. This way, the model can understand "unhappiness" as "un" + "happiness" even if it
+                has never seen that exact word before. The two most popular algorithms are:
+            </p>
+            <ul>
+                <li><strong>BPE (Byte Pair Encoding):</strong> Starts with individual characters and iteratively merges the most frequent pairs. Used by GPT models.</li>
+                <li><strong>WordPiece:</strong> Similar to BPE but optimizes for language model likelihood rather than frequency. Used by BERT.</li>
+            </ul>
+            <p>
+                The complete set of tokens the model knows is called its <strong>vocabulary</strong>. GPT-4's
+                vocabulary contains about 100,000 tokens.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine learning to read in a foreign language. At first, you might try to memorize every
+                word as an indivisible symbol. But there are millions of words! Instead, you learn the alphabet,
+                common prefixes and suffixes, and root words. Now you can read words you've never seen before
+                by breaking them into familiar pieces.
+            </p>
+            <p>
+                Tokenization is like this. Whitespace tokenization is memorizing whole words — simple but
+                limited. Subword tokenization is learning to decompose: "unbelievable" = &quot;un&quot; + &quot;believ&quot; +
+                &quot;able&quot;. The model only needs to know a few thousand subwords to represent almost any word
+                in the language.
+            </p>
+            <p>
+                BPE is like a linguist who studies millions of texts and notices that "th" appears together
+                very often, so they decide "th" should be its own symbol. They keep doing this until they
+                have an efficient set of symbols that covers the language well.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Tokenization is the first step in NLP pipelines, converting raw text into a sequence of
+                discrete symbols from a finite vocabulary <em>V</em>. The choice of tokenization strategy
+                significantly impacts model performance, vocabulary size, and out-of-vocabulary handling.
+            </p>
+
+            <h3>Whitespace and Rule-Based Tokenization</h3>
+            <p>
+                Simple approaches split on whitespace and punctuation. While fast, they produce large
+                vocabularies and cannot handle unseen words. For example, "tokenization" and "tokenize"
+                are treated as entirely unrelated tokens despite sharing a root.
+            </p>
+
+            <h3>Byte Pair Encoding (BPE)</h3>
+            <p>
+                BPE (Sennrich et al., 2016) starts with a character-level vocabulary and iteratively merges
+                the most frequent adjacent token pairs:
+            </p>
+            <ol>
+                <li>Initialize vocabulary with all unique characters in the corpus</li>
+                <li>Count all adjacent token pairs in the tokenized corpus</li>
+                <li>Merge the most frequent pair into a new token</li>
+                <li>Add the new token to vocabulary; update all occurrences in corpus</li>
+                <li>Repeat until vocabulary reaches target size</li>
+            </ol>
+            <p>
+                BPE prevents out-of-vocabulary issues: any word can be represented as a sequence of known
+                subwords or ultimately characters. GPT-2/3/4 use BPE with a vocabulary of ~50K tokens.
+            </p>
+
+            <h3>WordPiece</h3>
+            <p>
+                WordPiece (Schuster &amp; Nakajima, 2012) is similar but selects merges based on maximizing
+                the likelihood of the training data rather than raw frequency. Used by BERT, it produces
+                vocabularies where common words remain whole while rare words are decomposed.
+            </p>
+
+            <h3>Tokenization Trade-offs</h3>
+            <ul>
+                <li><strong>Vocabulary size:</strong> Larger vocabularies = fewer tokens per text but more parameters to learn</li>
+                <li><strong>Sequence length:</strong> Character-level tokenization produces very long sequences; word-level produces shorter ones</li>
+                <li><strong>Semantic preservation:</strong> Subword methods preserve morphological relationships (&quot;run&quot;, &quot;running&quot;, &quot;runner&quot; share &quot;run&quot;)</li>
+                <li><strong>Language coverage:</strong> BPE handles multilingual text well; whitespace fails for agglutinative languages</li>
+            </ul>
+
+            <pre><code># Tokenization: Simple Whitespace and BPE-Style Tokenization in Python
+
+import re
+from collections import defaultdict
+
+# ========== 1. Simple Whitespace Tokenization ==========
+
+def whitespace_tokenize(text):
+    """Split text on whitespace and strip punctuation."""
+    # Lowercase and split on non-alphanumeric
+    tokens = re.findall(r"\b\w+\b", text.lower())
+    return tokens
+
+text = "Hello, world! Tokenization is important for NLP."
+print("Original text:", text)
+print("Whitespace tokens:", whitespace_tokenize(text))
+
+
+# ========== 2. Simple BPE-Style Tokenization ==========
+
+class SimpleBPE:
+    """A simplified BPE tokenizer for demonstration."""
+
+    def __init__(self, vocab_size=50):
+        self.vocab_size = vocab_size
+        self.vocab = set()
+        self.merges = []
+
+    def get_stats(self, tokens):
+        """Count frequency of adjacent pairs."""
+        pairs = defaultdict(int)
+        for word_tokens in tokens:
+            for i in range(len(word_tokens) - 1):
+                pairs[(word_tokens[i], word_tokens[i+1])] += 1
+        return pairs
+
+    def merge_vocab(self, tokens, pair):
+        """Merge all occurrences of a pair in the token list."""
+        new_tokens = []
+        bigram = re.escape(' '.join(pair))
+        pattern = re.compile(r'(?&lt;!\S)' + bigram + r'(?!\S)')
+
+        for word_tokens in tokens:
+            word_str = ' '.join(word_tokens)
+            word_str = pattern.sub(''.join(pair), word_str)
+            new_tokens.append(word_str.split(' '))
+        return new_tokens
+
+    def train(self, corpus):
+        """Train BPE on a corpus of text."""
+        # Pre-tokenize: split into words, then into characters
+        words = whitespace_tokenize(corpus)
+        tokens = [[c for c in word] for word in words]
+
+        # Add all characters to initial vocabulary
+        for word_tokens in tokens:
+            for token in word_tokens:
+                self.vocab.add(token)
+
+        num_merges = self.vocab_size - len(self.vocab)
+
+        for i in range(num_merges):
+            pairs = self.get_stats(tokens)
+            if not pairs:
+                break
+
+            best = max(pairs, key=pairs.get)
+            tokens = self.merge_vocab(tokens, best)
+            self.merges.append(best)
+            self.vocab.add(''.join(best))
+
+        print(f"\nTrained BPE with {len(self.merges)} merges")
+        print(f"Vocabulary size: {len(self.vocab)}")
+
+    def tokenize(self, text):
+        """Tokenize text using learned BPE merges."""
+        words = whitespace_tokenize(text)
+        tokens = [[c for c in word] for word in words]
+
+        for merge in self.merges:
+            tokens = self.merge_vocab(tokens, merge)
+
+        # Flatten
+        result = []
+        for word_tokens in tokens:
+            result.extend(word_tokens)
+        return result
+
+
+# Train on a small corpus
+corpus = """
+Machine learning is a subset of artificial intelligence.
+Deep learning uses neural networks with many layers.
+Natural language processing helps computers understand text.
+Tokenization breaks text into tokens for machine learning models.
+Neural networks learn patterns from data.
+"""
+
+bpe = SimpleBPE(vocab_size=60)
+bpe.train(corpus)
+
+# Tokenize new text
+test_text = "neural networks learn deep learning patterns"
+print(f"\nTest text: '{test_text}'")
+print(f"BPE tokens: {bpe.tokenize(test_text)}")
+
+# Show vocabulary
+print(f"\nSample vocabulary (first 30 tokens):")
+for i, token in enumerate(sorted(bpe.vocab)[:30]):
+    print(f"  {token}", end="")
+    if (i + 1) % 6 == 0:
+        print()
+
+# ========== 3. Subword Analysis ==========
+print("\n--- Subword Analysis ---")
+word = "tokenization"
+print(f"Word: '{word}'")
+print(f"Character-level: {list(word)}")
+print(f"BPE tokenized: {bpe.tokenize(word)}")
+print("Notice how BPE might split rare words into known subwords!")
+
+# ========== 4. Vocabulary Coverage ==========
+print("\n--- Vocabulary Coverage ---")
+test_corpus = "neural machine learning deep networks"
+test_words = set(whitespace_tokenize(test_corpus))
+print(f"Unique words in test: {len(test_words)}")
+print(f"Words: {test_words}")
+
+# Check which words are in vocabulary
+in_vocab = [w for w in test_words if w in bpe.vocab]
+out_of_vocab = [w for w in test_words if w not in bpe.vocab]
+print(f"In vocabulary: {in_vocab}")
+print(f"Out of vocabulary: {out_of_vocab}")
+print("Out-of-vocabulary words will be split into subwords or characters")</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="large-language-model.html">Large Language Model</a></li>
+                    <li><a href="embedding.html">Embedding</a></li>
+                    <li><a href="transformer.html">Transformer</a></li>
+                    <li><a href="tokenization.html">Natural Language Processing</a></li>
+                    <li><a href="machine-learning.html">Machine Learning</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

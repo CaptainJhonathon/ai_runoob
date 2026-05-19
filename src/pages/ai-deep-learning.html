@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Learning &amp; Neural Networks - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring</a>
+            <a href="mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="ai-overview.html" class="nav-link active">AI</a>
+            <a href="../glossary/index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="ai-overview.html">AI</a> / Deep Learning &amp; Neural Networks
+            </nav>
+
+            <h1>Deep Learning &amp; Neural Networks</h1>
+            <p class="glossary-meta">Difficulty: Intermediate | Estimated reading time: 25 minutes</p>
+
+            <h2>What is a Neural Network?</h2>
+            <p>
+                A <a href="../glossary/neural-network.html" class="term-link">neural network</a> is a
+                computational model inspired by the human brain. It consists of interconnected layers
+                of <strong>neurons</strong> (nodes) that process information. Each connection has a
+                <strong>weight</strong> that determines how strongly one neuron influences another.
+            </p>
+            <p>
+                The power of neural networks lies in their ability to learn hierarchical representations.
+                Early layers detect simple features (edges, colors), middle layers combine them into
+                complex patterns (shapes, textures), and final layers recognize high-level concepts
+                (faces, objects, words).
+            </p>
+
+            <h3>The Perceptron: Building Block</h3>
+            <p>
+                The simplest neural unit is the <strong>perceptron</strong>. It takes multiple inputs,
+                multiplies each by a weight, sums them, adds a bias, and passes the result through an
+                <a href="../glossary/activation-function.html" class="term-link">activation function</a>
+                to produce an output.
+            </p>
+
+            <pre><code>import numpy as np
+
+def perceptron(inputs, weights, bias):
+    """
+    A single perceptron unit.
+    inputs:  [x1, x2, ...]
+    weights: [w1, w2, ...]
+    bias:    scalar offset
+    """
+    weighted_sum = np.dot(inputs, weights) + bias
+    output = 1 if weighted_sum > 0 else 0  # Step function
+    return output
+
+# Example: AND gate
+inputs = np.array([1, 1])
+weights = np.array([0.5, 0.5])
+bias = -0.7
+
+result = perceptron(inputs, weights, bias)
+print(f"AND(1,1) = {result}")  # Output: 1</code></pre>
+
+            <h2>Activation Functions</h2>
+            <p>
+                Activation functions introduce non-linearity, allowing neural networks to learn complex
+                patterns. Without them, a multi-layer network would collapse into a single linear
+                transformation.
+            </p>
+
+            <table>
+                <tr>
+                    <th>Function</th>
+                    <th>Formula</th>
+                    <th>Range</th>
+                    <th>Best For</th>
+                </tr>
+                <tr>
+                    <td><strong>ReLU</strong></td>
+                    <td>max(0, x)</td>
+                    <td>[0, +inf)</td>
+                    <td>Hidden layers (default choice)</td>
+                </tr>
+                <tr>
+                    <td><strong>Sigmoid</strong></td>
+                    <td>1 / (1 + e<sup>-x</sup>)</td>
+                    <td>(0, 1)</td>
+                    <td>Binary classification output</td>
+                </tr>
+                <tr>
+                    <td><strong>Tanh</strong></td>
+                    <td>(e<sup>x</sup> - e<sup>-x</sup>) / (e<sup>x</sup> + e<sup>-x</sup>)</td>
+                    <td>(-1, 1)</td>
+                    <td>Hidden layers (centered output)</td>
+                </tr>
+                <tr>
+                    <td><strong>Softmax</strong></td>
+                    <td>e<sup>xi</sup> / sum(e<sup>xj</sup>)</td>
+                    <td>(0, 1), sums to 1</td>
+                    <td>Multi-class classification output</td>
+                </tr>
+            </table>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Use ReLU for hidden layers in almost all cases.
+                It is computationally cheap, avoids the vanishing gradient problem, and empirically
+                works best. Use Sigmoid/Softmax only in the output layer for classification tasks.
+            </div>
+
+            <h2>Training: Forward Pass, Loss, and Backpropagation</h2>
+
+            <h3>Forward Pass</h3>
+            <p>
+                Data flows through the network layer by layer. Each neuron computes a weighted sum
+                of its inputs, adds a bias, and applies an activation function. The final layer
+                produces predictions.
+            </p>
+
+            <h3>Loss Function</h3>
+            <p>
+                The <strong>loss</strong> measures how wrong the predictions are. Common choices:
+            </p>
+            <ul>
+                <li><strong>Mean Squared Error (MSE):</strong> For regression tasks. Penalizes large errors heavily.</li>
+                <li><strong>Cross-Entropy:</strong> For classification. Measures the difference between predicted probabilities and true labels.</li>
+            </ul>
+
+            <h3>Backpropagation</h3>
+            <p>
+                <a href="../glossary/backpropagation.html" class="term-link">Backpropagation</a> is the
+                algorithm that computes how much each weight contributes to the total error. It uses
+                the chain rule from calculus to propagate error gradients backward through the network.
+                Once gradients are known, <a href="../glossary/gradient-descent.html" class="term-link">gradient descent</a>
+                updates weights in the direction that reduces loss.
+            </p>
+
+            <pre><code>import torch
+import torch.nn as nn
+import torch.optim as optim
+
+# Define a simple neural network
+class SimpleNet(nn.Module):
+    def __init__(self, input_size, hidden_size, num_classes):
+        super(SimpleNet, self).__init__()
+        self.fc1 = nn.Linear(input_size, hidden_size)
+        self.relu = nn.ReLU()
+        self.fc2 = nn.Linear(hidden_size, num_classes)
+
+    def forward(self, x):
+        out = self.fc1(x)
+        out = self.relu(out)
+        out = self.fc2(out)
+        return out
+
+# Hyperparameters
+input_size = 784    # 28x28 images (MNIST)
+hidden_size = 128
+num_classes = 10    # Digits 0-9
+learning_rate = 0.001
+
+model = SimpleNet(input_size, hidden_size, num_classes)
+criterion = nn.CrossEntropyLoss()
+optimizer = optim.Adam(model.parameters(), lr=learning_rate)
+
+# Training loop (simplified)
+for epoch in range(5):
+    # Forward pass
+    outputs = model(images)
+    loss = criterion(outputs, labels)
+
+    # Backward pass
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+
+    print(f"Epoch [{epoch+1}/5], Loss: {loss.item():.4f}")</code></pre>
+
+            <h2>Convolutional Neural Networks (CNNs)</h2>
+            <p>
+                <a href="../glossary/convolutional-neural-network.html" class="term-link">CNNs</a> are
+                specialized for grid-like data such as images. They use <strong>convolutional layers</strong>
+                that slide small filters (kernels) across the input, detecting local patterns like edges,
+                corners, and textures.
+            </p>
+            <p>
+                Key components of a CNN:
+            </p>
+            <ul>
+                <li><strong>Convolution:</strong> Applies filters to detect features. Each filter learns a specific pattern.</li>
+                <li><strong>Pooling:</strong> Reduces spatial dimensions (usually max-pooling), making the network translation-invariant and computationally efficient.</li>
+                <li><strong>Stride &amp; Padding:</strong> Control how the filter moves and whether the output size shrinks.</li>
+                <li><strong>Fully Connected:</strong> Final layers combine all features to make the classification decision.</li>
+            </ul>
+
+            <pre><code>import torch.nn as nn
+import torch.nn.functional as F
+
+class CNN(nn.Module):
+    def __init__(self):
+        super(CNN, self).__init__()
+        # Convolutional layers
+        self.conv1 = nn.Conv2d(1, 32, kernel_size=3, padding=1)
+        self.conv2 = nn.Conv2d(32, 64, kernel_size=3, padding=1)
+        # Pooling
+        self.pool = nn.MaxPool2d(2, 2)
+        # Fully connected
+        self.fc1 = nn.Linear(64 * 7 * 7, 128)
+        self.fc2 = nn.Linear(128, 10)
+        self.dropout = nn.Dropout(0.5)
+
+    def forward(self, x):
+        x = self.pool(F.relu(self.conv1(x)))   # 28x28 -> 14x14
+        x = self.pool(F.relu(self.conv2(x)))   # 14x14 -> 7x7
+        x = x.view(-1, 64 * 7 * 7)             # Flatten
+        x = F.relu(self.fc1(x))
+        x = self.dropout(x)
+        x = self.fc2(x)
+        return x</code></pre>
+
+            <h2>Recurrent Neural Networks (RNNs)</h2>
+            <p>
+                <a href="../glossary/recurrent-neural-network.html" class="term-link">RNNs</a> process
+                sequential data by maintaining a hidden state that captures information from previous
+                time steps. They are used for text, speech, time series, and DNA sequences.
+            </p>
+            <p>
+                Standard RNNs suffer from <strong>vanishing gradients</strong> — they forget information
+                from distant time steps. Two variants solve this:
+            </p>
+            <ul>
+                <li><strong>LSTM (Long Short-Term Memory):</strong> Uses gates (input, forget, output) to control information flow. Can remember patterns over hundreds of steps.</li>
+                <li><strong>GRU (Gated Recurrent Unit):</strong> Simplified LSTM with fewer gates. Faster to train with similar performance.</li>
+            </ul>
+
+            <pre><code>import torch.nn as nn
+
+class LSTMClassifier(nn.Module):
+    def __init__(self, vocab_size, embed_dim, hidden_dim, num_classes):
+        super().__init__()
+        self.embedding = nn.Embedding(vocab_size, embed_dim)
+        self.lstm = nn.LSTM(embed_dim, hidden_dim,
+                            num_layers=2,
+                            batch_first=True,
+                            dropout=0.3,
+                            bidirectional=True)
+        self.fc = nn.Linear(hidden_dim * 2, num_classes)
+
+    def forward(self, x):
+        embedded = self.embedding(x)
+        lstm_out, (hidden, cell) = self.lstm(embedded)
+        # Concatenate final forward and backward hidden states
+        hidden = torch.cat((hidden[-2], hidden[-1]), dim=1)
+        return self.fc(hidden)</code></pre>
+
+            <h2>Transformers &amp; Attention</h2>
+            <p>
+                The <a href="../glossary/transformer.html" class="term-link">Transformer</a> architecture,
+                introduced in the 2017 paper "Attention Is All You Need," revolutionized deep learning.
+                Unlike RNNs, Transformers process entire sequences in parallel using <strong>self-attention</strong>.
+            </p>
+            <p>
+                Self-attention allows every position in a sequence to attend to every other position,
+                capturing long-range dependencies without sequential processing. This enables:
+            </p>
+            <ul>
+                <li>Massive parallelization during training (GPU-friendly)</li>
+                <li>Better modeling of long-range dependencies</li>
+                <li>The foundation for all modern <a href="../glossary/large-language-model.html" class="term-link">Large Language Models</a></li>
+            </ul>
+
+            <pre><code>import torch
+import torch.nn as nn
+
+class SelfAttention(nn.Module):
+    def __init__(self, embed_dim):
+        super().__init__()
+        self.query = nn.Linear(embed_dim, embed_dim)
+        self.key = nn.Linear(embed_dim, embed_dim)
+        self.value = nn.Linear(embed_dim, embed_dim)
+        self.scale = embed_dim ** -0.5
+
+    def forward(self, x):
+        Q = self.query(x)
+        K = self.key(x)
+        V = self.value(x)
+
+        # Attention scores: Q @ K^T
+        scores = torch.matmul(Q, K.transpose(-2, -1)) * self.scale
+        attn_weights = torch.softmax(scores, dim=-1)
+
+        # Weighted sum of values
+        output = torch.matmul(attn_weights, V)
+        return output, attn_weights
+
+# Example: sequence of 4 tokens, 8-dimensional embeddings
+x = torch.randn(1, 4, 8)
+attn = SelfAttention(8)
+output, weights = attn(x)
+print(f"Output shape: {output.shape}")      # [1, 4, 8]
+print(f"Attention weights: {weights.shape}") # [1, 4, 4]</code></pre>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> For computer vision tasks, consider pre-trained
+                models (ResNet, EfficientNet, Vision Transformer) and fine-tune them on your dataset.
+                Training from scratch requires millions of images and weeks of GPU time. Transfer
+                learning often achieves 90% of the performance with 1% of the data and compute.
+            </div>
+
+            <h2>Next Steps</h2>
+            <p>
+                Continue to <a href="ai-llm.html">Large Language Models &amp; AI Applications</a> to
+                learn about GPT, prompt engineering, and building real-world AI applications.
+            </p>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/neural-network.html">Neural Network</a></li>
+                    <li><a href="../glossary/deep-learning.html">Deep Learning</a></li>
+                    <li><a href="../glossary/activation-function.html">Activation Function</a></li>
+                    <li><a href="../glossary/backpropagation.html">Backpropagation</a></li>
+                    <li><a href="../glossary/gradient-descent.html">Gradient Descent</a></li>
+                    <li><a href="../glossary/convolutional-neural-network.html">CNN</a></li>
+                    <li><a href="../glossary/recurrent-neural-network.html">RNN</a></li>
+                    <li><a href="../glossary/transformer.html">Transformer</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

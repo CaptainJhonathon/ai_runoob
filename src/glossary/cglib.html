@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGLIB - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / CGLIB
+            </nav>
+
+            <h1>CGLIB (Code Generation Library)</h1>
+            <p class="glossary-meta">Category: Bytecode Manipulation | Difficulty: Advanced</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                CGLIB is a library that can create subclasses of Java classes at runtime. Spring uses 
+                it to create proxy objects — fake versions of your classes that add extra behavior 
+                (like transaction management or security checks) without you having to write that code 
+                yourself.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you hire an assistant who intercepts all your phone calls. When someone calls, 
+                the assistant first checks if it's a spam call (security), writes down the caller's 
+                information (logging), then forwards the call to you. From the caller's perspective, 
+                they're talking to you directly, but the assistant is actually sitting in between. 
+                CGLIB creates this "assistant" for your Java classes.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                CGLIB generates bytecode to create subclasses of target classes at runtime. Unlike 
+                JDK dynamic proxies (which require interfaces), CGLIB can proxy concrete classes 
+                directly by subclassing them.
+            </p>
+            <p>How Spring uses CGLIB:</p>
+            <ul>
+                <li><strong>AOP Proxies:</strong> When a class doesn't implement interfaces, Spring uses CGLIB to create proxies</li>
+                <li><strong>Configuration Classes:</strong> <code>@Configuration</code> classes are proxied to ensure <code>@Bean</code> methods return singletons</li>
+                <li><strong>Lazy Initialization:</strong> CGLIB proxies can defer bean creation until first use</li>
+            </ul>
+
+            <h3>JDK Proxy vs CGLIB</h3>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>JDK Dynamic Proxy</th>
+                    <th>CGLIB</th>
+                </tr>
+                <tr>
+                    <td>Requires Interface</td>
+                    <td>Yes</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td>Mechanism</td>
+                    <td>Implements interfaces</td>
+                    <td>Extends class</td>
+                </tr>
+                <tr>
+                    <td>Final Methods</td>
+                    <td>Not applicable</td>
+                    <td>Cannot be proxied</td>
+                </tr>
+                <tr>
+                    <td>Performance</td>
+                    <td>Slightly faster (invocation)</td>
+                    <td>Fast after initialization</td>
+                </tr>
+            </table>
+
+            <h3>Spring Configuration Example</h3>
+            <pre><code>@Configuration
+public class AppConfig {
+    // CGLIB proxies this class to ensure 
+    // myService() returns the same singleton
+    @Bean
+    public MyService myService() {
+        return new MyService();
+    }
+    
+    @Bean
+    public OrderService orderService() {
+        // This call is intercepted by CGLIB proxy
+        // to return the same MyService instance
+        return new OrderService(myService());
+    }
+}</code></pre>
+
+            <div class="info-box warning">
+                <strong>Important:</strong> CGLIB cannot proxy <code>final</code> classes or <code>final</code> 
+                methods because it works by subclassing. If you mark a Spring-managed class or method 
+                as <code>final</code>, AOP features like <code>@Transactional</code> won't work on it.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="ioc.html">Inversion of Control (IoC)</a></li>
+                    <li><a href="bean.html">Spring Bean</a></li>
+                    <li><a href="aop.html">AOP (Aspect-Oriented Programming)</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stereotype Annotations - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Stereotype Annotations
+            </nav>
+
+            <h1>Stereotype Annotations</h1>
+            <p class="glossary-meta">Category: Spring Core | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                Stereotype annotations are special markers you put on Java classes to tell Spring 
+                "this class has a specific role in my application." Instead of writing lots of 
+                configuration XML, you just add an annotation like <code>@Service</code> or 
+                <code>@Controller</code>, and Spring automatically knows what to do with that class.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Think of stereotype annotations like name badges at a conference. When someone wears 
+                a "Speaker" badge, everyone knows they give presentations. A "Volunteer" badge means 
+                they help organize. You don't need to ask each person what they do — the badge 
+                (annotation) tells you their role instantly. Spring reads these "badges" and assigns 
+                appropriate responsibilities to each class.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                In Spring, stereotype annotations are meta-annotations that mark classes as Spring-managed 
+                beans with specific semantic meaning. They all carry <code>@Component</code> as a 
+                meta-annotation, which means they're all eligible for component scanning.
+            </p>
+
+            <h3>Core Spring Stereotypes</h3>
+            <table>
+                <tr>
+                    <th>Annotation</th>
+                    <th>Layer</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><code>@Component</code></td>
+                    <td>Generic</td>
+                    <td>Base annotation for any Spring-managed component</td>
+                </tr>
+                <tr>
+                    <td><code>@Service</code></td>
+                    <td>Business</td>
+                    <td>Business logic layer; often used with @Transactional</td>
+                </tr>
+                <tr>
+                    <td><code>@Repository</code></td>
+                    <td>Data</td>
+                    <td>Data access layer; enables exception translation</td>
+                </tr>
+                <tr>
+                    <td><code>@Controller</code></td>
+                    <td>Web</td>
+                    <td>Spring MVC controller (returns views)</td>
+                </tr>
+                <tr>
+                    <td><code>@RestController</code></td>
+                    <td>Web</td>
+                    <td>REST controller (@Controller + @ResponseBody)</td>
+                </tr>
+                <tr>
+                    <td><code>@Configuration</code></td>
+                    <td>Config</td>
+                    <td>Defines bean creation methods</td>
+                </tr>
+            </table>
+
+            <h3>Usage Example</h3>
+            <pre><code>@Service
+public class OrderService {
+    private final OrderRepository orderRepository;
+    
+    public OrderService(OrderRepository orderRepository) {
+        this.orderRepository = orderRepository;
+    }
+    
+    @Transactional
+    public Order createOrder(OrderRequest request) {
+        // Business logic
+        return orderRepository.save(order);
+    }
+}
+
+@Repository
+public interface OrderRepository extends JpaRepository&lt;Order, Long&gt; {
+    List&lt;Order&gt; findByCustomerId(Long customerId);
+}
+
+@RestController
+@RequestMapping("/api/orders")
+public class OrderController {
+    private final OrderService orderService;
+    
+    @PostMapping
+    public ResponseEntity&lt;Order&gt; createOrder(@RequestBody OrderRequest request) {
+        return ResponseEntity.ok(orderService.createOrder(request));
+    }
+}</code></pre>
+
+            <h2>Why Use Different Stereotypes?</h2>
+            <p>
+                While all stereotypes make a class a Spring bean, they serve different purposes:
+            </p>
+            <ul>
+                <li><strong>Code Clarity:</strong> Makes the architectural role immediately obvious</li>
+                <li><strong>AOP Pointcuts:</strong> Allows targeting specific layers (e.g., all @Repository classes)</li>
+                <li><strong>Exception Translation:</strong> @Repository enables automatic conversion of persistence exceptions</li>
+                <li><strong>Framework Behavior:</strong> @Controller enables view resolution; @RestController adds @ResponseBody</li>
+            </ul>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Always use the most specific stereotype available. 
+                Don't use <code>@Component</code> when <code>@Service</code> or <code>@Repository</code> 
+                would be more descriptive. This improves code readability and enables framework features.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="bean.html">Spring Bean</a></li>
+                    <li><a href="ioc.html">Inversion of Control (IoC)</a></li>
+                    <li><a href="di.html">Dependency Injection (DI)</a></li>
+                    <li><a href="application-context.html">ApplicationContext</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

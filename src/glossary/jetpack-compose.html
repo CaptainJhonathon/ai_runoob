@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jetpack Compose - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Jetpack Compose
+            </nav>
+
+            <h1>Jetpack Compose</h1>
+            <p class="glossary-meta">Category: Android UI | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                Jetpack Compose is Google's modern toolkit for building Android user interfaces using 
+                Kotlin code instead of XML layouts. You describe what your UI should look like for any 
+                given state, and Compose automatically updates the screen when that state changes — 
+                similar to how React works for web development.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Traditional Android UI (XML) is like building a house with blueprints — you draw the 
+                plans, then build the structure. Jetpack Compose is like having a smart house that 
+                rearranges itself automatically. You tell it "I want a living room with a sofa here and 
+                a TV there," and whenever your needs change ("now I want the sofa over there"), the 
+                house moves things around for you instantly.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Jetpack Compose is a declarative UI framework. Instead of imperatively manipulating 
+                views (findViewById, setText), you define UI as a function of state:
+            </p>
+
+            <h3>Composable Functions</h3>
+            <pre><code>@Composable
+fun Greeting(name: String) {
+    Text(
+        text = "Hello, $name!",
+        style = MaterialTheme.typography.headlineMedium,
+        color = MaterialTheme.colorScheme.primary
+    )
+}
+
+@Composable
+fun Counter() {
+    var count by remember { mutableIntStateOf(0) }
+    
+    Column {
+        Text("Count: $count")
+        Button(onClick = { count++ }) {
+            Text("Increment")
+        }
+    }
+}</code></pre>
+
+            <h2>Key Concepts</h2>
+            <ul>
+                <li><strong>@Composable:</strong> Marks functions that define UI</li>
+                <li><strong>State:</strong> Data that triggers recomposition when changed</li>
+                <li><strong>Recomposition:</strong> Automatic UI update when state changes</li>
+                <li><strong>Modifiers:</strong> Decorate or configure UI elements</li>
+                <li><strong>Slot APIs:</strong> Flexible component composition patterns</li>
+            </ul>
+
+            <h2>Compose vs XML</h2>
+            <table>
+                <tr>
+                    <th>Aspect</th>
+                    <th>XML</th>
+                    <th>Compose</th>
+                </tr>
+                <tr>
+                    <td>Language</td>
+                    <td>XML + Kotlin</td>
+                    <td>Kotlin only</td>
+                </tr>
+                <tr>
+                    <td>Paradigm</td>
+                    <td>Imperative</td>
+                    <td>Declarative</td>
+                </tr>
+                <tr>
+                    <td>Preview</td>
+                    <td>Design view / Build app</td>
+                    <td>@Preview annotation</td>
+                </tr>
+                <tr>
+                    <td>Animation</td>
+                    <td>Complex XML/ Java</td>
+                    <td>Built-in animate* functions</td>
+                </tr>
+                <tr>
+                    <td>Theming</td>
+                    <td>Styles/Themes XML</td>
+                    <td>MaterialTheme composable</td>
+                </tr>
+            </table>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Compose is now the recommended approach for new 
+                Android projects. Google has declared that the View system (XML) is in maintenance mode. 
+                However, existing apps can adopt Compose incrementally — it's fully interoperable with 
+                traditional Views.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="activity.html">Activity</a></li>
+                    <li><a href="viewmodel.html">ViewModel</a></li>
+                    <li><a href="coroutine.html">Coroutines</a></li>
+                    <li><a href="null-safety.html">Null Safety</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

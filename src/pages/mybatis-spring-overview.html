@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyBatis-Spring Overview - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring</a>
+            <a href="mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="mybatis-spring-overview.html" class="nav-link active">MyBatis-Spring</a>
+            <a href="android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="ai-overview.html" class="nav-link">AI</a>
+            <a href="../glossary/index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="../index.html#java-ecosystem">Java Ecosystem</a> / MyBatis-Spring Overview
+            </nav>
+
+            <h1>MyBatis-Spring Integration</h1>
+            <p class="glossary-meta">Difficulty: Intermediate | Estimated reading time: 15 minutes</p>
+
+            <h2>Why MyBatis-Spring?</h2>
+            <p>
+                Using MyBatis standalone requires manual <a href="../glossary/sql-session.html" class="term-link">SqlSession</a> 
+                management — opening sessions, committing transactions, handling exceptions, and closing 
+                resources. <strong>MyBatis-Spring</strong> bridges MyBatis with Spring's 
+                <a href="../glossary/ioc.html" class="term-link">IoC container</a> and 
+                <a href="../glossary/transaction.html" class="term-link">transaction management</a>, 
+                eliminating boilerplate and enabling declarative transactions.
+            </p>
+            <p>
+                With MyBatis-Spring, your mapper interfaces become Spring beans that participate in 
+                Spring's transaction propagation, resource management, and AOP infrastructure.
+            </p>
+
+            <h2>Core Integration Components</h2>
+
+            <h3>SqlSessionFactoryBean</h3>
+            <p>
+                Replaces manual <code>SqlSessionFactoryBuilder</code> with a Spring-managed factory bean:
+            </p>
+            <pre><code>@Configuration
+public class MyBatisConfig {
+    
+    @Bean
+    public SqlSessionFactory sqlSessionFactory(DataSource dataSource) 
+            throws Exception {
+        SqlSessionFactoryBean factoryBean = new SqlSessionFactoryBean();
+        factoryBean.setDataSource(dataSource);
+        
+        // Type aliases package
+        factoryBean.setTypeAliasesPackage("com.example.domain");
+        
+        // Type handlers
+        factoryBean.setTypeHandlers(new JsonTypeHandler());
+        
+        // Mapper XML locations
+        factoryBean.setMapperLocations(
+            new PathMatchingResourcePatternResolver()
+                .getResources("classpath:mappers/*.xml")
+        );
+        
+        // Configuration settings
+        org.apache.ibatis.session.Configuration config = 
+            new org.apache.ibatis.session.Configuration();
+        config.setMapUnderscoreToCamelCase(true);
+        config.setCacheEnabled(true);
+        factoryBean.setConfiguration(config);
+        
+        return factoryBean.getObject();
+    }
+}</code></pre>
+
+            <h3>Mapper Scanning</h3>
+            <p>
+                Instead of manually registering each mapper, use <code>@MapperScan</code> to auto-detect 
+                <a href="../glossary/mapper-interface.html" class="term-link">mapper interfaces</a>:
+            </p>
+            <pre><code>@Configuration
+@MapperScan("com.example.mappers")
+public class MyBatisConfig {
+    // SqlSessionFactory bean as shown above
+}
+
+// Mapper interfaces are automatically registered as Spring beans
+@Service
+public class UserService {
+    
+    private final UserMapper userMapper;
+    private final OrderMapper orderMapper;
+    
+    // Constructor injection — mappers are Spring beans
+    public UserService(UserMapper userMapper, OrderMapper orderMapper) {
+        this.userMapper = userMapper;
+        this.orderMapper = orderMapper;
+    }
+}</code></pre>
+
+            <h2>Declarative Transactions</h2>
+            <p>
+                The primary benefit of MyBatis-Spring is integration with Spring's 
+                <code>@Transactional</code>. MyBatis sessions automatically join Spring-managed 
+                transactions:
+            </p>
+
+            <pre><code>@Service
+public class OrderService {
+    
+    private final OrderMapper orderMapper;
+    private final InventoryMapper inventoryMapper;
+    
+    public OrderService(OrderMapper orderMapper, 
+                        InventoryMapper inventoryMapper) {
+        this.orderMapper = orderMapper;
+        this.inventoryMapper = inventoryMapper;
+    }
+    
+    @Transactional
+    public void placeOrder(OrderRequest request) {
+        // All mapper operations share the same Spring transaction
+        orderMapper.insert(request.toOrder());
+        inventoryMapper.decrementStock(request.getProductId(), 
+                                        request.getQuantity());
+        
+        // If either fails, both are rolled back automatically
+    }
+    
+    @Transactional(readOnly = true)
+    public List&lt;Order&gt; findUserOrders(Long userId) {
+        // Read-only hint allows connection optimization
+        return orderMapper.findByUserId(userId);
+    }
+    
+    @Transactional(rollbackFor = InsufficientStockException.class)
+    public void processBulkOrders(List&lt;OrderRequest&gt; requests) {
+        for (OrderRequest request : requests) {
+            placeOrder(request); // Participates in same transaction
+        }
+    }
+}</code></pre>
+
+            <h2>Spring Boot Auto-Configuration</h2>
+            <p>
+                The <code>mybatis-spring-boot-starter</code> eliminates almost all configuration. 
+                Add the dependency and create mapper interfaces — Spring Boot handles the rest.
+            </p>
+
+            <pre><code>// build.gradle
+implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.3'
+
+// application.properties
+# DataSource (auto-configured by Spring Boot)
+spring.datasource.url=jdbc:mysql://localhost:3306/mydb
+spring.datasource.username=root
+spring.datasource.password=secret
+
+# MyBatis
+mybatis.type-aliases-package=com.example.domain
+mybatis.mapper-locations=classpath:mappers/*.xml
+mybatis.configuration.map-underscore-to-camel-case=true
+mybatis.configuration.cache-enabled=true
+
+// Mapper interface
+@Mapper
+public interface UserMapper {
+    @Select("SELECT * FROM users WHERE id = #{id}")
+    User findById(Long id);
+}
+
+// Service — no configuration needed!
+@Service
+public class UserService {
+    private final UserMapper userMapper;
+    
+    public UserService(UserMapper userMapper) {
+        this.userMapper = userMapper;
+    }
+    
+    @Transactional(readOnly = true)
+    public User getUser(Long id) {
+        return userMapper.findById(id);
+    }
+}</code></pre>
+
+            <h2>Transaction Propagation Behavior</h2>
+            <table>
+                <tr>
+                    <th>Propagation</th>
+                    <th>Behavior</th>
+                    <th>Use Case</th>
+                </tr>
+                <tr>
+                    <td><code>REQUIRED</code></td>
+                    <td>Join existing or create new</td>
+                    <td>Default — most common</td>
+                </tr>
+                <tr>
+                    <td><code>REQUIRES_NEW</code></td>
+                    <td>Suspend existing, create new</td>
+                    <td>Independent operations</td>
+                </tr>
+                <tr>
+                    <td><code>NESTED</code></td>
+                    <td>Savepoint within existing</td>
+                    <td>Partial rollback support</td>
+                </tr>
+                <tr>
+                    <td><code>MANDATORY</code></td>
+                    <td>Must join existing</td>
+                    <td>Internal services</td>
+                </tr>
+                <tr>
+                    <td><code>SUPPORTS</code></td>
+                    <td>Join if exists, else non-tx</td>
+                    <td>Read operations</td>
+                </tr>
+            </table>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Always use <code>@Transactional(readOnly = true)</code> 
+                on query methods. This hint allows the connection pool and JDBC driver to optimize 
+                for read-only access, potentially improving performance by 10-20%.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/sql-session.html">SqlSession</a></li>
+                    <li><a href="../glossary/mapper-interface.html">Mapper Interface</a></li>
+                    <li><a href="../glossary/transaction.html">Database Transaction</a></li>
+                    <li><a href="../glossary/ioc.html">Inversion of Control (IoC)</a></li>
+                    <li><a href="../glossary/auto-configuration.html">Auto-Configuration</a></li>
+                    <li><a href="mybatis-overview.html">MyBatis Overview</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

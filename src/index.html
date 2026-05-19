@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spring Framework Tutorial - ai-runoob</title>
+    <title>ai-runoob — AI-Powered Tutorials for All Skill Levels</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container">
             <h1 class="site-title">ai-runoob</h1>
@@ -17,81 +19,234 @@
     <nav class="main-nav">
         <div class="container">
             <a href="index.html" class="nav-link active">Home</a>
-            <a href="pages/spring-overview.html" class="nav-link">Spring Overview</a>
-            <a href="pages/spring-core.html" class="nav-link">Spring Core</a>
-            <a href="pages/spring-boot.html" class="nav-link">Spring Boot</a>
-            <a href="pages/spring-data.html" class="nav-link">Spring Data</a>
-            <a href="pages/spring-security.html" class="nav-link">Spring Security</a>
-            <a href="pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+            <a href="pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="#glossary" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
         </div>
     </nav>
 
-    <main class="container">
+    <main class="container" id="main-content">
         <section class="hero">
-            <h2>Spring Framework Tutorial</h2>
+            <h2>Learn to Code — From Beginner to Professional</h2>
             <p class="hero-description">
-                A comprehensive guide to the Spring ecosystem, designed for both 
-                <strong>professionals</strong> seeking deep knowledge and <strong>beginners</strong> 
-                starting their journey into enterprise Java development.
+                Comprehensive tutorials for the <strong>Java ecosystem</strong>, <strong>Android development</strong>, and <strong>Artificial Intelligence</strong>. 
+                Each tutorial is designed for both <strong>professionals</strong> seeking deep knowledge 
+                and <strong>beginners</strong> starting their journey. Click on underlined technical terms 
+                throughout the content to learn foundational concepts.
             </p>
         </section>
 
-        <section class="tutorial-grid">
-            <article class="tutorial-card">
-                <h3><a href="pages/spring-overview.html">Spring Overview</a></h3>
-                <p>Understand what Spring is, its history, and why it dominates enterprise Java development.</p>
-                <span class="difficulty beginner">Beginner Friendly</span>
-            </article>
+        <!-- Tree Quick Access -->
+        <section class="tree-quick-access">
+            <h2>📚 Explore Tutorials</h2>
+            <p class="tree-quick-desc">View the complete tutorial structure as an interactive tree.</p>
+            <div class="tree-quick-buttons">
+                <a href="tree.html" class="tree-quick-btn text-tree">
+                    <span class="tree-quick-icon">🌳</span>
+                    <span class="tree-quick-label">Text Tree</span>
+                    <span class="tree-quick-sub">Collapsible outline with expand/collapse controls</span>
+                </a>
+                <a href="echarts-tree.html" class="tree-quick-btn visual-tree">
+                    <span class="tree-quick-icon">📊</span>
+                    <span class="tree-quick-label">Visual Tree</span>
+                    <span class="tree-quick-sub">Interactive radial graph with zoom & pan</span>
+                </a>
+            </div>
+        </section>
 
-            <article class="tutorial-card">
-                <h3><a href="pages/spring-core.html">Spring Core & IoC</a></h3>
-                <p>Master <a href="glossary/ioc.html" class="term-link">Inversion of Control</a>, 
-                <a href="glossary/di.html" class="term-link">Dependency Injection</a>, and the 
-                <a href="glossary/application-context.html" class="term-link">ApplicationContext</a>.</p>
-                <span class="difficulty intermediate">Intermediate</span>
-            </article>
+        <!-- Tutorial Cards by Category -->
+        <section class="tutorial-categories">
+            <h2>Tutorials</h2>
+            
+            <div class="category-section">
+                <h3 class="category-title">☕ Java Ecosystem</h3>
+                <div class="tutorial-grid">
+                    <article class="tutorial-card">
+                        <h3><a href="pages/spring-overview.html">Spring Framework</a></h3>
+                        <p>The de facto standard for enterprise Java. IoC, Boot, Data, Security, Web.</p>
+                        <div class="card-meta">
+                            <span class="difficulty beginner">Beginner Friendly</span>
+                            <span class="page-count">6 pages</span>
+                        </div>
+                    </article>
+                    
+                    <article class="tutorial-card">
+                        <h3><a href="pages/mybatis-overview.html">MyBatis</a></h3>
+                        <p>SQL-first persistence framework with full control over your queries.</p>
+                        <div class="card-meta">
+                            <span class="difficulty intermediate">Intermediate</span>
+                            <span class="page-count">3 pages</span>
+                        </div>
+                    </article>
+                    
+                    <article class="tutorial-card">
+                        <h3><a href="pages/mybatis-spring-overview.html">MyBatis-Spring</a></h3>
+                        <p>Seamless integration of MyBatis with Spring's IoC and transaction management.</p>
+                        <div class="card-meta">
+                            <span class="difficulty intermediate">Intermediate</span>
+                            <span class="page-count">1 page</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            
+            <div class="category-section">
+                <h3 class="category-title">📱 Android</h3>
+                <div class="tutorial-grid">
+                    <article class="tutorial-card">
+                        <h3><a href="pages/android-java-overview.html">Android Java</a></h3>
+                        <p>Native Android development with Java. Activities, Views, SQLite, networking.</p>
+                        <div class="card-meta">
+                            <span class="difficulty beginner">Beginner Friendly</span>
+                            <span class="page-count">3 pages</span>
+                        </div>
+                    </article>
+                    
+                    <article class="tutorial-card">
+                        <h3><a href="pages/android-kotlin-overview.html">Android Kotlin</a></h3>
+                        <p>Modern Android with Kotlin. Coroutines, Jetpack Compose, Room, Retrofit.</p>
+                        <div class="card-meta">
+                            <span class="difficulty intermediate">Intermediate</span>
+                            <span class="page-count">3 pages</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
 
-            <article class="tutorial-card">
-                <h3><a href="pages/spring-boot.html">Spring Boot</a></h3>
-                <p>Rapid application development with auto-configuration, starters, and embedded servers.</p>
-                <span class="difficulty intermediate">Intermediate</span>
-            </article>
+            <div class="category-section">
+                <h3 class="category-title">🤖 Artificial Intelligence</h3>
+                <div class="tutorial-grid">
+                    <article class="tutorial-card">
+                        <h3><a href="pages/ai-overview.html">AI &amp; Machine Learning</a></h3>
+                        <p>From fundamentals to LLMs. Python, PyTorch, neural networks, and real-world AI applications.</p>
+                        <div class="card-meta">
+                            <span class="difficulty beginner">Beginner Friendly</span>
+                            <span class="page-count">3 pages</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-            <article class="tutorial-card">
-                <h3><a href="pages/spring-data.html">Spring Data JPA</a></h3>
-                <p>Simplify data access with repository abstractions and query methods.</p>
-                <span class="difficulty intermediate">Intermediate</span>
-            </article>
-
-            <article class="tutorial-card">
-                <h3><a href="pages/spring-security.html">Spring Security</a></h3>
-                <p>Secure your applications with authentication, authorization, and OAuth2.</p>
-                <span class="difficulty advanced">Advanced</span>
-            </article>
-
-            <article class="tutorial-card">
-                <h3><a href="pages/spring-web.html">Spring Web & MVC</a></h3>
-                <p>Build RESTful APIs and web applications with Spring MVC and WebFlux.</p>
-                <span class="difficulty intermediate">Intermediate</span>
-            </article>
+        <!-- Glossary Section -->
+        <section class="glossary-section" id="glossary">
+            <h2>Glossary</h2>
+            <p class="glossary-intro">
+                Beginner-friendly explanations of technical terms. Click any term to learn more.
+            </p>
+            <div class="glossary-grid">
+                <div class="glossary-category">
+                    <h4>Core Concepts</h4>
+                    <div class="glossary-links">
+                        <a href="glossary/ioc.html">IoC</a>
+                        <a href="glossary/di.html">DI</a>
+                        <a href="glossary/bean.html">Bean</a>
+                        <a href="glossary/aop.html">AOP</a>
+                        <a href="glossary/loose-coupling.html">Loose Coupling</a>
+                        <a href="glossary/auto-configuration.html">Auto-Configuration</a>
+                        <a href="glossary/boilerplate-code.html">Boilerplate</a>
+                    </div>
+                </div>
+                <div class="glossary-category">
+                    <h4>Data &amp; Persistence</h4>
+                    <div class="glossary-links">
+                        <a href="glossary/jpa.html">JPA</a>
+                        <a href="glossary/hibernate.html">Hibernate</a>
+                        <a href="glossary/orm.html">ORM</a>
+                        <a href="glossary/dao.html">DAO</a>
+                        <a href="glossary/transaction.html">Transaction</a>
+                        <a href="glossary/sql-mapping.html">SQL Mapping</a>
+                        <a href="glossary/dynamic-sql.html">Dynamic SQL</a>
+                    </div>
+                </div>
+                <div class="glossary-category">
+                    <h4>Web &amp; API</h4>
+                    <div class="glossary-links">
+                        <a href="glossary/rest-api.html">REST API</a>
+                        <a href="glossary/json.html">JSON</a>
+                        <a href="glossary/http.html">HTTP</a>
+                        <a href="glossary/cors.html">CORS</a>
+                        <a href="glossary/servlet-api.html">Servlet API</a>
+                        <a href="glossary/servlet-filter.html">Servlet Filter</a>
+                    </div>
+                </div>
+                <div class="glossary-category">
+                    <h4>Security</h4>
+                    <div class="glossary-links">
+                        <a href="glossary/authentication.html">Authentication</a>
+                        <a href="glossary/authorization.html">Authorization</a>
+                        <a href="glossary/jwt.html">JWT</a>
+                        <a href="glossary/oauth2.html">OAuth2</a>
+                        <a href="glossary/csrf.html">CSRF</a>
+                    </div>
+                </div>
+                <div class="glossary-category">
+                    <h4>Android</h4>
+                    <div class="glossary-links">
+                        <a href="glossary/activity.html">Activity</a>
+                        <a href="glossary/fragment.html">Fragment</a>
+                        <a href="glossary/intent.html">Intent</a>
+                        <a href="glossary/recyclerview.html">RecyclerView</a>
+                        <a href="glossary/jetpack-compose.html">Jetpack Compose</a>
+                        <a href="glossary/viewmodel.html">ViewModel</a>
+                        <a href="glossary/coroutine.html">Coroutines</a>
+                        <a href="glossary/room.html">Room</a>
+                    </div>
+                </div>
+                <div class="glossary-category">
+                    <h4>Kotlin</h4>
+                    <div class="glossary-links">
+                        <a href="glossary/null-safety.html">Null Safety</a>
+                        <a href="glossary/coroutine.html">Coroutines</a>
+                        <a href="glossary/livedata.html">LiveData</a>
+                    </div>
+                </div>
+                <div class="glossary-category">
+                    <h4>Artificial Intelligence</h4>
+                    <div class="glossary-links">
+                        <a href="glossary/artificial-intelligence.html">AI</a>
+                        <a href="glossary/machine-learning.html">Machine Learning</a>
+                        <a href="glossary/neural-network.html">Neural Network</a>
+                        <a href="glossary/deep-learning.html">Deep Learning</a>
+                        <a href="glossary/large-language-model.html">LLM</a>
+                        <a href="glossary/transformer.html">Transformer</a>
+                        <a href="glossary/prompt-engineering.html">Prompt Engineering</a>
+                    </div>
+                </div>
+            </div>
+            <p class="glossary-more">
+                <a href="glossary/index.html" class="btn-secondary">Browse All 75 Terms →</a>
+            </p>
         </section>
 
         <section class="how-to-use">
-            <h3>How to Use This Tutorial</h3>
-            <p>
-                <strong>For Professionals:</strong> Read the main content for in-depth explanations 
-                of Spring concepts, best practices, and architectural patterns.
-            </p>
-            <p>
-                <strong>For Beginners:</strong> Click on <span class="term-link-example">underlined terms</span> 
-                throughout the text to learn prerequisite concepts and foundational knowledge.
-            </p>
+            <h3>How to Use This Site</h3>
+            <div class="usage-grid">
+                <div class="usage-card">
+                    <h4>🎯 For Professionals</h4>
+                    <p>Read the main tutorial content for in-depth explanations, best practices, and architectural patterns. Each page includes production-ready code examples.</p>
+                </div>
+                <div class="usage-card">
+                    <h4>🌱 For Beginners</h4>
+                    <p>Click on <span class="term-link-example">underlined terms</span> throughout the text to learn prerequisite concepts. Start with glossary definitions and work your way up.</p>
+                </div>
+                <div class="usage-card">
+                    <h4>🔍 Quick Reference</h4>
+                    <p>Use the glossary for quick lookups. Each term includes a simple explanation, analogy, technical details, and related concepts.</p>
+                </div>
+            </div>
         </section>
     </main>
 
     <footer class="site-footer">
         <div class="container">
             <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+            <p class="footer-stats">75 glossary terms · 20 tutorial pages · 6 tutorial series</p>
         </div>
     </footer>
 

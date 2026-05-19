@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android Kotlin UI - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring</a>
+            <a href="mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="ai-overview.html" class="nav-link">AI</a>
+            <a href="../glossary/index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <h1>Modern Android UI with Kotlin</h1>
+            <p class="glossary-meta">Difficulty: Intermediate | Estimated reading time: 20 minutes</p>
+
+            <h2>Jetpack Compose</h2>
+            <p>
+                <a href="../glossary/jetpack-compose.html" class="term-link">Jetpack Compose</a> is 
+                Google's modern declarative UI toolkit for Android. Instead of XML layouts, you define 
+                UI using Kotlin functions that describe how the interface should look based on the 
+                current state. When state changes, Compose automatically recomposes only the affected 
+                parts of the UI.
+            </p>
+
+            <h3>Composable Functions</h3>
+            <pre><code>@Composable
+fun GreetingCard(name: String, onClick: () -> Unit) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+            .clickable { onClick() },
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = "Hello, $name!",
+                style = MaterialTheme.typography.headlineMedium
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "Welcome to Jetpack Compose",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
+fun UserList(users: List&lt;User&gt;, onUserClick: (User) -> Unit) {
+    LazyColumn {
+        items(users) { user ->
+            UserListItem(user = user, onClick = { onUserClick(user) })
+        }
+    }
+}
+
+@Composable
+fun UserListItem(user: User, onClick: () -> Unit) {
+    ListItem(
+        headlineContent = { Text(user.name) },
+        supportingContent = { Text(user.email) },
+        leadingContent = {
+            AsyncImage(
+                model = user.avatarUrl,
+                contentDescription = "Avatar",
+                modifier = Modifier.size(40.dp)
+            )
+        },
+        modifier = Modifier.clickable { onClick() }
+    )
+}</code></pre>
+
+            <h3>State Management in Compose</h3>
+            <p>
+                Compose uses a unidirectional data flow pattern. State changes trigger recomposition:
+            </p>
+            <pre><code>@Composable
+fun Counter() {
+    // rememberSaveable survives configuration changes
+    var count by rememberSaveable { mutableIntStateOf(0) }
+    
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text(
+            text = "$count",
+            style = MaterialTheme.typography.displayLarge
+        )
+        Row {
+            Button(onClick = { count-- }) {
+                Text("-")
+            }
+            Spacer(modifier = Modifier.width(16.dp))
+            Button(onClick = { count++ }) {
+                Text("+")
+            }
+        }
+    }
+}
+
+// State hoisting — lift state to parent for reusability
+@Composable
+fun CounterParent() {
+    var count by remember { mutableIntStateOf(0) }
+    
+    CounterStateful(
+        count = count,
+        onIncrement = { count++ },
+        onDecrement = { count-- }
+    )
+}
+
+@Composable
+fun CounterStateful(
+    count: Int,
+    onIncrement: () -> Unit,
+    onDecrement: () -> Unit
+) {
+    // Stateless — receives everything via parameters
+    Column {
+        Text("$count")
+        Row {
+            Button(onClick = onDecrement) { Text("-") }
+            Button(onClick = onIncrement) { Text("+") }
+        }
+    }
+}</code></pre>
+
+            <h3>ViewModel Integration</h3>
+            <pre><code>class TodoViewModel : ViewModel() {
+    
+    private val _todos = MutableStateFlow&lt;List&lt;Todo&gt;&gt;(emptyList())
+    val todos: StateFlow&lt;List&lt;Todo&gt;&gt; = _todos.asStateFlow()
+    
+    private val _uiState = MutableStateFlow(TodoUiState())
+    val uiState: StateFlow&lt;TodoUiState&gt; = _uiState.asStateFlow()
+    
+    fun addTodo(title: String) {
+        val newTodo = Todo(id = System.currentTimeMillis(), title = title)
+        _todos.value = _todos.value + newTodo
+    }
+    
+    fun toggleTodo(id: Long) {
+        _todos.value = _todos.value.map { todo ->
+            if (todo.id == id) todo.copy(completed = !todo.completed) else todo
+        }
+    }
+    
+    fun deleteTodo(id: Long) {
+        _todos.value = _todos.value.filter { it.id != id }
+    }
+}
+
+data class TodoUiState(
+    val isLoading: Boolean = false,
+    val error: String? = null
+)
+
+// In Compose
+@Composable
+fun TodoScreen(viewModel: TodoViewModel = viewModel()) {
+    val todos by viewModel.todos.collectAsState()
+    val uiState by viewModel.uiState.collectAsState()
+    var newTodoText by remember { mutableStateOf("") }
+    
+    Column(modifier = Modifier.fillMaxSize()) {
+        // Input row
+        Row(modifier = Modifier.padding(16.dp)) {
+            OutlinedTextField(
+                value = newTodoText,
+                onValueChange = { newTodoText = it },
+                label = { Text("New task") },
+                modifier = Modifier.weight(1f)
+            )
+            Button(
+                onClick = {
+                    if (newTodoText.isNotBlank()) {
+                        viewModel.addTodo(newTodoText)
+                        newTodoText = ""
+                    }
+                },
+                modifier = Modifier.padding(start = 8.dp)
+            ) {
+                Text("Add")
+            }
+        }
+        
+        // Todo list
+        LazyColumn {
+            items(todos, key = { it.id }) { todo ->
+                TodoItem(
+                    todo = todo,
+                    onToggle = { viewModel.toggleTodo(todo.id) },
+                    onDelete = { viewModel.deleteTodo(todo.id) }
+                )
+            }
+        }
+    }
+}</code></pre>
+
+            <h2>Navigation Component with Compose</h2>
+            <pre><code>@Composable
+fun AppNavigation() {
+    val navController = rememberNavController()
+    
+    NavHost(navController = navController, startDestination = "home") {
+        composable("home") {
+            HomeScreen(
+                onNavigateToProfile = { userId ->
+                    navController.navigate("profile/$userId")
+                }
+            )
+        }
+        composable(
+            "profile/{userId}",
+            arguments = listOf(navArgument("userId") { type = NavType.LongType })
+        ) { backStackEntry ->
+            val userId = backStackEntry.arguments?.getLong("userId") ?: 0L
+            ProfileScreen(userId = userId)
+        }
+        composable("settings") {
+            SettingsScreen()
+        }
+    }
+}
+
+// Type-safe navigation (recommended)
+sealed class Screen(val route: String) {
+    object Home : Screen("home")
+    object Settings : Screen("settings")
+    data class Profile(val userId: Long) : Screen("profile/$userId")
+}
+
+fun NavHostController.navigateToProfile(userId: Long) {
+    navigate("profile/$userId")
+}</code></pre>
+
+            <h2>Theming in Compose</h2>
+            <pre><code>private val LightColorScheme = lightColorScheme(
+    primary = Color(0xFF6B4EFF),
+    secondary = Color(0xFF03DAC6),
+    background = Color(0xFFF5F5F5),
+    surface = Color.White,
+    onPrimary = Color.White,
+    onSecondary = Color.Black
+)
+
+@Composable
+fun MyAppTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit
+) {
+    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+    
+    MaterialTheme(
+        colorScheme = colorScheme,
+        typography = Typography,
+        content = content
+    )
+}
+
+// Dynamic colors (Android 12+)
+@Composable
+fun DynamicTheme(content: @Composable () -> Unit) {
+    val colorScheme = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val context = LocalContext.current
+        if (isSystemInDarkTheme()) dynamicDarkColorScheme(context)
+        else dynamicLightColorScheme(context)
+    } else {
+        LightColorScheme
+    }
+    
+    MaterialTheme(colorScheme = colorScheme, content = content)
+}</code></pre>
+
+            <h2>Side Effects in Compose</h2>
+            <p>
+                Compose provides effect handlers for operations that should happen outside of composition:
+            </p>
+            <pre><code>@Composable
+fun UserProfile(userId: String) {
+    val context = LocalContext.current
+    
+    // LaunchedEffect: run suspend function when key changes
+    LaunchedEffect(userId) {
+        viewModel.loadUser(userId)
+    }
+    
+    // DisposableEffect: cleanup when leaving composition
+    DisposableEffect(Unit) {
+        val listener = object : SomeListener {
+            override fun onEvent(event: Event) {
+                viewModel.handleEvent(event)
+            }
+        }
+        someManager.addListener(listener)
+        onDispose {
+            someManager.removeListener(listener)
+        }
+    }
+    
+    // SideEffect: sync with non-Compose code
+    SideEffect {
+        analytics.trackScreen("profile", userId)
+    }
+    
+    // Derived state for expensive calculations
+    val sortedUsers by remember(users) {
+        derivedStateOf { users.sortedBy { it.name } }
+    }
+}</code></pre>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Use <code>rememberSaveable</code> for UI state that 
+                should survive configuration changes (like rotation), and <code>ViewModel</code> with 
+                <code>StateFlow</code> for business logic state. Avoid putting business logic directly 
+                in Composables — keep them focused on presentation.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/jetpack-compose.html">Jetpack Compose</a></li>
+                    <li><a href="../glossary/viewmodel.html">ViewModel</a></li>
+                    <li><a href="../glossary/livedata.html">LiveData</a></li>
+                    <li><a href="../glossary/coroutine.html">Coroutines</a></li>
+                    <li><a href="android-kotlin-overview.html">Android Kotlin Overview</a></li>
+                    <li><a href="android-kotlin-data.html">Android Kotlin Data</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android Lifecycle - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Android Lifecycle
+            </nav>
+
+            <h1>Android Lifecycle</h1>
+            <p class="glossary-meta">Category: Android Core | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                The Android Lifecycle is the set of states that an Activity or Fragment goes through 
+                from creation to destruction. The Android system manages these states based on user 
+                actions (opening an app, rotating the phone, switching apps) and system needs (freeing 
+                memory). Understanding the lifecycle is essential for writing apps that behave correctly 
+                and don't crash.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Think of the Android Lifecycle like the life stages of a restaurant. It starts with 
+                construction (onCreate), opens for business (onStart), has customers dining (onResume), 
+                takes a lunch break when empty (onPause), closes for the night (onStop), and eventually 
+                gets demolished (onDestroy). Each stage requires different actions — you don't serve food 
+                during construction or clean tables after demolition.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Android components (Activities, Fragments, Services) have defined lifecycle callbacks 
+                that the system invokes. The core callbacks are:
+            </p>
+
+            <h3>Activity Lifecycle States</h3>
+            <pre><code>public class MainActivity extends AppCompatActivity {
+    
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // Activity is being created
+        // Initialize UI, restore from savedInstanceState
+    }
+    
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // Activity is becoming visible to user
+    }
+    
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Activity is in foreground, user can interact
+        // Start animations, location updates, sensors
+    }
+    
+    @Override
+    protected void onPause() {
+        super.onPause();
+        // Another activity is partially covering this one
+        // Stop animations, release sensors, save lightweight state
+    }
+    
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // Activity is no longer visible
+        // Release resources that aren't needed while invisible
+    }
+    
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        // Activity is being destroyed
+        // Clean up all resources, cancel background tasks
+    }
+    
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        // Save transient UI state before destruction
+        outState.putString("search_query", searchEditText.getText().toString());
+    }
+}</code></pre>
+
+            <h3>Lifecycle State Diagram</h3>
+            <pre><code>                    onCreate()
+                        |
+                        v
+                    [CREATED]
+                        |
+                    onStart()
+                        |
+                        v
+                    [STARTED]
+                        |
+                    onResume()
+                        |
+                        v
+                    [RESUMED]  &lt;-- User interacting
+                        |
+                    onPause()
+                        |
+                        v
+                    [STARTED]
+                        |
+                    onStop()
+                        |
+                        v
+                    [CREATED]
+                        |
+                    onDestroy()
+                        |
+                        v
+                    [DESTROYED]</code></pre>
+
+            <h2>Common Lifecycle Mistakes</h2>
+            <table>
+                <tr>
+                    <th>Mistake</th>
+                    <th>Solution</th>
+                </tr>
+                <tr>
+                    <td>Starting network calls in onCreate without cancellation</td>
+                    <td>Use ViewModel + coroutines with proper scope</td>
+                </tr>
+                <tr>
+                    <td>Holding Activity reference in long-running tasks</td>
+                    <td>Use WeakReference or ViewModel</td>
+                </tr>
+                <tr>
+                    <td>Not saving state in onSaveInstanceState</td>
+                    <td>Save critical UI state, use ViewModel for data</td>
+                </tr>
+                <tr>
+                    <td>Registering broadcast receivers in onCreate without unregistering</td>
+                    <td>Register in onStart/onResume, unregister in onStop/onPause</td>
+                </tr>
+            </table>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="activity.html">Activity</a></li>
+                    <li><a href="fragment.html">Fragment</a></li>
+                    <li><a href="viewmodel.html">ViewModel</a></li>
+                    <li><a href="livedata.html">LiveData</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

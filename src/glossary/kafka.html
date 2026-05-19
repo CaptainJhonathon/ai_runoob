@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apache Kafka - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Apache Kafka
+            </nav>
+
+            <h1>Apache Kafka</h1>
+            <p class="glossary-meta">Category: Messaging System | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                Apache Kafka is a distributed messaging system that allows different parts of an application 
+                to communicate with each other by sending and receiving messages. Think of it as a highly 
+                efficient postal service for software — applications can send messages (letters) to topics 
+                (mailboxes), and other applications can read those messages whenever they're ready.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine a newspaper publishing company. Writers submit articles (producers), the editorial 
+                desk organizes them by section (topics), and subscribers receive only the sections they're 
+                interested in (consumers). Kafka works similarly — services publish events to topics, and 
+                other services subscribe to the topics they care about.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Kafka is a distributed event streaming platform capable of handling trillions of events 
+                per day. Originally developed at LinkedIn, it's now an Apache open-source project.
+            </p>
+            <p>Core concepts:</p>
+            <ul>
+                <li><strong>Topic:</strong> A category or feed name to which records are published</li>
+                <li><strong>Partition:</strong> Topics are split into partitions for parallel processing</li>
+                <li><strong>Producer:</strong> Applications that publish data to topics</li>
+                <li><strong>Consumer:</strong> Applications that subscribe to topics and process data</li>
+                <li><strong>Broker:</strong> A Kafka server that stores and serves data</li>
+                <li><strong>Consumer Group:</strong> A group of consumers that share the workload</li>
+                <li><strong>Offset:</strong> A unique identifier for each record within a partition</li>
+            </ul>
+
+            <h3>Spring Kafka Example</h3>
+            <pre><code>// Producer
+@Service
+public class OrderEventProducer {
+    private final KafkaTemplate&lt;String, OrderEvent&gt; kafkaTemplate;
+    
+    public void sendOrder(OrderEvent event) {
+        kafkaTemplate.send("orders", event.getId(), event);
+    }
+}
+
+// Consumer
+@Component
+public class OrderEventConsumer {
+    @KafkaListener(topics = "orders", groupId = "order-processor")
+    public void handleOrder(OrderEvent event) {
+        // Process the order
+    }
+}</code></pre>
+
+            <h2>Use Cases</h2>
+            <ul>
+                <li><strong>Event Sourcing:</strong> Storing all changes as a sequence of events</li>
+                <li><strong>Log Aggregation:</strong> Collecting logs from distributed services</li>
+                <li><strong>Stream Processing:</strong> Real-time data transformation and analytics</li>
+                <li><strong>Microservices Communication:</strong> Async messaging between services</li>
+                <li><strong>Data Integration:</strong> Moving data between systems reliably</li>
+            </ul>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Kafka guarantees message ordering within a partition. 
+                Use the same partition key for related messages to ensure they are processed in order.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="rest-api.html">REST API</a></li>
+                    <li><a href="json.html">JSON</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

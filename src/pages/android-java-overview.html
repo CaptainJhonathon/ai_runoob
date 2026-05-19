@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android Java Overview - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring</a>
+            <a href="mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="android-java-overview.html" class="nav-link active">Android Java</a>
+            <a href="android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="ai-overview.html" class="nav-link">AI</a>
+            <a href="../glossary/index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <h1>Android Development with Java</h1>
+            <p class="glossary-meta">Difficulty: Beginner | Estimated reading time: 15 minutes</p>
+
+            <h2>What is Android?</h2>
+            <p>
+                <strong>Android</strong> is an open-source mobile operating system developed by Google, 
+                powering over 3 billion active devices worldwide — from smartphones and tablets to TVs, 
+                watches, and cars. As an Android developer, you build apps using Java or Kotlin that run 
+                on the Android Runtime (ART), a specialized <a href="../glossary/jvm.html" class="term-link">JVM</a> 
+                optimized for mobile constraints.
+            </p>
+            <p>
+                While Kotlin is now Google's preferred language, Java remains fully supported and is 
+                still widely used in existing codebases, enterprise apps, and by developers transitioning 
+                from backend Java development. Understanding Android Java is essential for maintaining 
+                legacy apps and provides a solid foundation before learning Kotlin.
+            </p>
+
+            <h2>The Android Platform Architecture</h2>
+            <pre><code>+------------------------------------------+
+|         System Apps (Contacts, Phone)    |
++--------------------+---------------------+
+|         Java API Framework               |
+|  (Activity, Service, ContentProvider)    |
++--------------------+---------------------+
+|         Native C/C++ Libraries           |
+|  (OpenGL, WebKit, SQLite, Media)         |
++--------------------+---------------------+
+|         Android Runtime (ART)            |
+|  (AOT compilation, GC, debugging)        |
++--------------------+---------------------+
+|         Hardware Abstraction Layer (HAL) |
++--------------------+---------------------+
+|         Linux Kernel                     |
+|  (Drivers, memory, process management)   |
++------------------------------------------+</code></pre>
+
+            <h2>Core Components</h2>
+            <p>
+                Android apps are built from four fundamental component types, each serving a distinct 
+                purpose in the application lifecycle:
+            </p>
+
+            <h3><a href="../glossary/activity.html" class="term-link">Activity</a></h3>
+            <p>
+                A single, focused screen with a user interface. An email app might have one Activity 
+                for the inbox list, another for reading an email, and a third for composing a new message. 
+                Activities are the entry point for user interaction.
+            </p>
+
+            <h3>Service</h3>
+            <p>
+                A background component that performs long-running operations without a UI. For example, 
+                playing music while the user is in another app, or fetching data periodically. Services 
+                run on the main thread by default — use AsyncTask or WorkManager for background work.
+            </p>
+
+            <h3>Broadcast Receiver</h3>
+            <p>
+                Listens for system-wide or app-specific broadcast announcements. Common uses include 
+                reacting to device boot completion, low battery warnings, or incoming SMS messages.
+            </p>
+
+            <h3>Content Provider</h3>
+            <p>
+                Manages shared app data. The Contacts app exposes contacts through a Content Provider, 
+                allowing other apps (with permission) to read or modify contact information securely.
+            </p>
+
+            <h2>Activity Lifecycle</h2>
+            <p>
+                Understanding the <a href="../glossary/android-lifecycle.html" class="term-link">Android lifecycle</a> 
+                is critical. The system can destroy and recreate Activities at any time (rotation, memory 
+                pressure), so you must manage state carefully:
+            </p>
+
+            <pre><code>public class MainActivity extends AppCompatActivity {
+    
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        
+        // Activity is being created
+        // Initialize UI, restore state from savedInstanceState
+    }
+    
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // Activity is becoming visible
+    }
+    
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Activity is in foreground, user can interact
+    }
+    
+    @Override
+    protected void onPause() {
+        super.onPause();
+        // Another activity is partially covering this one
+        // Save lightweight state, stop animations
+    }
+    
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // Activity is no longer visible
+        // Release resources that aren't needed while invisible
+    }
+    
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        // Activity is being destroyed
+        // Clean up all resources
+    }
+    
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        // Save transient state before destruction
+        outState.putString("user_input", editText.getText().toString());
+    }
+}</code></pre>
+
+            <h2>AndroidManifest.xml</h2>
+            <p>
+                Every Android app must declare its components, permissions, and hardware requirements 
+                in the manifest file:
+            </p>
+
+            <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.myapp"&gt;
+
+    &lt;!-- Required permissions --&gt;
+    &lt;uses-permission android:name="android.permission.INTERNET" /&gt;
+    &lt;uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /&gt;
+    
+    &lt;!-- Hardware requirements --&gt;
+    &lt;uses-feature android:name="android.hardware.camera" android:required="true" /&gt;
+
+    &lt;application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.MyApp"&gt;
+        
+        &lt;!-- Main entry point --&gt;
+        &lt;activity android:name=".MainActivity"
+            android:exported="true"&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name="android.intent.action.MAIN" /&gt;
+                &lt;category android:name="android.intent.category.LAUNCHER" /&gt;
+            &lt;/intent-filter&gt;
+        &lt;/activity&gt;
+        
+        &lt;activity android:name=".DetailActivity" /&gt;
+        
+        &lt;service android:name=".MusicPlaybackService" /&gt;
+        
+    &lt;/application&gt;
+&lt;/manifest&gt;</code></pre>
+
+            <h2>Building Your First App</h2>
+            <p>
+                Android Studio is the official IDE. Create a new project, and you'll get a basic 
+                Activity structure:
+            </p>
+
+            <pre><code>// MainActivity.java
+public class MainActivity extends AppCompatActivity {
+    
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        
+        Button button = findViewById(R.id.button);
+        TextView textView = findViewById(R.id.textView);
+        
+        button.setOnClickListener(v -> {
+            textView.setText("Hello, Android!");
+        });
+    }
+}
+
+// res/layout/activity_main.xml
+&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"&gt;
+    
+    &lt;TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Welcome!"
+        android:textSize="24sp" /&gt;
+    
+    &lt;Button
+        android:id="@+id/button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Click Me" /&gt;
+        
+&lt;/LinearLayout&gt;</code></pre>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Always use <code>android:exported</code> explicitly 
+                on Activities and Services. Since Android 12 (API 31), this attribute is mandatory. 
+                Set <code>exported="false"</code> for internal components to prevent other apps from 
+                launching them.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/activity.html">Activity</a></li>
+                    <li><a href="../glossary/android-lifecycle.html">Android Lifecycle</a></li>
+                    <li><a href="../glossary/intent.html">Intent</a></li>
+                    <li><a href="../glossary/fragment.html">Fragment</a></li>
+                    <li><a href="android-java-ui.html">Android Java UI</a></li>
+                    <li><a href="android-java-data.html">Android Java Data</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

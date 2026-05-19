@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Activity
+            </nav>
+
+            <h1>Activity (Android)</h1>
+            <p class="glossary-meta">Category: Android Component | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                An Activity is a single screen in an Android app. It's what the user sees and interacts 
+                with. Your email app has one Activity for the inbox list, another for reading an email, 
+                and another for writing a new message. Each Activity is an independent unit that the 
+                Android system can start, stop, and manage.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Think of an Activity like a room in a house. Your house (app) has different rooms 
+                (Activities): a living room (home screen), a kitchen (settings), a bedroom (profile). 
+                You move between rooms through doorways (Intents). The house manager (Android system) 
+                can close rooms you're not using to save energy (memory).
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Activity is one of the four fundamental Android components. It extends 
+                <code>ContextThemeWrapper</code> and provides a window for UI. Key responsibilities:
+            </p>
+            <ul>
+                <li><strong>UI Container:</strong> Holds Views and ViewGroups</li>
+                <li><strong>Lifecycle Management:</strong> Responds to system lifecycle callbacks</li>
+                <li><strong>State Persistence:</strong> Saves and restores state across configuration changes</li>
+                <li><strong>Intent Handling:</strong> Receives data from other components</li>
+            </ul>
+
+            <h3>Activity Lifecycle</h3>
+            <pre><code>public class MainActivity extends AppCompatActivity {
+    
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // Initialize UI, restore state
+    }
+    
+    @Override protected void onStart() { super.onStart(); }
+    @Override protected void onResume() { super.onResume(); }
+    @Override protected void onPause() { super.onPause(); }
+    @Override protected void onStop() { super.onStop(); }
+    @Override protected void onDestroy() { super.onDestroy(); }
+}</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="android-lifecycle.html">Android Lifecycle</a></li>
+                    <li><a href="fragment.html">Fragment</a></li>
+                    <li><a href="intent.html">Intent</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

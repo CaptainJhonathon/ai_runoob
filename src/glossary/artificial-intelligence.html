@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artificial Intelligence - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Artificial Intelligence
+            </nav>
+
+            <h1>Artificial Intelligence</h1>
+            <p class="glossary-meta">Category: AI Core | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>Artificial Intelligence (AI)</strong> is the ability of computers to perform tasks
+                that normally require human intelligence. This includes understanding speech, recognizing
+                images, making decisions, translating languages, and playing games.
+            </p>
+            <p>
+                Think of AI like a very smart assistant that can learn from examples. Instead of being
+                programmed with explicit rules for every situation, it finds patterns in data and uses
+                those patterns to make predictions or decisions on new data.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine teaching a child to identify animals. You show them pictures of cats, dogs, and
+                birds, telling them what each is. Over time, they learn to recognize features: cats have
+                whiskers, dogs have longer snouts, birds have wings. Eventually, they can correctly identify
+                animals they have never seen before.
+            </p>
+            <p>
+                AI works the same way. It "sees" millions of examples, learns the distinguishing features,
+                and then applies that knowledge to new situations. The difference is that AI can process
+                millions of examples in hours, while a human might take years.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                AI is a broad field of computer science focused on creating systems capable of performing
+                tasks that require human-like intelligence. It encompasses multiple subfields:
+            </p>
+            <ul>
+                <li><strong>Machine Learning:</strong> Systems that learn from data without explicit programming</li>
+                <li><strong>Deep Learning:</strong> Neural networks with many layers for complex pattern recognition</li>
+                <li><strong>Natural Language Processing (NLP):</strong> Understanding and generating human language</li>
+                <li><strong>Computer Vision:</strong> Interpreting visual information from images and video</li>
+                <li><strong>Robotics:</strong> Physical systems that perceive and act in the world</li>
+                <li><strong>Expert Systems:</strong> Rule-based systems that mimic human decision-making</li>
+            </ul>
+
+            <h3>Narrow AI vs. General AI</h3>
+            <p>
+                All current AI systems are <strong>narrow AI</strong> (or weak AI): they excel at specific
+                tasks but lack general reasoning. <strong>Artificial General Intelligence (AGI)</strong> —
+                human-like intelligence across any domain — remains theoretical and is an active research goal.
+            </p>
+
+            <h3>Historical Milestones</h3>
+            <ul>
+                <li><strong>1956:</strong> The term "Artificial Intelligence" coined at Dartmouth Conference</li>
+                <li><strong>1997:</strong> Deep Blue defeats world chess champion Garry Kasparov</li>
+                <li><strong>2012:</strong> AlexNet wins ImageNet, sparking the deep learning revolution</li>
+                <li><strong>2016:</strong> AlphaGo defeats Go champion Lee Sedol</li>
+                <li><strong>2022:</strong> ChatGPT launches, bringing LLMs to mainstream awareness</li>
+            </ul>
+
+            <pre><code># Simple AI: Rule-based vs. ML-based spam detection
+
+# Rule-based approach (traditional programming)
+def is_spam_rule_based(email):
+    spam_words = ["free", "winner", "click here", "limited time"]
+    email_lower = email.lower()
+    return any(word in email_lower for word in spam_words)
+
+# ML-based approach (learns from examples)
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+# Training data
+emails = ["Win a free prize now", "Meeting at 3pm", "Click here to claim"]
+labels = [1, 0, 1]  # 1 = spam, 0 = not spam
+
+vectorizer = TfidfVectorizer()
+X = vectorizer.fit_transform(emails)
+
+model = MultinomialNB()
+model.fit(X, labels)
+
+# Predict on new email
+new_email = vectorizer.transform(["Get your free gift today"])
+prediction = model.predict(new_email)
+print(f"Is spam: {bool(prediction[0])}")  # True</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="machine-learning.html">Machine Learning</a></li>
+                    <li><a href="neural-network.html">Neural Network</a></li>
+                    <li><a href="deep-learning.html">Deep Learning</a></li>
+                    <li><a href="large-language-model.html">Large Language Model</a></li>
+                    <li><a href="../pages/ai-overview.html">AI Overview Tutorial</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

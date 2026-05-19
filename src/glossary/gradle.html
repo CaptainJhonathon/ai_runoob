@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradle - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Gradle
+            </nav>
+
+            <h1>Gradle</h1>
+            <p class="glossary-meta">Category: Build Tool | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                Gradle is a build automation tool for Java projects, similar to Maven but more flexible. 
+                Instead of using XML, Gradle uses a Groovy or Kotlin-based scripting language to define 
+                your build. This makes it more powerful and customizable, while still providing sensible 
+                defaults for common tasks.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                If Maven is like a smart kitchen assistant with preset recipes, Gradle is like having 
+                a personal chef who can follow recipes but also improvise. The chef understands your 
+                preferences, can combine recipes in creative ways, and adapts to your specific needs 
+                while still getting the cake baked perfectly.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Gradle combines the power of Apache Ant (flexibility) with the dependency management 
+                of Maven. It uses a directed acyclic graph (DAG) to determine the order of task execution.
+            </p>
+            <ul>
+                <li><strong>Build Scripts:</strong> Written in Groovy (build.gradle) or Kotlin (build.gradle.kts)</li>
+                <li><strong>Incremental Builds:</strong> Only rebuilds what changed, making it faster</li>
+                <li><strong>Build Cache:</strong> Reuses outputs from previous builds</li>
+                <li><strong>Dependency Management:</strong> Supports both Maven and Ivy repositories</li>
+                <li><strong>Plugins:</strong> Extensible via a rich plugin ecosystem</li>
+            </ul>
+
+            <h3>Sample build.gradle (Kotlin DSL)</h3>
+            <pre><code>plugins {
+    java
+    id("org.springframework.boot") version "3.2.0"
+    id("io.spring.dependency-management") version "1.1.4"
+}
+
+group = "com.example"
+version = "1.0.0"
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    runtimeOnly("com.h2database:h2")
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+}</code></pre>
+
+            <h2>Gradle vs Maven</h2>
+            <table>
+                <tr>
+                    <th>Aspect</th>
+                    <th>Maven</th>
+                    <th>Gradle</th>
+                </tr>
+                <tr>
+                    <td>Configuration</td>
+                    <td>XML (pom.xml)</td>
+                    <td>Groovy/Kotlin (build.gradle)</td>
+                </tr>
+                <tr>
+                    <td>Performance</td>
+                    <td>Good</td>
+                    <td>Better (incremental builds, cache)</td>
+                </tr>
+                <tr>
+                    <td>Flexibility</td>
+                    <td>Convention-based</td>
+                    <td>Convention + customization</td>
+                </tr>
+                <tr>
+                    <td>Learning Curve</td>
+                    <td>Easier for beginners</td>
+                    <td>Steeper but more powerful</td>
+                </tr>
+            </table>
+
+            <h2>Common Gradle Commands</h2>
+            <table>
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>./gradlew clean</code></td>
+                    <td>Remove build artifacts</td>
+                </tr>
+                <tr>
+                    <td><code>./gradlew build</code></td>
+                    <td>Compile, test, and package</td>
+                </tr>
+                <tr>
+                    <td><code>./gradlew test</code></td>
+                    <td>Run tests only</td>
+                </tr>
+                <tr>
+                    <td><code>./gradlew bootRun</code></td>
+                    <td>Run Spring Boot application</td>
+                </tr>
+                <tr>
+                    <td><code>./gradlew dependencies</code></td>
+                    <td>Show dependency tree</td>
+                </tr>
+            </table>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Gradle's Kotlin DSL (build.gradle.kts) provides 
+                better IDE support (autocomplete, type checking) than Groovy DSL. New projects should 
+                prefer Kotlin DSL.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="maven.html">Maven</a></li>
+                    <li><a href="auto-configuration.html">Auto-Configuration</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

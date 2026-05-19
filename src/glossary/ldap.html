@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LDAP - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / LDAP
+            </nav>
+
+            <h1>LDAP (Lightweight Directory Access Protocol)</h1>
+            <p class="glossary-meta">Category: Authentication Protocol | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                LDAP is a protocol for accessing and managing directory information — essentially a 
+                specialized database optimized for reading user information like names, emails, and 
+                group memberships. Organizations use LDAP (and implementations like Active Directory) 
+                as a central place to store employee credentials and access rights.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Think of LDAP as a company's internal phone directory. Instead of every department 
+                keeping their own list of employees, there's one central directory with everyone's 
+                name, extension, department, and job title. When someone needs to find a colleague, 
+                they look in the central directory rather than asking around. LDAP is that central 
+                directory, but for computer systems.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                LDAP is an open, vendor-neutral protocol for accessing and maintaining distributed 
+                directory information services. A directory service is a hierarchical database 
+                optimized for read-heavy operations.
+            </p>
+            <p>Key concepts:</p>
+            <ul>
+                <li><strong>DIT (Directory Information Tree):</strong> Hierarchical tree structure</li>
+                <li><strong>DN (Distinguished Name):</strong> Unique identifier for an entry (e.g., <code>cn=john,ou=users,dc=company,dc=com</code>)</li>
+                <li><strong>Entry:</strong> A record in the directory with attributes</li>
+                <li><strong>Attribute:</strong> Named values (e.g., <code>cn</code>=Common Name, <code>mail</code>=Email)</li>
+                <li><strong>Schema:</strong> Defines what attributes entries can have</li>
+            </ul>
+
+            <h3>LDAP Directory Structure</h3>
+            <pre><code>dc=com
+  └─ dc=company
+       ├─ ou=users
+       │    ├─ cn=john.doe
+       │    │    ├─ cn: John Doe
+       │    │    ├─ mail: john@company.com
+       │    │    ├─ uid: jdoe
+       │    │    └─ userPassword: {SSHA}...
+       │    └─ cn=jane.smith
+       │         ├─ cn: Jane Smith
+       │         └─ mail: jane@company.com
+       └─ ou=groups
+            ├─ cn=developers
+            │    ├─ member: cn=john.doe,ou=users,dc=company,dc=com
+            │    └─ member: cn=jane.smith,ou=users,dc=company,dc=com
+            └─ cn=admins
+                 └─ member: cn=john.doe,ou=users,dc=company,dc=com</code></pre>
+
+            <h3>Spring Security LDAP Integration</h3>
+            <pre><code>@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+    
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+            .authorizeHttpRequests(auth -> auth
+                .anyRequest().authenticated()
+            )
+            .formLogin(withDefaults());
+        return http.build();
+    }
+    
+    @Bean
+    public ActiveDirectoryLdapAuthenticationProvider adProvider() {
+        ActiveDirectoryLdapAuthenticationProvider provider = 
+            new ActiveDirectoryLdapAuthenticationProvider(
+                "company.com",
+                "ldap://ad.company.com:389/"
+            );
+        provider.setConvertSubErrorCodesToExceptions(true);
+        return provider;
+    }
+}</code></pre>
+
+            <h2>Common LDAP Implementations</h2>
+            <ul>
+                <li><strong>Active Directory (AD):</strong> Microsoft's directory service for Windows networks</li>
+                <li><strong>OpenLDAP:</strong> Open-source LDAP implementation</li>
+                <li><strong>ApacheDS:</strong> Embeddable directory server</li>
+                <li><strong>389 Directory Server:</strong> Enterprise-grade open-source LDAP</li>
+            </ul>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> For cloud-native applications, consider modern 
+                alternatives like OAuth2/OIDC with identity providers (Auth0, Okta, Azure AD) instead 
+                of direct LDAP integration. They provide LDAP compatibility while adding modern 
+                security features like MFA and SSO.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="authentication.html">Authentication</a></li>
+                    <li><a href="authorization.html">Authorization</a></li>
+                    <li><a href="oauth2.html">OAuth2</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android Java UI - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring</a>
+            <a href="mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="ai-overview.html" class="nav-link">AI</a>
+            <a href="../glossary/index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <h1>Android UI Development with Java</h1>
+            <p class="glossary-meta">Difficulty: Intermediate | Estimated reading time: 20 minutes</p>
+
+            <h2>View System Fundamentals</h2>
+            <p>
+                Android's UI is built on a hierarchy of <strong>View</strong> and <strong>ViewGroup</strong> 
+                objects. A View is a single UI element (Button, TextView, ImageView), while a ViewGroup 
+                is a container that holds and arranges multiple Views (LinearLayout, ConstraintLayout, 
+                RecyclerView).
+            </p>
+
+            <h2>Common Layouts</h2>
+
+            <h3>ConstraintLayout (Recommended)</h3>
+            <p>
+                The most flexible and performant layout. Uses constraints to position views relative 
+                to each other or the parent:
+            </p>
+            <pre><code>&lt;androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"&gt;
+
+    &lt;TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Profile"
+        android:textSize="24sp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp" /&gt;
+
+    &lt;ImageView
+        android:id="@+id/avatar"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:src="@drawable/ic_avatar"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp" /&gt;
+
+    &lt;Button
+        android:id="@+id/editButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Edit Profile"
+        app:layout_constraintTop_toBottomOf="@id/avatar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp" /&gt;
+
+&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</code></pre>
+
+            <h3>LinearLayout</h3>
+            <p>
+                Arranges children in a single row (horizontal) or column (vertical). Simple but 
+                less flexible than ConstraintLayout:
+            </p>
+            <pre><code>&lt;LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"&gt;
+
+    &lt;EditText
+        android:id="@+id/usernameInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Username"
+        android:inputType="text" /&gt;
+
+    &lt;EditText
+        android:id="@+id/passwordInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Password"
+        android:inputType="textPassword"
+        android:layout_marginTop="8dp" /&gt;
+
+    &lt;Button
+        android:id="@+id/loginButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Login"
+        android:layout_marginTop="16dp" /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+
+            <h2>Event Handling</h2>
+            <p>
+                Android provides multiple ways to handle user interactions:
+            </p>
+
+            <pre><code>public class LoginActivity extends AppCompatActivity {
+    
+    private EditText usernameInput;
+    private EditText passwordInput;
+    private Button loginButton;
+    private ProgressBar progressBar;
+    
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_login);
+        
+        // Find views
+        usernameInput = findViewById(R.id.usernameInput);
+        passwordInput = findViewById(R.id.passwordInput);
+        loginButton = findViewById(R.id.loginButton);
+        progressBar = findViewById(R.id.progressBar);
+        
+        // Method 1: Anonymous inner class
+        loginButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                performLogin();
+            }
+        });
+        
+        // Method 2: Lambda (Java 8+, recommended)
+        loginButton.setOnClickListener(v -> performLogin());
+        
+        // Method 3: Implement OnClickListener in Activity
+        // loginButton.setOnClickListener(this);
+        
+        // Text change listener
+        usernameInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                validateInput();
+            }
+            
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
+    }
+    
+    private void performLogin() {
+        String username = usernameInput.getText().toString().trim();
+        String password = passwordInput.getText().toString().trim();
+        
+        if (username.isEmpty() || password.isEmpty()) {
+            Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        
+        progressBar.setVisibility(View.VISIBLE);
+        loginButton.setEnabled(false);
+        
+        // Perform login (typically in background thread)
+        loginAsync(username, password);
+    }
+    
+    private void validateInput() {
+        boolean isValid = !usernameInput.getText().toString().trim().isEmpty();
+        loginButton.setEnabled(isValid);
+    }
+}</code></pre>
+
+            <h2>RecyclerView</h2>
+            <p>
+                <a href="../glossary/recyclerview.html" class="term-link">RecyclerView</a> is the 
+                modern replacement for ListView. It efficiently recycles views for large datasets 
+                and supports multiple layout types (linear, grid, staggered):
+            </p>
+
+            <pre><code>// 1. ViewHolder pattern
+public class UserViewHolder extends RecyclerView.ViewHolder {
+    private final TextView nameText;
+    private final TextView emailText;
+    private final ImageView avatarImage;
+    
+    public UserViewHolder(@NonNull View itemView) {
+        super(itemView);
+        nameText = itemView.findViewById(R.id.nameText);
+        emailText = itemView.findViewById(R.id.emailText);
+        avatarImage = itemView.findViewById(R.id.avatarImage);
+    }
+    
+    public void bind(User user, OnUserClickListener listener) {
+        nameText.setText(user.getName());
+        emailText.setText(user.getEmail());
+        // Load image with Glide or Picasso
+        Glide.with(itemView).load(user.getAvatarUrl()).into(avatarImage);
+        
+        itemView.setOnClickListener(v -> listener.onUserClick(user));
+    }
+}
+
+// 2. Adapter
+public class UserAdapter extends RecyclerView.Adapter&lt;UserViewHolder&gt; {
+    
+    private List&lt;User&gt; users = new ArrayList&lt;&gt;();
+    private OnUserClickListener listener;
+    
+    public void setUsers(List&lt;User&gt; users) {
+        this.users = users;
+        notifyDataSetChanged(); // Or use DiffUtil for better performance
+    }
+    
+    @NonNull
+    @Override
+    public UserViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext())
+            .inflate(R.layout.item_user, parent, false);
+        return new UserViewHolder(view);
+    }
+    
+    @Override
+    public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
+        holder.bind(users.get(position), listener);
+    }
+    
+    @Override
+    public int getItemCount() {
+        return users.size();
+    }
+    
+    public interface OnUserClickListener {
+        void onUserClick(User user);
+    }
+}
+
+// 3. Activity setup
+public class UserListActivity extends AppCompatActivity {
+    
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_user_list);
+        
+        RecyclerView recyclerView = findViewById(R.id.recyclerView);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        
+        UserAdapter adapter = new UserAdapter();
+        adapter.setListener(user -> {
+            Intent intent = new Intent(this, UserDetailActivity.class);
+            intent.putExtra("user_id", user.getId());
+            startActivity(intent);
+        });
+        recyclerView.setAdapter(adapter);
+        
+        // Load data
+        loadUsers(adapter);
+    }
+}</code></pre>
+
+            <h2>Fragments</h2>
+            <p>
+                <a href="../glossary/fragment.html" class="term-link">Fragments</a> represent reusable 
+                portions of UI within an Activity. They're essential for building adaptive layouts 
+                that work on phones and tablets:
+            </p>
+
+            <pre><code>public class ProductListFragment extends Fragment {
+    
+    private RecyclerView recyclerView;
+    private ProductAdapter adapter;
+    
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_product_list, container, false);
+    }
+    
+    @Override
+    public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        
+        recyclerView = view.findViewById(R.id.recyclerView);
+        recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 2));
+        
+        adapter = new ProductAdapter();
+        recyclerView.setAdapter(adapter);
+    }
+    
+    // Factory method for creating instances with arguments
+    public static ProductListFragment newInstance(String category) {
+        ProductListFragment fragment = new ProductListFragment();
+        Bundle args = new Bundle();
+        args.putString("category", category);
+        fragment.setArguments(args);
+        return fragment;
+    }
+}
+
+// In Activity
+getSupportFragmentManager()
+    .beginTransaction()
+    .replace(R.id.fragmentContainer, ProductListFragment.newInstance("electronics"))
+    .addToBackStack(null)
+    .commit();</code></pre>
+
+            <h2>Material Design Components</h2>
+            <p>
+                Google's Material Design library provides modern, consistent UI components:
+            </p>
+            <pre><code>&lt;com.google.android.material.textfield.TextInputLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="Email"
+    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"&gt;
+    
+    &lt;com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/emailInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textEmailAddress" /&gt;
+        
+&lt;/com.google.android.material.textfield.TextInputLayout&gt;
+
+&lt;com.google.android.material.floatingactionbutton.FloatingActionButton
+    android:id="@+id/fab"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:src="@drawable/ic_add"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    android:layout_margin="16dp" /&gt;</code></pre>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Always use <code>ViewBinding</code> or 
+                <code>DataBinding</code> instead of <code>findViewById</code>. ViewBinding generates 
+                type-safe binding classes at compile time, eliminating null pointer risks and 
+                improving performance:
+                <pre><code>// build.gradle
+android {
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+// In Activity
+private ActivityMainBinding binding;
+
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    binding = ActivityMainBinding.inflate(getLayoutInflater());
+    setContentView(binding.getRoot());
+    binding.button.setOnClickListener(v -> {
+        Toast.makeText(this, "Button clicked!", Toast.LENGTH_SHORT).show();
+    });
+}</code></pre>
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/recyclerview.html">RecyclerView</a></li>
+                    <li><a href="../glossary/fragment.html">Fragment</a></li>
+                    <li><a href="../glossary/intent.html">Intent</a></li>
+                    <li><a href="../glossary/activity.html">Activity</a></li>
+                    <li><a href="android-java-overview.html">Android Java Overview</a></li>
+                    <li><a href="android-java-data.html">Android Java Data</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

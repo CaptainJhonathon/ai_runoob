@@ -1,5 +1,6 @@
 /* ============================================
-   ai-runoob Spring Tutorial Styles
+   ai-runoob — Shared Base Styles
+   Loaded on ALL pages
    ============================================ */
 
 /* CSS Variables */
@@ -13,8 +14,6 @@
     --color-text: #2d3436;
     --color-text-light: #636e72;
     --color-border: #dfe6e9;
-    --color-term-bg: #fff3cd;
-    --color-term-border: #ffc107;
     --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
     --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
     --radius: 8px;
@@ -23,394 +22,218 @@
     --font-mono: 'SF Mono', Monaco, 'Cascadia Code', monospace;
 }
 
+/* Dark mode variables */
+[data-theme="dark"] {
+    --color-bg: #1a1a2e;
+    --color-card: #2d3436;
+    --color-text: #dfe6e9;
+    --color-text-light: #b2bec3;
+    --color-border: #4a4a5a;
+}
+
 /* Reset & Base */
-*, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
     font-family: var(--font-main);
     background-color: var(--color-bg);
     color: var(--color-text);
     line-height: 1.7;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
-
-.container {
-    max-width: var(--container-max);
-    margin: 0 auto;
-    padding: 0 1.5rem;
-}
+.container { max-width: var(--container-max); margin: 0 auto; padding: 0 1.5rem; }
 
 /* Header */
 .site-header {
     background: linear-gradient(135deg, var(--color-secondary) 0%, #1a1a2e 100%);
-    color: white;
-    padding: 2rem 0;
-    text-align: center;
+    color: white; padding: 2rem 0; text-align: center;
 }
-
-.site-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-}
-
-.site-subtitle {
-    font-size: 1.1rem;
-    opacity: 0.85;
-}
+.site-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+.site-subtitle { font-size: 1.1rem; opacity: 0.85; }
 
 /* Navigation */
 .main-nav {
     background-color: var(--color-card);
     border-bottom: 1px solid var(--color-border);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    position: sticky; top: 0; z-index: 100;
     box-shadow: var(--shadow-sm);
+    transition: background-color 0.3s ease;
 }
-
 .main-nav .container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    padding: 0.75rem 1.5rem; align-items: center;
+}
+.nav-link {
+    color: var(--color-text); text-decoration: none;
+    padding: 0.5rem 1rem; border-radius: var(--radius);
+    font-weight: 500; transition: all 0.2s ease;
+}
+.nav-link:hover { background-color: var(--color-bg); color: var(--color-primary); }
+.nav-link.active { background-color: var(--color-primary); color: white; }
+
+/* Mobile menu toggle */
+.mobile-menu-toggle {
+    display: none; background: none; border: none;
+    font-size: 1.5rem; cursor: pointer; color: var(--color-text);
+    padding: 0.25rem 0.5rem;
 }
 
-.nav-link {
-    color: var(--color-text);
-    text-decoration: none;
-    padding: 0.5rem 1rem;
-    border-radius: var(--radius);
-    font-weight: 500;
+/* Dark mode toggle */
+.theme-toggle {
+    background: var(--color-bg); border: 1px solid var(--color-border);
+    border-radius: var(--radius); padding: 0.4rem 0.7rem;
+    cursor: pointer; font-size: 1rem; margin-left: auto;
     transition: all 0.2s ease;
 }
-
-.nav-link:hover {
-    background-color: var(--color-bg);
-    color: var(--color-primary);
-}
-
-.nav-link.active {
-    background-color: var(--color-primary);
-    color: white;
-}
+.theme-toggle:hover { background: var(--color-primary); border-color: var(--color-primary); }
 
 /* Main Content */
-main {
-    padding: 2.5rem 0;
-}
+main { padding: 2.5rem 0; }
 
 /* Hero Section */
-.hero {
-    text-align: center;
-    padding: 2rem 0 3rem;
-}
-
-.hero h2 {
-    font-size: 2.2rem;
-    margin-bottom: 1rem;
-    color: var(--color-secondary);
-}
-
-.hero-description {
-    font-size: 1.15rem;
-    color: var(--color-text-light);
-    max-width: 700px;
-    margin: 0 auto;
-}
-
-/* Tutorial Grid */
-.tutorial-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.5rem;
-    margin-bottom: 3rem;
-}
-
-.tutorial-card {
-    background: var(--color-card);
-    border-radius: var(--radius);
-    padding: 1.75rem;
-    box-shadow: var(--shadow-sm);
-    border: 1px solid var(--color-border);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.tutorial-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
-}
-
-.tutorial-card h3 {
-    margin-bottom: 0.75rem;
-}
-
-.tutorial-card h3 a {
-    color: var(--color-primary-dark);
-    text-decoration: none;
-}
-
-.tutorial-card h3 a:hover {
-    text-decoration: underline;
-}
-
-.tutorial-card p {
-    color: var(--color-text-light);
-    margin-bottom: 1rem;
-}
-
-/* Difficulty Badges */
-.difficulty {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 600;
-}
-
-.difficulty.beginner {
-    background-color: #d4edda;
-    color: #155724;
-}
-
-.difficulty.intermediate {
-    background-color: #cce5ff;
-    color: #004085;
-}
-
-.difficulty.advanced {
-    background-color: #f8d7da;
-    color: #721c24;
-}
-
-/* How to Use Section */
-.how-to-use {
-    background: var(--color-card);
-    border-radius: var(--radius);
-    padding: 2rem;
-    border: 1px solid var(--color-border);
-    margin-bottom: 2rem;
-}
-
-.how-to-use h3 {
-    margin-bottom: 1rem;
-    color: var(--color-secondary);
-}
-
-.how-to-use p {
-    margin-bottom: 0.75rem;
-}
-
-.term-link-example {
-    color: var(--color-accent);
-    text-decoration: underline;
-    text-decoration-style: dotted;
-    font-weight: 500;
-}
+.hero { text-align: center; padding: 2rem 0 3rem; }
+.hero h2 { font-size: 2.2rem; margin-bottom: 1rem; color: var(--color-secondary); }
+.hero-description { font-size: 1.15rem; color: var(--color-text-light); max-width: 700px; margin: 0 auto; }
 
 /* Term Links */
 .term-link {
-    color: var(--color-accent);
-    text-decoration: underline;
-    text-decoration-style: dotted;
-    font-weight: 500;
-    cursor: pointer;
-    transition: color 0.2s ease;
+    color: var(--color-accent); text-decoration: underline;
+    text-decoration-style: dotted; font-weight: 500;
+    cursor: pointer; transition: color 0.2s ease;
 }
-
-.term-link:hover {
-    color: #0769b5;
-    text-decoration-style: solid;
-}
+.term-link:hover { color: #0769b5; text-decoration-style: solid; }
 
 /* Tutorial Page Styles */
 .tutorial-content {
-    background: var(--color-card);
-    border-radius: var(--radius);
-    padding: 2.5rem;
-    border: 1px solid var(--color-border);
-    max-width: 900px;
-    margin: 0 auto;
+    background: var(--color-card); border-radius: var(--radius);
+    padding: 2.5rem; border: 1px solid var(--color-border);
+    max-width: 900px; margin: 0 auto;
+    transition: background-color 0.3s ease;
 }
-
-.tutorial-content h1 {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-    color: var(--color-secondary);
-}
-
+.tutorial-content h1 { font-size: 2rem; margin-bottom: 0.5rem; color: var(--color-secondary); }
 .tutorial-content h2 {
-    font-size: 1.5rem;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    color: var(--color-secondary);
-    border-bottom: 2px solid var(--color-primary);
+    font-size: 1.5rem; margin-top: 2rem; margin-bottom: 1rem;
+    color: var(--color-secondary); border-bottom: 2px solid var(--color-primary);
     padding-bottom: 0.5rem;
 }
-
-.tutorial-content h3 {
-    font-size: 1.2rem;
-    margin-top: 1.5rem;
-    margin-bottom: 0.75rem;
-    color: #444;
+.tutorial-content h3 { font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.75rem; color: #444; }
+.tutorial-content p { margin-bottom: 1rem; }
+.tutorial-content ul, .tutorial-content ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+.tutorial-content li { margin-bottom: 0.5rem; }
+.tutorial-content table {
+    width: 100%; border-collapse: collapse;
+    margin-bottom: 1.5rem; font-size: 0.95rem;
 }
-
-.tutorial-content p {
-    margin-bottom: 1rem;
+.tutorial-content th, .tutorial-content td {
+    padding: 0.75rem; text-align: left; border: 1px solid var(--color-border);
 }
-
-.tutorial-content ul, .tutorial-content ol {
-    margin-left: 1.5rem;
-    margin-bottom: 1rem;
-}
-
-.tutorial-content li {
-    margin-bottom: 0.5rem;
-}
-
-/* Code Blocks */
-pre {
-    background: #2d3436;
-    color: #dfe6e9;
-    padding: 1.25rem;
-    border-radius: var(--radius);
-    overflow-x: auto;
-    margin-bottom: 1.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    line-height: 1.5;
-}
-
-code {
-    font-family: var(--font-mono);
-    background: #f1f3f4;
-    padding: 0.15rem 0.4rem;
-    border-radius: 4px;
-    font-size: 0.9em;
-    color: #c7254e;
-}
-
-pre code {
-    background: none;
-    padding: 0;
-    color: inherit;
-}
-
-/* Info Boxes */
-.info-box {
-    background: #e8f4fd;
-    border-left: 4px solid var(--color-accent);
-    padding: 1rem 1.25rem;
-    border-radius: 0 var(--radius) var(--radius) 0;
-    margin-bottom: 1.5rem;
-}
-
-.info-box.tip {
-    background: #d4edda;
-    border-left-color: var(--color-primary);
-}
-
-.info-box.warning {
-    background: #fff3cd;
-    border-left-color: #ffc107;
-}
-
-/* Breadcrumb */
-.breadcrumb {
-    margin-bottom: 1.5rem;
-    color: var(--color-text-light);
-    font-size: 0.9rem;
-}
-
-.breadcrumb a {
-    color: var(--color-accent);
-    text-decoration: none;
-}
-
-.breadcrumb a:hover {
-    text-decoration: underline;
-}
+.tutorial-content th { background: var(--color-bg); font-weight: 600; }
 
 /* Glossary Page */
 .glossary-term {
-    background: var(--color-card);
-    border-radius: var(--radius);
-    padding: 2rem;
-    border: 1px solid var(--color-border);
-    max-width: 800px;
-    margin: 0 auto;
+    background: var(--color-card); border-radius: var(--radius);
+    padding: 2rem; border: 1px solid var(--color-border);
+    max-width: 800px; margin: 0 auto;
+    transition: background-color 0.3s ease;
 }
+.glossary-term h1 { color: var(--color-secondary); margin-bottom: 0.5rem; }
+.glossary-meta { color: var(--color-text-light); font-size: 0.9rem; margin-bottom: 1.5rem; }
 
-.glossary-term h1 {
-    color: var(--color-secondary);
-    margin-bottom: 0.5rem;
+/* Code Blocks */
+pre {
+    background: #2d3436; color: #dfe6e9; padding: 1.25rem;
+    border-radius: var(--radius); overflow-x: auto;
+    margin-bottom: 1.5rem; font-family: var(--font-mono);
+    font-size: 0.9rem; line-height: 1.5; position: relative;
 }
+code {
+    font-family: var(--font-mono); background: #f1f3f4;
+    padding: 0.15rem 0.4rem; border-radius: 4px;
+    font-size: 0.9em; color: #c7254e;
+}
+pre code { background: none; padding: 0; color: inherit; }
 
-.glossary-meta {
-    color: var(--color-text-light);
-    font-size: 0.9rem;
+/* Info Boxes */
+.info-box {
+    background: #e8f4fd; border-left: 4px solid var(--color-accent);
+    padding: 1rem 1.25rem; border-radius: 0 var(--radius) var(--radius) 0;
     margin-bottom: 1.5rem;
 }
+.info-box.tip { background: #d4edda; border-left-color: var(--color-primary); }
+.info-box.warning { background: #fff3cd; border-left-color: #ffc107; }
+[data-theme="dark"] .info-box { background: #1e3a5f; }
+[data-theme="dark"] .info-box.tip { background: #1a3d1a; }
+[data-theme="dark"] .info-box.warning { background: #3d3a1a; }
 
+/* Breadcrumb */
+.breadcrumb { margin-bottom: 1.5rem; color: var(--color-text-light); font-size: 0.9rem; }
+.breadcrumb a { color: var(--color-accent); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+
+/* Related Terms */
 .related-terms {
-    margin-top: 2rem;
-    padding-top: 1.5rem;
+    margin-top: 2rem; padding-top: 1.5rem;
     border-top: 1px solid var(--color-border);
 }
+.related-terms h3 { margin-bottom: 0.75rem; }
+.related-terms ul { list-style: none; margin-left: 0; }
+.related-terms li { margin-bottom: 0.5rem; }
+.related-terms a { color: var(--color-accent); text-decoration: none; }
+.related-terms a:hover { text-decoration: underline; }
 
-.related-terms h3 {
-    margin-bottom: 0.75rem;
+/* Difficulty Badges */
+.difficulty {
+    display: inline-block; padding: 0.25rem 0.75rem;
+    border-radius: 20px; font-size: 0.8rem; font-weight: 600;
 }
-
-.related-terms ul {
-    list-style: none;
-    margin-left: 0;
-}
-
-.related-terms li {
-    margin-bottom: 0.5rem;
-}
-
-.related-terms a {
-    color: var(--color-accent);
-    text-decoration: none;
-}
-
-.related-terms a:hover {
-    text-decoration: underline;
-}
+.difficulty.beginner { background-color: #d4edda; color: #155724; }
+.difficulty.intermediate { background-color: #cce5ff; color: #004085; }
+.difficulty.advanced { background-color: #f8d7da; color: #721c24; }
 
 /* Footer */
 .site-footer {
     background-color: var(--color-secondary);
-    color: rgba(255,255,255,0.7);
-    text-align: center;
-    padding: 1.5rem 0;
-    margin-top: 2rem;
+    color: rgba(255,255,255,0.7); text-align: center;
+    padding: 1.5rem 0; margin-top: 2rem;
+}
+.footer-stats { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-top: 0.5rem; }
+
+/* Back to top button */
+.back-to-top {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--color-primary); color: white;
+    border: none; border-radius: 50%; width: 3rem; height: 3rem;
+    font-size: 1.25rem; cursor: pointer; opacity: 0;
+    transition: opacity 0.3s ease, transform 0.2s ease;
+    box-shadow: var(--shadow-md); z-index: 99;
+    display: flex; align-items: center; justify-content: center;
+}
+.back-to-top.visible { opacity: 1; }
+.back-to-top:hover { transform: translateY(-3px); }
+
+/* Skip link for accessibility */
+.skip-link {
+    position: absolute; top: -40px; left: 0;
+    background: var(--color-primary); color: white;
+    padding: 0.5rem 1rem; text-decoration: none;
+    z-index: 1000; transition: top 0.2s ease;
+}
+.skip-link:focus { top: 0; }
+
+/* Print styles */
+@media print {
+    .main-nav, .site-footer, .tree-controls, .back-to-top,
+    .theme-toggle, .mobile-menu-toggle { display: none !important; }
+    .tutorial-content, .glossary-term { max-width: 100%; border: none; }
+    body { background: white; color: black; }
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-    .site-title {
-        font-size: 1.8rem;
-    }
-    
-    .main-nav .container {
-        justify-content: center;
-    }
-    
-    .tutorial-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .tutorial-content {
-        padding: 1.5rem;
-    }
+    .site-title { font-size: 1.8rem; }
+    .main-nav .container { justify-content: center; }
+    .tutorial-content { padding: 1.5rem; }
+    .mobile-menu-toggle { display: block; }
+    .nav-links-collapsible { display: none; width: 100%; }
+    .nav-links-collapsible.open { display: flex; flex-direction: column; }
 }

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AOP (Aspect-Oriented Programming) - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / AOP
+            </nav>
+
+            <h1>Aspect-Oriented Programming (AOP)</h1>
+            <p class="glossary-meta">Category: Programming Paradigm | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                AOP is a way to add extra behavior to your code without changing the code itself. 
+                Imagine you want to log every method call in your application. Instead of adding 
+                logging code to every single method, AOP lets you write the logging logic once and 
+                "attach" it to all methods automatically.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Think of AOP like security cameras in a building. Instead of every room having its 
+                own security guard (which would be expensive and repetitive), cameras are placed at 
+                strategic points to monitor all rooms. The rooms themselves don't need to know about 
+                the cameras — the monitoring happens "around" the normal activity.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                AOP complements Object-Oriented Programming (OOP) by allowing separation of 
+                <strong>cross-cutting concerns</strong> — functionality that affects multiple parts 
+                of a system, such as logging, transaction management, security, and caching.
+            </p>
+            <p>Key AOP concepts:</p>
+            <ul>
+                <li><strong>Aspect:</strong> A module that encapsulates a cross-cutting concern</li>
+                <li><strong>Join Point:</strong> A point in program execution where an aspect can be applied</li>
+                <li><strong>Advice:</strong> The action an aspect takes at a join point (before, after, around)</li>
+                <li><strong>Pointcut:</strong> An expression that matches join points</li>
+                <li><strong>Weaving:</strong> The process of applying aspects to target objects</li>
+            </ul>
+
+            <h3>Spring AOP Example</h3>
+            <pre><code>@Aspect
+@Component
+public class LoggingAspect {
+    
+    @Before("execution(* com.example.service.*.*(..))")
+    public void logBefore(JoinPoint joinPoint) {
+        System.out.println("Method called: " + joinPoint.getSignature().getName());
+    }
+    
+    @Around("execution(* com.example.service.*.*(..))")
+    public Object logExecutionTime(ProceedingJoinPoint joinPoint) throws Throwable {
+        long start = System.currentTimeMillis();
+        Object result = joinPoint.proceed();
+        long duration = System.currentTimeMillis() - start;
+        System.out.println("Execution time: " + duration + "ms");
+        return result;
+    }
+}</code></pre>
+
+            <h2>Common Use Cases</h2>
+            <ul>
+                <li><strong>Logging:</strong> Automatically log method entry/exit and parameters</li>
+                <li><strong>Transaction Management:</strong> Declarative transactions with <code>@Transactional</code></li>
+                <li><strong>Security:</strong> Method-level access control checks</li>
+                <li><strong>Caching:</strong> Transparent result caching</li>
+                <li><strong>Exception Handling:</strong> Converting exceptions to user-friendly responses</li>
+            </ul>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Spring AOP uses proxy-based weaving (JDK dynamic 
+                proxies or CGLIB). For more advanced scenarios requiring load-time weaving, consider 
+                AspectJ integration.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="ioc.html">Inversion of Control (IoC)</a></li>
+                    <li><a href="bean.html">Spring Bean</a></li>
+                    <li><a href="transaction.html">Database Transaction</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

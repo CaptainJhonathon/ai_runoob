@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intent - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Intent
+            </nav>
+
+            <h1>Intent (Android)</h1>
+            <p class="glossary-meta">Category: Android Component | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                An Intent is a message that requests an action from another app component. It's how 
+                Android components communicate — starting Activities, launching Services, or sending 
+                broadcasts. You can think of it as a "request envelope" containing what you want to do 
+                and any data needed to do it.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're in an office and need something done. You write a request on a form 
+                (Intent) specifying what you need (action) and any details (data/extras). You put it 
+                in the internal mail system, and it gets delivered to the right department (component). 
+                The form might go to a specific person (explicit Intent) or to whoever can handle it 
+                (implicit Intent).
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Intents are the primary mechanism for inter-component communication in Android. They 
+                carry information about the operation to be performed and the data to act upon.
+            </p>
+
+            <h3>Explicit Intent</h3>
+            <p>Targets a specific component by class name:</p>
+            <pre><code>// Start a specific Activity
+Intent intent = new Intent(this, DetailActivity.class);
+intent.putExtra("user_id", 123L);
+intent.putExtra("user_name", "John");
+startActivity(intent);
+
+// In DetailActivity
+long userId = getIntent().getLongExtra("user_id", -1);
+String userName = getIntent().getStringExtra("user_name");</code></pre>
+
+            <h3>Implicit Intent</h3>
+            <p>Requests an action without specifying the component:</p>
+            <pre><code>// Open a web page
+Intent intent = new Intent(Intent.ACTION_VIEW);
+intent.setData(Uri.parse("https://example.com"));
+startActivity(intent);
+
+// Share text
+Intent shareIntent = new Intent(Intent.ACTION_SEND);
+shareIntent.setType("text/plain");
+shareIntent.putExtra(Intent.EXTRA_TEXT, "Check this out!");
+startActivity(Intent.createChooser(shareIntent, "Share via"));
+
+// Take a photo
+Intent cameraIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+startActivityForResult(cameraIntent, REQUEST_IMAGE_CAPTURE);</code></pre>
+
+            <h2>Intent Filters</h2>
+            <p>
+                Components declare what Intents they can handle via intent filters in AndroidManifest.xml:
+            </p>
+            <pre><code>&lt;activity android:name=".ShareActivity"&gt;
+    &lt;intent-filter&gt;
+        &lt;action android:name="android.intent.action.SEND" /&gt;
+        &lt;category android:name="android.intent.category.DEFAULT" /&gt;
+        &lt;data android:mimeType="text/plain" /&gt;
+    &lt;/intent-filter&gt;
+&lt;/activity&gt;</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="activity.html">Activity</a></li>
+                    <li><a href="fragment.html">Fragment</a></li>
+                    <li><a href="android-lifecycle.html">Android Lifecycle</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

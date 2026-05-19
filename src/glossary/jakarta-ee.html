@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jakarta EE - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Jakarta EE
+            </nav>
+
+            <h1>Jakarta EE (Enterprise Edition)</h1>
+            <p class="glossary-meta">Category: Platform Specification | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                Jakarta EE is the official standard for building large-scale Java applications. It defines 
+                a set of specifications (rules and APIs) that Java application servers must follow. Before 
+                2017 it was called Java EE (Java Enterprise Edition), but Oracle transferred it to the 
+                Eclipse Foundation, which renamed it to Jakarta EE.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Think of Jakarta EE as building codes for skyscrapers. Just as building codes specify 
+                safety requirements, electrical standards, and plumbing rules that all buildings must follow, 
+                Jakarta EE specifies how enterprise applications should handle transactions, security, 
+                database access, and web services. Different construction companies (application servers 
+                like WildFly, GlassFish, WebLogic) all follow the same building codes.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Jakarta EE is a set of specifications that extend Java SE (Standard Edition) with 
+                enterprise capabilities. Key specifications include:
+            </p>
+            <ul>
+                <li><strong>Jakarta Servlet:</strong> Web request handling</li>
+                <li><strong>Jakarta Persistence (JPA):</strong> Object-relational mapping</li>
+                <li><strong>Jakarta REST (JAX-RS):</strong> RESTful web services</li>
+                <li><strong>Jakarta CDI:</strong> Contexts and Dependency Injection</li>
+                <li><strong>Jakarta Transaction (JTA):</strong> Distributed transaction management</li>
+                <li><strong>Jakarta Security:</strong> Authentication and authorization</li>
+                <li><strong>Jakarta Messaging (JMS):</strong> Message-oriented middleware</li>
+                <li><strong>Jakarta Mail:</strong> Email sending and receiving</li>
+            </ul>
+
+            <h2>Jakarta EE vs Spring</h2>
+            <p>
+                While Jakarta EE is the official standard, Spring Framework emerged as a lighter 
+                alternative that doesn't require a heavy application server. Modern Spring integrates 
+                well with Jakarta EE specifications, and frameworks like Quarkus and Micronaut bridge 
+                the gap by implementing Jakarta EE specs with modern, cloud-native approaches.
+            </p>
+
+            <h2>Package Migration</h2>
+            <p>
+                When Jakarta EE moved from Oracle to the Eclipse Foundation, the package names changed 
+                from <code>javax.*</code> to <code>jakarta.*</code>. For example:
+            </p>
+            <pre><code>// Java EE (old)
+import javax.persistence.Entity;
+import javax.servlet.http.HttpServlet;
+
+// Jakarta EE (new)
+import jakarta.persistence.Entity;
+import jakarta.servlet.http.HttpServlet;</code></pre>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Spring Boot 3.x requires Jakarta EE 9+ (jakarta.* 
+                packages). If migrating from Spring Boot 2.x, you'll need to update all imports from 
+                <code>javax.*</code> to <code>jakarta.*</code>.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="jpa.html">JPA (Java Persistence API)</a></li>
+                    <li><a href="servlet-filter.html">Servlet Filter</a></li>
+                    <li><a href="rest-api.html">REST API</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

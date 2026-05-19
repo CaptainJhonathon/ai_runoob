@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViewModel - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / ViewModel
+            </nav>
+
+            <h1>ViewModel</h1>
+            <p class="glossary-meta">Category: Android Architecture | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                ViewModel is an Android architecture component that stores and manages UI-related data. 
+                It survives configuration changes like screen rotation, so your data isn't lost when the 
+                user rotates their phone. It acts as a bridge between your UI (Activity/Fragment) and 
+                your business logic.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're filling out a long form on a website. If you accidentally refresh the 
+                page, all your work is gone. Now imagine the website saves your progress in the cloud 
+                as you type — refreshing the page doesn't lose anything because the data lives outside 
+                the page itself. ViewModel is that cloud storage for your Android UI data.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                ViewModel is part of Android's recommended app architecture. It's designed to:
+            </p>
+            <ul>
+                <li><strong>Survive configuration changes:</strong> Outlives Activity/Fragment recreation</li>
+                <li><strong>Hold UI state:</strong> Central place for screen-related data</li>
+                <li><strong>Encapsulate business logic:</strong> Keep UI code focused on display</li>
+                <li><strong>Enable testing:</strong> Business logic without Android framework dependencies</li>
+            </ul>
+
+            <h3>Basic ViewModel</h3>
+            <pre><code>class UserViewModel : ViewModel() {
+    
+    private val _users = MutableLiveData&lt;List&lt;User&gt;&gt;()
+    val users: LiveData&lt;List&lt;User&gt;&gt; = _users
+    
+    private val _loading = MutableLiveData&lt;Boolean&gt;()
+    val loading: LiveData&lt;Boolean&gt; = _loading
+    
+    fun loadUsers() {
+        viewModelScope.launch {
+            _loading.value = true
+            try {
+                val result = userRepository.getUsers()
+                _users.value = result
+            } catch (e: Exception) {
+                // Handle error
+            } finally {
+                _loading.value = false
+            }
+        }
+    }
+}</code></pre>
+
+            <h3>ViewModel with StateFlow (Modern)</h3>
+            <pre><code>class TaskViewModel(private val repository: TaskRepository) : ViewModel() {
+    
+    private val _uiState = MutableStateFlow(TaskUiState())
+    val uiState: StateFlow&lt;TaskUiState&gt; = _uiState.asStateFlow()
+    
+    fun addTask(title: String) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+            repository.addTask(title)
+            _uiState.update { it.copy(isLoading = false) }
+        }
+    }
+}
+
+data class TaskUiState(
+    val tasks: List&lt;Task&gt; = emptyList(),
+    val isLoading: Boolean = false,
+    val error: String? = null
+)</code></pre>
+
+            <h2>ViewModel Lifecycle</h2>
+            <pre><code>// Activity
+class MainActivity : AppCompatActivity() {
+    
+    // Lazy initialization — survives rotation
+    private val viewModel: UserViewModel by viewModels()
+    
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        
+        // Observe data
+        viewModel.users.observe(this) { users ->
+            adapter.submitList(users)
+        }
+        
+        viewModel.loading.observe(this) { isLoading ->
+            progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
+        }
+        
+        // Trigger loading
+        viewModel.loadUsers()
+    }
+}</code></pre>
+
+            <div class="info-box warning">
+                <strong>Important:</strong> Never hold references to Activity, Fragment, or View in a 
+                ViewModel. This causes memory leaks. ViewModel outlives these components. Use LiveData 
+                or StateFlow to communicate back to the UI.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="livedata.html">LiveData</a></li>
+                    <li><a href="coroutine.html">Coroutines</a></li>
+                    <li><a href="activity.html">Activity</a></li>
+                    <li><a href="fragment.html">Fragment</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

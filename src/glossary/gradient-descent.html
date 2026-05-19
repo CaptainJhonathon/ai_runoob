@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradient Descent - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Gradient Descent
+            </nav>
+
+            <h1>Gradient Descent</h1>
+            <p class="glossary-meta">Category: AI Math | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>Gradient Descent</strong> is the algorithm that teaches neural networks by
+                making small, calculated adjustments. Imagine you are blindfolded on a hillside and
+                want to reach the bottom. You feel the slope under your feet and take a step in the
+                steepest downward direction. Repeat until you cannot go any lower.
+            </p>
+            <p>
+                In AI, the "hill" is the <strong>loss function</strong> — a measure of how wrong the
+                model's predictions are. Gradient descent finds the set of weights that minimizes
+                this loss, making the model more accurate.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Picture a ball rolling down a bowl. The ball starts at a random position on the inner
+                surface. Gravity pulls it downhill, and it eventually settles at the lowest point.
+                Gradient descent works the same way: the "ball" is the model's current state, the
+                "bowl" is the loss landscape, and gravity is the gradient pulling toward lower loss.
+                The <strong>learning rate</strong> controls how big each step is — too large and the
+                ball jumps over the bottom; too small and it takes forever to settle.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Gradient descent is an optimization algorithm that minimizes a differentiable loss
+                function by iteratively moving in the direction of the negative gradient.
+            </p>
+            <h3>The Update Rule</h3>
+            <p>
+                For each parameter θ, the update is: <code>θ = θ - α * ∇J(θ)</code>
+                where α is the learning rate and ∇J(θ) is the gradient of the loss with respect to θ.
+            </p>
+            <h3>Variants</h3>
+            <ul>
+                <li><strong>Batch Gradient Descent:</strong> Uses the entire dataset to compute the gradient. Stable but slow for large datasets.</li>
+                <li><strong>Stochastic Gradient Descent (SGD):</strong> Uses one sample at a time. Fast but noisy updates.</li>
+                <li><strong>Mini-Batch Gradient Descent:</strong> Uses a small batch (32-512 samples). Balances speed and stability.</li>
+            </ul>
+            <h3>Modern Optimizers</h3>
+            <ul>
+                <li><strong>Adam:</strong> Combines momentum (velocity from previous steps) with adaptive learning rates per parameter</li>
+                <li><strong>RMSprop:</strong> Adapts learning rates based on recent gradient magnitudes</li>
+                <li><strong>AdamW:</strong> Adam with proper weight decay decoupling (standard for training Transformers)</li>
+            </ul>
+
+            <pre><code>import numpy as np
+
+# Gradient descent on f(x) = x^2 + 5*sin(x)
+def f(x):
+    return x**2 + 5 * np.sin(x)
+
+def df(x):
+    return 2*x + 5 * np.cos(x)
+
+# Hyperparameters
+learning_rate = 0.1
+iterations = 50
+x = 4.0  # Starting point
+
+print(f"Initial: x={x:.4f}, f(x)={f(x):.4f}")
+
+for i in range(iterations):
+    gradient = df(x)
+    x = x - learning_rate * gradient
+    if i % 10 == 9:
+        print(f"Step {i+1}: x={x:.4f}, f(x)={f(x):.4f}, grad={gradient:.4f}")
+
+print(f"Final: x={x:.4f}, f(x)={f(x):.4f}")
+# The algorithm finds a local minimum near x ≈ -1.1</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="backpropagation.html">Backpropagation</a></li>
+                    <li><a href="neural-network.html">Neural Network</a></li>
+                    <li><a href="deep-learning.html">Deep Learning</a></li>
+                    <li><a href="activation-function.html">Activation Function</a></li>
+                    <li><a href="../pages/ai-deep-learning.html">Deep Learning Tutorial</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

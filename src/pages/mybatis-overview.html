@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyBatis Overview - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring</a>
+            <a href="mybatis-overview.html" class="nav-link active">MyBatis</a>
+            <a href="mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="ai-overview.html" class="nav-link">AI</a>
+            <a href="../glossary/index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="../index.html#java-ecosystem">Java Ecosystem</a> / MyBatis Overview
+            </nav>
+
+            <h1>MyBatis Overview</h1>
+            <p class="glossary-meta">Difficulty: Beginner | Estimated reading time: 15 minutes</p>
+
+            <h2>What is MyBatis?</h2>
+            <p>
+                <strong>MyBatis</strong> is a first-class persistence framework that simplifies database 
+                access in Java applications. Unlike <a href="../glossary/orm.html" class="term-link">ORM</a> 
+                frameworks like <a href="../glossary/hibernate.html" class="term-link">Hibernate</a> that 
+                try to hide SQL entirely, MyBatis embraces SQL — giving you full control over your queries 
+                while eliminating the <a href="../glossary/boilerplate-code.html" class="term-link">boilerplate code</a> 
+                of JDBC.
+            </p>
+            <p>
+                Originally released as iBatis in 2002 by Clinton Begin, the project was donated to Apache 
+                and later rebranded as MyBatis in 2010. Today it remains one of the most popular data access 
+                frameworks in the Java ecosystem, especially in China and enterprise environments where 
+                complex SQL optimization is critical.
+            </p>
+
+            <h2>MyBatis vs JPA/Hibernate</h2>
+            <table>
+                <tr>
+                    <th>Aspect</th>
+                    <th>MyBatis</th>
+                    <th>JPA/Hibernate</th>
+                </tr>
+                <tr>
+                    <td>SQL Control</td>
+                    <td>Full control — you write SQL</td>
+                    <td>Generated SQL (mostly hidden)</td>
+                </tr>
+                <tr>
+                    <td>Learning Curve</td>
+                    <td>Lower — SQL knowledge is enough</td>
+                    <td>Steeper — must understand ORM concepts</td>
+                </tr>
+                <tr>
+                    <td>Complex Queries</td>
+                    <td>Excellent — native SQL support</td>
+                    <td>Cumbersome — JPQL/Criteria API</td>
+                </tr>
+                <tr>
+                    <td>Cache Control</td>
+                    <td>Granular, per-statement</td>
+                    <td>Entity-level, automatic</td>
+                </tr>
+                <tr>
+                    <td>Database Portability</td>
+                    <td>Less portable (dialect-specific SQL)</td>
+                    <td>More portable (abstracted SQL)</td>
+                </tr>
+                <tr>
+                    <td>Legacy DB Support</td>
+                    <td>Excellent</td>
+                    <td>Often problematic</td>
+                </tr>
+            </table>
+
+            <h2>When to Choose MyBatis</h2>
+            <p>MyBatis is the right choice when:</p>
+            <ul>
+                <li>
+                    <strong>You need SQL optimization:</strong> Complex joins, window functions, 
+                    database-specific features are first-class citizens.
+                </li>
+                <li>
+                    <strong>Legacy database schemas:</strong> When the database design doesn't map 
+                    cleanly to objects, MyBatis gives you the flexibility to shape results as needed.
+                </li>
+                <li>
+                    <strong>Team SQL expertise:</strong> If your team is stronger in SQL than ORM 
+                    concepts, MyBatis reduces the learning curve.
+                </li>
+                <li>
+                    <strong>Stored procedures:</strong> MyBatis has excellent stored procedure support 
+                    with parameter mapping.
+                </li>
+                <li>
+                    <strong>Partial object mapping:</strong> When you only need a subset of columns, 
+                    MyBatis doesn't force full entity hydration.
+                </li>
+            </ul>
+
+            <h2>Core Concepts</h2>
+
+            <h3>SqlSessionFactory</h3>
+            <p>
+                The <a href="../glossary/sql-session.html" class="term-link">SqlSession</a> factory 
+                is the heart of MyBatis. It reads your configuration (XML or Java-based) and creates 
+                <code>SqlSession</code> instances — lightweight, non-thread-safe objects that execute 
+                SQL and map results.
+            </p>
+
+            <h3>Mappers</h3>
+            <p>
+                <a href="../glossary/mapper-interface.html" class="term-link">Mapper interfaces</a> 
+                define the contract between your Java code and SQL. MyBatis binds methods to SQL 
+                statements through XML or annotations — no implementation required.
+            </p>
+
+            <h3>Dynamic SQL</h3>
+            <p>
+                MyBatis's <a href="../glossary/dynamic-sql.html" class="term-link">dynamic SQL</a> 
+                capabilities (if, choose, where, foreach) let you build complex queries programmatically 
+                without string concatenation.
+            </p>
+
+            <h2>Quick Start</h2>
+            <pre><code>// 1. Add dependency (Maven)
+&lt;dependency&gt;
+    &lt;groupId&gt;org.mybatis&lt;/groupId&gt;
+    &lt;artifactId&gt;mybatis&lt;/artifactId&gt;
+    &lt;version&gt;3.5.15&lt;/version&gt;
+&lt;/dependency&gt;
+
+// 2. Create mapper interface
+public interface UserMapper {
+    @Select("SELECT * FROM users WHERE id = #{id}")
+    User findById(Long id);
+    
+    @Insert("INSERT INTO users(name, email) VALUES(#{name}, #{email})")
+    @Options(useGeneratedKeys = true, keyProperty = "id")
+    void insert(User user);
+}
+
+// 3. Build SqlSessionFactory and use
+String resource = "mybatis-config.xml";
+InputStream inputStream = Resources.getResourceAsStream(resource);
+SqlSessionFactory sqlSessionFactory = 
+    new SqlSessionFactoryBuilder().build(inputStream);
+
+try (SqlSession session = sqlSessionFactory.openSession()) {
+    UserMapper mapper = session.getMapper(UserMapper.class);
+    User user = mapper.findById(1L);
+}</code></pre>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> In production, always use a connection pool 
+                (HikariCP) and manage SqlSession lifecycle carefully. Better yet, use 
+                <a href="mybatis-spring-overview.html">MyBatis-Spring</a> or 
+                <a href="spring-boot.html">Spring Boot</a> starter for automatic resource management.
+            </div>
+
+            <h2>MyBatis Ecosystem</h2>
+            <ul>
+                <li><strong>MyBatis:</strong> Core persistence framework</li>
+                <li><strong>MyBatis-Spring:</strong> Integration with Spring Framework</li>
+                <li><strong>MyBatis-Spring-Boot-Starter:</strong> Auto-configuration for Spring Boot</li>
+                <li><strong>MyBatis-Plus:</strong> Chinese community extension with code generation and CRUD wrappers</li>
+                <li><strong>MyBatis Generator:</strong> Generates mappers, models, and XML from database schema</li>
+            </ul>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/sql-session.html">SqlSession</a></li>
+                    <li><a href="../glossary/mapper-interface.html">Mapper Interface</a></li>
+                    <li><a href="../glossary/dynamic-sql.html">Dynamic SQL</a></li>
+                    <li><a href="../glossary/orm.html">Object-Relational Mapping (ORM)</a></li>
+                    <li><a href="../glossary/jpa.html">JPA (Java Persistence API)</a></li>
+                    <li><a href="../glossary/hibernate.html">Hibernate</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

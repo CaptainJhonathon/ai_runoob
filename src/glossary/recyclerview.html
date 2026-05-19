@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecyclerView - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / RecyclerView
+            </nav>
+
+            <h1>RecyclerView</h1>
+            <p class="glossary-meta">Category: Android UI | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                RecyclerView is Android's modern widget for displaying scrollable lists of data. Unlike 
+                the older ListView, RecyclerView is highly efficient — it "recycles" views that scroll 
+                off screen and reuses them for new data, allowing smooth scrolling even with thousands 
+                of items.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine a sushi restaurant with a conveyor belt. Instead of making a new plate for every 
+                customer, the restaurant reuses plates — when someone takes sushi from a plate, that plate 
+                goes back to the kitchen, gets refilled, and returns to the belt. RecyclerView works the 
+                same way: views that scroll off screen are "cleaned" and reused for new data, saving 
+                memory and improving performance.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                RecyclerView is part of the AndroidX library. It uses a modular architecture with 
+                separate components for layout, animation, and item decoration:
+            </p>
+            <ul>
+                <li><strong>Adapter:</strong> Binds data to ViewHolders</li>
+                <li><strong>ViewHolder:</strong> Caches references to item views</li>
+                <li><strong>LayoutManager:</strong> Arranges items (Linear, Grid, Staggered)</li>
+                <li><strong>ItemAnimator:</strong> Animates item changes</li>
+                <li><strong>ItemDecoration:</strong> Adds dividers, spacing, headers</li>
+            </ul>
+
+            <h3>Basic RecyclerView Setup</h3>
+            <pre><code>// 1. ViewHolder
+public class TaskViewHolder extends RecyclerView.ViewHolder {
+    private final TextView titleText;
+    private final CheckBox completedCheck;
+    
+    public TaskViewHolder(View itemView) {
+        super(itemView);
+        titleText = itemView.findViewById(R.id.titleText);
+        completedCheck = itemView.findViewById(R.id.completedCheck);
+    }
+    
+    public void bind(Task task, TaskAdapter.Listener listener) {
+        titleText.setText(task.getTitle());
+        completedCheck.setChecked(task.isCompleted());
+        itemView.setOnClickListener(v -> listener.onTaskClick(task));
+    }
+}
+
+// 2. Adapter
+public class TaskAdapter extends RecyclerView.Adapter&lt;TaskViewHolder&gt; {
+    
+    private List&lt;Task&gt; tasks = new ArrayList&lt;&gt;();
+    private Listener listener;
+    
+    public void setTasks(List&lt;Task&gt; tasks) {
+        this.tasks = tasks;
+        notifyDataSetChanged();
+    }
+    
+    @NonNull
+    @Override
+    public TaskViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext())
+            .inflate(R.layout.item_task, parent, false);
+        return new TaskViewHolder(view);
+    }
+    
+    @Override
+    public void onBindViewHolder(@NonNull TaskViewHolder holder, int position) {
+        holder.bind(tasks.get(position), listener);
+    }
+    
+    @Override
+    public int getItemCount() {
+        return tasks.size();
+    }
+    
+    public interface Listener {
+        void onTaskClick(Task task);
+    }
+}
+
+// 3. Activity
+RecyclerView recyclerView = findViewById(R.id.recyclerView);
+recyclerView.setLayoutManager(new LinearLayoutManager(this));
+recyclerView.setAdapter(adapter);
+recyclerView.addItemDecoration(new DividerItemDecoration(this, VERTICAL));</code></pre>
+
+            <h2>DiffUtil for Efficient Updates</h2>
+            <pre><code>public class TaskDiffCallback extends DiffUtil.ItemCallback&lt;Task&gt; {
+    
+    @Override
+    public boolean areItemsTheSame(@NonNull Task oldItem, @NonNull Task newItem) {
+        return oldItem.getId() == newItem.getId();
+    }
+    
+    @Override
+    public boolean areContentsTheSame(@NonNull Task oldItem, @NonNull Task newItem) {
+        return oldItem.equals(newItem);
+    }
+}
+
+// Use with ListAdapter (handles DiffUtil automatically)
+public class TaskListAdapter extends ListAdapter&lt;Task, TaskViewHolder&gt; {
+    public TaskListAdapter() {
+        super(new TaskDiffCallback());
+    }
+    // ...
+}</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="activity.html">Activity</a></li>
+                    <li><a href="fragment.html">Fragment</a></li>
+                    <li><a href="android-lifecycle.html">Android Lifecycle</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Profiles - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Spring Profiles
+            </nav>
+
+            <h1>Spring Profiles</h1>
+            <p class="glossary-meta">Category: Spring Boot | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                Spring Profiles let you define different configurations for different environments. 
+                For example, your database settings might be different when developing on your laptop 
+                versus running in production. Instead of manually changing code when you deploy, you 
+                create separate profiles (like "dev", "test", "prod") and Spring automatically uses 
+                the right one.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Think of Spring Profiles like different outfits for different occasions. You have a 
+                work outfit (professional settings), a gym outfit (development mode), and a formal 
+                suit (production environment). You don't wear the same clothes to every event — you 
+                switch outfits based on where you're going. Spring Profiles let your application 
+                "change outfits" depending on which environment it's running in.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Profiles provide a way to segregate parts of your application configuration and make 
+                it available only in certain environments. Any <code>@Component</code>, 
+                <code>@Configuration</code>, or <code>@ConfigurationProperties</code> can be marked 
+                with <code>@Profile</code> to limit when it loads.
+            </p>
+
+            <h3>Profile-Specific Properties Files</h3>
+            <pre><code># application.properties (default)
+spring.application.name=myapp
+
+# application-dev.properties (development profile)
+spring.datasource.url=jdbc:h2:mem:testdb
+spring.datasource.driver-class-name=org.h2.Driver
+logging.level.org.springframework=DEBUG
+
+# application-prod.properties (production profile)
+spring.datasource.url=jdbc:postgresql://prod-db:5432/myapp
+spring.datasource.username=${DB_USER}
+spring.datasource.password=${DB_PASSWORD}
+logging.level.org.springframework=WARN</code></pre>
+
+            <h3>Profile-Annotated Beans</h3>
+            <pre><code>@Configuration
+public class DataSourceConfig {
+    
+    @Bean
+    @Profile("dev")
+    public DataSource devDataSource() {
+        return new EmbeddedDatabaseBuilder()
+            .setType(EmbeddedDatabaseType.H2)
+            .build();
+    }
+    
+    @Bean
+    @Profile("prod")
+    public DataSource prodDataSource(
+            @Value("${DB_URL}") String url,
+            @Value("${DB_USER}") String username,
+            @Value("${DB_PASSWORD}") String password) {
+        HikariConfig config = new HikariConfig();
+        config.setJdbcUrl(url);
+        config.setUsername(username);
+        config.setPassword(password);
+        return new HikariDataSource(config);
+    }
+}</code></pre>
+
+            <h2>Activating Profiles</h2>
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td>Application property</td>
+                    <td><code>spring.profiles.active=dev</code></td>
+                </tr>
+                <tr>
+                    <td>Command line</td>
+                    <td><code>--spring.profiles.active=prod</code></td>
+                </tr>
+                <tr>
+                    <td>Environment variable</td>
+                    <td><code>SPRING_PROFILES_ACTIVE=prod</code></td>
+                </tr>
+                <tr>
+                    <td>JVM system property</td>
+                    <td><code>-Dspring.profiles.active=dev,test</code></td>
+                </tr>
+            </table>
+
+            <div class="info-box warning">
+                <strong>Security Note:</strong> Never commit production credentials to version control. 
+                Use environment variables or secret management tools (AWS Secrets Manager, HashiCorp Vault) 
+                for sensitive configuration in production profiles.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="auto-configuration.html">Auto-Configuration</a></li>
+                    <li><a href="bean.html">Spring Bean</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

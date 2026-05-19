@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type Handler - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Type Handler
+            </nav>
+
+            <h1>Type Handler</h1>
+            <p class="glossary-meta">Category: MyBatis | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                A Type Handler converts data between Java types and database types. For example, your 
+                database might store dates as VARCHAR, but your Java code wants to use <code>java.time.LocalDate</code>. 
+                A Type Handler does the conversion automatically — you work with Java types, and the 
+                handler translates to/from database types behind the scenes.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Think of a Type Handler like a power adapter when traveling. Your laptop (Java object) 
+                expects one type of plug, but the wall socket (database column) provides a different type. 
+                The adapter (Type Handler) converts between the two so everything works seamlessly. You 
+                don't think about the conversion — you just plug in and use your laptop.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                MyBatis uses Type Handlers to map JDBC types to Java types and vice versa. MyBatis 
+                includes built-in handlers for common types (String, Integer, Date, enums), but you 
+                can create custom handlers for domain-specific conversions.
+            </p>
+
+            <h3>Built-in Type Handler Examples</h3>
+            <table>
+                <tr>
+                    <th>Java Type</th>
+                    <th>JDBC Type</th>
+                    <th>Handler</th>
+                </tr>
+                <tr>
+                    <td><code>String</code></td>
+                    <td><code>VARCHAR/CHAR</code></td>
+                    <td>StringTypeHandler</td>
+                </tr>
+                <tr>
+                    <td><code>Integer</code></td>
+                    <td><code>INTEGER</code></td>
+                    <td>IntegerTypeHandler</td>
+                </tr>
+                <tr>
+                    <td><code>LocalDate</code></td>
+                    <td><code>DATE</code></td>
+                    <td>LocalDateTypeHandler</td>
+                </tr>
+                <tr>
+                    <td><code>Enum</code></td>
+                    <td><code>VARCHAR/INTEGER</code></td>
+                    <td>EnumTypeHandler</td>
+                </tr>
+                <tr>
+                    <td><code>Boolean</code></td>
+                    <td><code>BOOLEAN/INTEGER</code></td>
+                    <td>BooleanTypeHandler</td>
+                </tr>
+            </table>
+
+            <h3>Custom Type Handler Example</h3>
+            <pre><code>@MappedTypes(PhoneNumber.class)
+@MappedJdbcTypes(JdbcType.VARCHAR)
+public class PhoneNumberTypeHandler extends BaseTypeHandler&lt;PhoneNumber&gt; {
+    
+    @Override
+    public void setNonNullParameter(PreparedStatement ps, int i, 
+            PhoneNumber parameter, JdbcType jdbcType) throws SQLException {
+        ps.setString(i, parameter.toE164Format());
+    }
+    
+    @Override
+    public PhoneNumber getNullableResult(ResultSet rs, String columnName) 
+            throws SQLException {
+        String value = rs.getString(columnName);
+        return value == null ? null : PhoneNumber.parse(value);
+    }
+    
+    @Override
+    public PhoneNumber getNullableResult(ResultSet rs, int columnIndex) 
+            throws SQLException {
+        String value = rs.getString(columnIndex);
+        return value == null ? null : PhoneNumber.parse(value);
+    }
+    
+    @Override
+    public PhoneNumber getNullableResult(CallableStatement cs, int columnIndex) 
+            throws SQLException {
+        String value = cs.getString(columnIndex);
+        return value == null ? null : PhoneNumber.parse(value);
+    }
+}</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="sql-mapping.html">SQL Mapping</a></li>
+                    <li><a href="mapper-interface.html">Mapper Interface</a></li>
+                    <li><a href="jpa.html">JPA (Java Persistence API)</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

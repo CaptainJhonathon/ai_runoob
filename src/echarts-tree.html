@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Tutorial Tree — ai-runoob</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .echarts-page-header {
+            text-align: center;
+            padding: 2rem 0 1rem;
+        }
+        .echarts-page-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .echarts-page-header p {
+            color: var(--color-text-light);
+        }
+        .tree-view-toggle {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .tree-view-toggle a {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            color: var(--color-accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .tree-view-toggle a:hover {
+            background: var(--color-accent);
+            color: white;
+            border-color: var(--color-accent);
+        }
+        .tree-view-toggle a::before {
+            content: '🌳 ';
+        }
+        #treeChart {
+            width: 100%;
+            height: 700px;
+            background: var(--color-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--color-border);
+        }
+        .chart-container {
+            max-width: 1100px;
+            margin: 0 auto 3rem;
+            padding: 0 1rem;
+        }
+        .chart-hint {
+            text-align: center;
+            color: var(--color-text-light);
+            font-size: 0.85rem;
+            margin-top: 0.75rem;
+        }
+        @media (max-width: 768px) {
+            #treeChart { height: 500px; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title"><a href="index.html" style="text-decoration:none;color:inherit;">ai-runoob</a></h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="glossary/index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container" id="main-content">
+        <div class="echarts-page-header">
+            <h2>📊 Visual Tutorial Tree</h2>
+            <p>Interactive radial tree visualization. Click nodes to expand/collapse. Click leaf nodes to navigate.</p>
+        </div>
+
+        <div class="tree-view-toggle">
+            <a href="tree.html">Switch to Text Tree View</a>
+        </div>
+
+        <div class="chart-container">
+            <div id="treeChart"></div>
+            <p class="chart-hint">💡 Tip: Use mouse wheel to zoom. Drag to pan. Click nodes to expand or navigate.</p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+            <p class="footer-stats">61 glossary terms · 17 tutorial pages · 5 tutorial series</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/echarts.min.js"></script>
+    <script>
+    (function() {
+        const chartDom = document.getElementById('treeChart');
+        if (!chartDom) return;
+
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+        const treeData = {
+            name: 'ai-runoob',
+            symbolSize: 22,
+            itemStyle: { color: '#6db33f', borderColor: '#5a9e32', borderWidth: 2 },
+            label: { fontSize: 15, fontWeight: 'bold', color: isDark ? '#dfe6e9' : '#2d3436' },
+            children: [
+                {
+                    name: 'Java Ecosystem',
+                    symbolSize: 18,
+                    itemStyle: { color: '#0984e3', borderColor: '#0770c2', borderWidth: 2 },
+                    label: { fontSize: 14, fontWeight: 'bold', color: isDark ? '#dfe6e9' : '#2d3436' },
+                    children: [
+                        {
+                            name: 'Spring Framework',
+                            value: 'pages/spring-overview.html',
+                            symbolSize: 14,
+                            itemStyle: { color: '#6db33f' },
+                            label: { fontSize: 13, color: isDark ? '#dfe6e9' : '#2d3436' },
+                            children: [
+                                { name: 'Overview', value: 'pages/spring-overview.html', symbolSize: 10, itemStyle: { color: '#81c784' } },
+                                { name: 'Core & IoC', value: 'pages/spring-core.html', symbolSize: 10, itemStyle: { color: '#81c784' } },
+                                { name: 'Spring Boot', value: 'pages/spring-boot.html', symbolSize: 10, itemStyle: { color: '#81c784' } },
+                                { name: 'Data JPA', value: 'pages/spring-data.html', symbolSize: 10, itemStyle: { color: '#81c784' } },
+                                { name: 'Security', value: 'pages/spring-security.html', symbolSize: 10, itemStyle: { color: '#81c784' } },
+                                { name: 'Web & MVC', value: 'pages/spring-web.html', symbolSize: 10, itemStyle: { color: '#81c784' } }
+                            ]
+                        },
+                        {
+                            name: 'MyBatis',
+                            value: 'pages/mybatis-overview.html',
+                            symbolSize: 14,
+                            itemStyle: { color: '#6db33f' },
+                            label: { fontSize: 13, color: isDark ? '#dfe6e9' : '#2d3436' },
+                            children: [
+                                { name: 'Overview', value: 'pages/mybatis-overview.html', symbolSize: 10, itemStyle: { color: '#81c784' } },
+                                { name: 'Core', value: 'pages/mybatis-core.html', symbolSize: 10, itemStyle: { color: '#81c784' } },
+                                { name: 'Advanced', value: 'pages/mybatis-advanced.html', symbolSize: 10, itemStyle: { color: '#81c784' } }
+                            ]
+                        },
+                        {
+                            name: 'MyBatis-Spring',
+                            value: 'pages/mybatis-spring-overview.html',
+                            symbolSize: 14,
+                            itemStyle: { color: '#6db33f' },
+                            label: { fontSize: 13, color: isDark ? '#dfe6e9' : '#2d3436' },
+                            children: [
+                                { name: 'Overview', value: 'pages/mybatis-spring-overview.html', symbolSize: 10, itemStyle: { color: '#81c784' } }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    name: 'Android',
+                    symbolSize: 18,
+                    itemStyle: { color: '#0984e3', borderColor: '#0770c2', borderWidth: 2 },
+                    label: { fontSize: 14, fontWeight: 'bold', color: isDark ? '#dfe6e9' : '#2d3436' },
+                    children: [
+                        {
+                            name: 'Android Java',
+                            value: 'pages/android-java-overview.html',
+                            symbolSize: 14,
+                            itemStyle: { color: '#6db33f' },
+                            label: { fontSize: 13, color: isDark ? '#dfe6e9' : '#2d3436' },
+                            children: [
+                                { name: 'Overview', value: 'pages/android-java-overview.html', symbolSize: 10, itemStyle: { color: '#81c784' } },
+                                { name: 'UI Development', value: 'pages/android-java-ui.html', symbolSize: 10, itemStyle: { color: '#81c784' } },
+                                { name: 'Data Storage', value: 'pages/android-java-data.html', symbolSize: 10, itemStyle: { color: '#81c784' } }
+                            ]
+                        },
+                        {
+                            name: 'Android Kotlin',
+                            value: 'pages/android-kotlin-overview.html',
+                            symbolSize: 14,
+                            itemStyle: { color: '#6db33f' },
+                            label: { fontSize: 13, color: isDark ? '#dfe6e9' : '#2d3436' },
+                            children: [
+                                { name: 'Overview', value: 'pages/android-kotlin-overview.html', symbolSize: 10, itemStyle: { color: '#81c784' } },
+                                { name: 'UI with Compose', value: 'pages/android-kotlin-ui.html', symbolSize: 10, itemStyle: { color: '#81c784' } },
+                                { name: 'Data Layer', value: 'pages/android-kotlin-data.html', symbolSize: 10, itemStyle: { color: '#81c784' } }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    name: 'AI',
+                    symbolSize: 18,
+                    itemStyle: { color: '#9b59b6', borderColor: '#8e44ad', borderWidth: 2 },
+                    label: { fontSize: 14, fontWeight: 'bold', color: isDark ? '#dfe6e9' : '#2d3436' },
+                    children: [
+                        {
+                            name: 'AI & ML',
+                            value: 'pages/ai-overview.html',
+                            symbolSize: 14,
+                            itemStyle: { color: '#6db33f' },
+                            label: { fontSize: 13, color: isDark ? '#dfe6e9' : '#2d3436' },
+                            children: [
+                                { name: 'Overview', value: 'pages/ai-overview.html', symbolSize: 10, itemStyle: { color: '#81c784' } },
+                                { name: 'Deep Learning', value: 'pages/ai-deep-learning.html', symbolSize: 10, itemStyle: { color: '#81c784' } },
+                                { name: 'LLMs', value: 'pages/ai-llm.html', symbolSize: 10, itemStyle: { color: '#81c784' } }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        };
+
+        const chart = echarts.init(chartDom, isDark ? 'dark' : null, { renderer: 'canvas' });
+
+        const option = {
+            backgroundColor: 'transparent',
+            tooltip: {
+                trigger: 'item',
+                triggerOn: 'mousemove',
+                formatter: function(params) {
+                    if (params.data.value) {
+                        return '<b>' + params.data.name + '</b><br/>Click to open page';
+                    }
+                    return '<b>' + params.data.name + '</b><br/>Click to expand/collapse';
+                },
+                backgroundColor: isDark ? 'rgba(45,52,54,0.95)' : 'rgba(255,255,255,0.95)',
+                borderColor: isDark ? '#444' : '#ddd',
+                textStyle: { color: isDark ? '#dfe6e9' : '#2d3436' }
+            },
+            series: [
+                {
+                    type: 'tree',
+                    data: [treeData],
+                    top: '5%',
+                    left: '8%',
+                    bottom: '5%',
+                    right: '8%',
+                    symbol: 'circle',
+                    symbolSize: 14,
+                    orient: 'TB',
+                    expandAndCollapse: true,
+                    initialTreeDepth: 3,
+                    label: {
+                        position: 'top',
+                        verticalAlign: 'middle',
+                        align: 'center',
+                        fontSize: 12,
+                        color: isDark ? '#dfe6e9' : '#2d3436',
+                        fontFamily: 'system-ui, -apple-system, sans-serif'
+                    },
+                    leaves: {
+                        label: {
+                            position: 'bottom',
+                            verticalAlign: 'middle',
+                            align: 'center',
+                            fontSize: 11
+                        }
+                    },
+                    lineStyle: {
+                        color: isDark ? '#555' : '#ccc',
+                        width: 1.5,
+                        curveness: 0.3
+                    },
+                    emphasis: {
+                        focus: 'descendant',
+                        itemStyle: {
+                            shadowBlur: 12,
+                            shadowColor: 'rgba(109, 179, 63, 0.4)'
+                        }
+                    },
+                    animationDuration: 550,
+                    animationDurationUpdate: 750,
+                    roam: true,
+                    zoom: 0.9
+                }
+            ]
+        };
+
+        chart.setOption(option);
+
+        // Click handler — navigate to pages for leaf nodes with values
+        chart.on('click', function(params) {
+            if (params.data.value) {
+                window.location.href = params.data.value;
+            }
+        });
+
+        // Resize handler
+        window.addEventListener('resize', function() {
+            chart.resize();
+        });
+
+        // Dark mode sync
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.attributeName === 'data-theme') {
+                    const nowDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                    const newTextColor = nowDark ? '#dfe6e9' : '#2d3436';
+                    const newLineColor = nowDark ? '#555' : '#ccc';
+                    const newTooltipBg = nowDark ? 'rgba(45,52,54,0.95)' : 'rgba(255,255,255,0.95)';
+                    const newTooltipBorder = nowDark ? '#444' : '#ddd';
+
+                    function updateLabels(node) {
+                        if (node.label) node.label.color = newTextColor;
+                        if (node.children) node.children.forEach(updateLabels);
+                    }
+                    updateLabels(treeData);
+
+                    chart.setOption({
+                        tooltip: {
+                            backgroundColor: newTooltipBg,
+                            borderColor: newTooltipBorder,
+                            textStyle: { color: newTextColor }
+                        },
+                        series: [{
+                            label: { color: newTextColor },
+                            lineStyle: { color: newLineColor },
+                            data: [treeData]
+                        }]
+                    });
+                }
+            });
+        });
+        observer.observe(document.documentElement, { attributes: true });
+    })();
+    </script>
+</body>
+</html>

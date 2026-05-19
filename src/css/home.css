@@ -1,0 +1,387 @@
+/* ============================================
+   ai-runoob — Homepage-Only Styles
+   Loaded only on index.html
+   ============================================ */
+
+/* The Tree */
+.tree-section {
+    background: var(--color-card);
+    border-radius: var(--radius);
+    padding: 2rem;
+    border: 1px solid var(--color-border);
+    margin-bottom: 3rem;
+    transition: background-color 0.3s ease;
+}
+
+.tree-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.tree-title { font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--color-secondary); }
+.tree-description { color: var(--color-text-light); margin-bottom: 1.5rem; font-size: 0.95rem; }
+.tree-toggle-hint {
+    font-family: monospace; background: var(--color-bg);
+    padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.85rem;
+}
+
+/* Tree Controls */
+.tree-controls { display: flex; gap: 0.5rem; flex-shrink: 0; }
+.tree-control-btn {
+    background: var(--color-bg); border: 1px solid var(--color-border);
+    border-radius: var(--radius); padding: 0.4rem 0.75rem;
+    font-size: 0.85rem; color: var(--color-text); cursor: pointer;
+    transition: all 0.2s ease; font-family: var(--font-main);
+}
+.tree-control-btn:hover {
+    background: var(--color-primary); color: white;
+    border-color: var(--color-primary);
+}
+
+/* Tree Structure */
+.tutorial-tree {
+    font-family: var(--font-mono);
+    font-size: 0.9rem; line-height: 1.6;
+}
+.tree-root { margin-bottom: 0; }
+.tree-branch {
+    display: flex; align-items: flex-start;
+    position: relative;
+}
+
+/* Connector Lines */
+.tree-connector {
+    display: flex; flex-direction: column;
+    align-items: center; width: 2rem;
+    flex-shrink: 0; position: relative;
+}
+.tree-line.vertical {
+    width: 2px; background: var(--color-border);
+    flex-grow: 1; min-height: 1.5rem;
+}
+.tree-line.vertical.last {
+    background: linear-gradient(to bottom, var(--color-border) 0%, var(--color-border) 50%, transparent 50%);
+}
+.tree-line.horizontal {
+    width: 1.25rem; height: 2px;
+    background: var(--color-border);
+    position: absolute; top: 1.15rem; right: 0;
+}
+.tree-branch.leaf .tree-line.vertical {
+    min-height: 0; height: 1.15rem; flex-grow: 0;
+}
+.tree-branch.leaf .tree-line.vertical.last {
+    height: 1.15rem;
+    background: linear-gradient(to bottom, var(--color-border) 0%, var(--color-border) 100%);
+}
+
+/* Content area */
+.tree-content { flex-grow: 1; padding-left: 0; min-width: 0; }
+.tree-node-wrapper {
+    display: flex; align-items: center;
+    gap: 0.4rem; padding: 0.15rem 0;
+    height: 2.3rem;
+}
+
+/* Toggle Button */
+.tree-toggle {
+    background: var(--color-bg); border: 1px solid var(--color-border);
+    border-radius: 4px; width: 1.4rem; height: 1.4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 0.85rem;
+    color: var(--color-text-light); padding: 0;
+    line-height: 1; transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+.tree-toggle:hover {
+    background: var(--color-primary); color: white;
+    border-color: var(--color-primary);
+}
+.tree-toggle:active { transform: scale(0.95); }
+
+/* Tree Nodes */
+.tree-node {
+    display: inline-flex; align-items: center;
+    gap: 0.4rem; padding: 0.3rem 0.6rem;
+    border-radius: var(--radius); text-decoration: none;
+    transition: all 0.2s ease; white-space: nowrap;
+}
+.tree-node.root-node {
+    font-weight: 700; font-size: 1.05rem;
+    color: var(--color-secondary); background: var(--color-bg);
+    padding: 0.4rem 0.9rem; margin-bottom: 0.25rem;
+}
+.tree-node.category-node {
+    font-weight: 600; color: var(--color-secondary);
+    background: #e8f4fd; font-family: var(--font-main);
+}
+.tree-node.tutorial-node {
+    font-weight: 500; color: var(--color-accent);
+    font-family: var(--font-main);
+}
+.tree-node.tutorial-node:hover { background: var(--color-bg); text-decoration: underline; }
+.tree-node.page-node {
+    color: var(--color-text); font-size: 0.85rem;
+    font-family: var(--font-main);
+}
+.tree-node.page-node:hover { color: var(--color-accent); background: var(--color-bg); }
+
+/* Status Dots */
+.status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    display: inline-block; flex-shrink: 0;
+}
+.status-dot.done { background: var(--color-primary); }
+.status-dot.progress { background: var(--color-accent); }
+.status-dot.planned { background: var(--color-border); }
+
+/* Children Container */
+.tree-children { margin-left: 0; transition: all 0.2s ease; }
+.tree-children.collapsed { display: none; }
+
+/* Legend */
+.tree-legend {
+    margin-top: 1.5rem; padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    display: flex; gap: 1.5rem;
+    font-size: 0.85rem; color: var(--color-text-light);
+    flex-wrap: wrap;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+/* ============================================
+   Tree Quick Access (Homepage)
+   ============================================ */
+
+.tree-quick-access {
+    background: var(--color-card);
+    border-radius: var(--radius);
+    padding: 2rem;
+    border: 1px solid var(--color-border);
+    margin-bottom: 3rem;
+    transition: background-color 0.3s ease;
+}
+.tree-quick-access h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-secondary);
+}
+.tree-quick-desc {
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+.tree-quick-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+}
+.tree-quick-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--color-bg);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.tree-quick-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary);
+}
+.tree-quick-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+.tree-quick-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-secondary);
+    margin-bottom: 0.25rem;
+}
+.tree-quick-sub {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+}
+
+/* ============================================
+   Tutorial Categories & Cards
+   ============================================ */
+
+.tutorial-categories { margin-bottom: 3rem; }
+.tutorial-categories > h2 {
+    font-size: 1.5rem; margin-bottom: 1.5rem;
+    color: var(--color-secondary);
+}
+.category-section { margin-bottom: 2.5rem; }
+.category-title {
+    font-size: 1.2rem; margin-bottom: 1rem;
+    color: var(--color-secondary); padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-primary);
+    display: inline-block;
+}
+
+.tutorial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem; margin-bottom: 3rem;
+}
+.tutorial-card {
+    background: var(--color-card); border-radius: var(--radius);
+    padding: 1.75rem; box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+}
+.tutorial-card:hover {
+    transform: translateY(-3px); box-shadow: var(--shadow-md);
+}
+.tutorial-card h3 { margin-bottom: 0.75rem; }
+.tutorial-card h3 a { color: var(--color-primary-dark); text-decoration: none; }
+.tutorial-card h3 a:hover { text-decoration: underline; }
+.tutorial-card p { color: var(--color-text-light); margin-bottom: 1rem; }
+
+.card-meta { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem; }
+.page-count { font-size: 0.8rem; color: var(--color-text-light); }
+
+/* ============================================
+   Glossary Section (homepage)
+   ============================================ */
+
+.glossary-section {
+    background: var(--color-card); border-radius: var(--radius);
+    padding: 2rem; border: 1px solid var(--color-border);
+    margin-bottom: 3rem;
+    transition: background-color 0.3s ease;
+}
+.glossary-section > h2 {
+    font-size: 1.5rem; margin-bottom: 0.5rem;
+    color: var(--color-secondary);
+}
+.glossary-intro { color: var(--color-text-light); margin-bottom: 1.5rem; }
+
+.glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem; margin-bottom: 1.5rem;
+}
+.glossary-category h4 {
+    font-size: 0.95rem; color: var(--color-secondary);
+    margin-bottom: 0.75rem; text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.glossary-links {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+}
+.glossary-links a {
+    display: inline-block; padding: 0.25rem 0.6rem;
+    background: var(--color-bg); border-radius: 4px;
+    font-size: 0.85rem; color: var(--color-accent);
+    text-decoration: none; transition: all 0.2s ease;
+}
+.glossary-links a:hover { background: var(--color-accent); color: white; }
+
+.glossary-more { text-align: center; margin-top: 1rem; }
+.btn-secondary {
+    display: inline-block; padding: 0.6rem 1.5rem;
+    background: var(--color-bg); color: var(--color-accent);
+    text-decoration: none; border-radius: var(--radius);
+    font-weight: 500; border: 1px solid var(--color-border);
+    transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+    background: var(--color-accent); color: white;
+    border-color: var(--color-accent);
+}
+
+/* ============================================
+   How to Use Section
+   ============================================ */
+
+.how-to-use {
+    background: var(--color-card); border-radius: var(--radius);
+    padding: 2rem; border: 1px solid var(--color-border);
+    margin-bottom: 2rem;
+    transition: background-color 0.3s ease;
+}
+.how-to-use h3 { margin-bottom: 1rem; color: var(--color-secondary); }
+
+.usage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+.usage-card {
+    background: var(--color-card); border-radius: var(--radius);
+    padding: 1.5rem; border: 1px solid var(--color-border);
+}
+.usage-card h4 { margin-bottom: 0.75rem; color: var(--color-secondary); }
+.usage-card p { color: var(--color-text-light); font-size: 0.95rem; }
+.term-link-example {
+    color: var(--color-accent); text-decoration: underline;
+    text-decoration-style: dotted; font-weight: 500;
+}
+
+/* ============================================
+   Glossary Index Page
+   ============================================ */
+
+.glossary-search { margin-bottom: 1.5rem; }
+.glossary-search input {
+    width: 100%; max-width: 400px; padding: 0.6rem 1rem;
+    border: 1px solid var(--color-border); border-radius: var(--radius);
+    font-size: 1rem; font-family: var(--font-main);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background: var(--color-card); color: var(--color-text);
+}
+.glossary-search input:focus {
+    outline: none; border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(109, 179, 63, 0.15);
+}
+
+.glossary-index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+.glossary-index-category h2 {
+    font-size: 1.1rem; color: var(--color-secondary);
+    margin-bottom: 0.75rem; padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--color-primary);
+}
+.glossary-index-list {
+    list-style: none; margin: 0; padding: 0;
+}
+.glossary-index-list li { margin-bottom: 0.4rem; }
+.glossary-index-list a {
+    color: var(--color-text); text-decoration: none;
+    font-size: 0.95rem; transition: color 0.2s ease;
+    display: block; padding: 0.2rem 0;
+}
+.glossary-index-list a:hover {
+    color: var(--color-accent); text-decoration: underline;
+}
+.glossary-no-results {
+    text-align: center; padding: 2rem;
+    color: var(--color-text-light);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tree-section { padding: 1.25rem; }
+    .tree-header { flex-direction: column; }
+    .tree-controls { width: 100%; justify-content: flex-start; }
+    .tree-node { white-space: normal; word-break: break-word; }
+    .glossary-grid { grid-template-columns: 1fr; }
+    .usage-grid { grid-template-columns: 1fr; }
+    .tree-legend { flex-wrap: wrap; gap: 0.75rem; }
+    .tutorial-grid { grid-template-columns: 1fr; }
+    .tree-quick-buttons { grid-template-columns: 1fr; }
+}

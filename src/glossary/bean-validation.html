@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bean Validation - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Bean Validation
+            </nav>
+
+            <h1>Bean Validation (Jakarta Validation)</h1>
+            <p class="glossary-meta">Category: Data Validation | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                Bean Validation is a way to define rules for your data directly on your Java objects 
+                using annotations. Instead of writing lots of if-statements to check if a user's email 
+                is valid or a password is long enough, you add annotations like <code>@NotNull</code>, 
+                <code>@Email</code>, or <code>@Size(min=8)</code> to your class fields, and the framework 
+                automatically checks these rules for you.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine a form at the doctor's office with checkboxes next to each field: "Must be filled" 
+                next to name, "Must be a valid date" next to birth date, "Must be 10 digits" next to phone 
+                number. Bean Validation is like those checkboxes — you define the rules once on the form 
+                (your Java class), and the system automatically verifies them every time someone submits 
+                the form.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Jakarta Bean Validation (formerly JSR-303/JSR-380) is a specification for validating 
+                Java objects using annotations. The reference implementation is Hibernate Validator.
+            </p>
+            <p>Common built-in constraints:</p>
+            <ul>
+                <li><code>@NotNull</code> — Value must not be null</li>
+                <li><code>@NotBlank</code> — String must not be null or whitespace-only</li>
+                <li><code>@NotEmpty</code> — Collection/string must not be empty</li>
+                <li><code>@Size(min, max)</code> — Size within range</li>
+                <li><code>@Min</code> / <code>@Max</code> — Numeric bounds</li>
+                <li><code>@Email</code> — Valid email format</li>
+                <li><code>@Pattern(regexp)</code> — Must match regex</li>
+                <li><code>@Positive</code> / <code>@Negative</code> — Number sign</li>
+                <li><code>@Past</code> / <code>@Future</code> — Date constraints</li>
+            </ul>
+
+            <h3>Validation Example</h3>
+            <pre><code>public class UserRegistrationRequest {
+    
+    @NotBlank(message = "Name is required")
+    @Size(min = 2, max = 100, message = "Name must be 2-100 characters")
+    private String name;
+    
+    @NotBlank(message = "Email is required")
+    @Email(message = "Must be a valid email address")
+    private String email;
+    
+    @NotBlank(message = "Password is required")
+    @Size(min = 8, message = "Password must be at least 8 characters")
+    @Pattern(regexp = "^(?=.*[A-Z])(?=.*\\d).+$",
+             message = "Password must contain uppercase and digit")
+    private String password;
+    
+    @Min(value = 18, message = "Must be at least 18 years old")
+    private int age;
+    
+    // Getters and setters
+}
+
+@RestController
+public class UserController {
+    
+    @PostMapping("/register")
+    public ResponseEntity&lt;?&gt; register(
+            @Valid @RequestBody UserRegistrationRequest request) {
+        // If validation fails, MethodArgumentNotValidException is thrown
+        // Spring returns 400 Bad Request with error details
+        return ResponseEntity.ok(userService.register(request));
+    }
+}</code></pre>
+
+            <h3>Custom Validator</h3>
+            <pre><code>@Constraint(validatedBy = StrongPasswordValidator.class)
+@Target({ElementType.FIELD})
+@Retention(RetentionPolicy.RUNTIME)
+public @interface StrongPassword {
+    String message() default "Password is not strong enough";
+    Class&lt;?&gt;[] groups() default {};
+    Class&lt;? extends Payload&gt;[] payload() default {};
+}
+
+public class StrongPasswordValidator 
+        implements ConstraintValidator&lt;StrongPassword, String&gt; {
+    
+    @Override
+    public boolean isValid(String password, ConstraintValidatorContext context) {
+        if (password == null) return false;
+        return password.length() >= 12 
+            && password.matches(".*[A-Z].*")
+            && password.matches(".*[a-z].*")
+            && password.matches(".*\\d.*")
+            && password.matches(".*[!@#$%^&*].*");
+    }
+}</code></pre>
+
+            <h2>Validation Groups</h2>
+            <p>
+                You can define validation groups to apply different rules in different contexts:
+            </p>
+            <pre><code>public interface OnCreate {}
+public interface OnUpdate {}
+
+public class User {
+    @Null(groups = OnCreate.class)  // Must be null on create
+    @NotNull(groups = OnUpdate.class)  // Must exist on update
+    private Long id;
+    
+    @NotBlank(groups = {OnCreate.class, OnUpdate.class})
+    private String name;
+}
+
+// Usage
+@Validated(OnCreate.class)
+public User createUser(@Valid User user) { ... }</code></pre>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Always provide meaningful error messages in your 
+                validation annotations. Default messages like "must not be blank" are unhelpful for 
+                API consumers. Use <code>message = "FieldName is required"</code> for better developer 
+                experience.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="rest-api.html">REST API</a></li>
+                    <li><a href="json.html">JSON</a></li>
+                    <li><a href="bean.html">Spring Bean</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

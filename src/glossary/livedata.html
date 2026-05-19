@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveData - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / LiveData
+            </nav>
+
+            <h1>LiveData</h1>
+            <p class="glossary-meta">Category: Android Architecture | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                LiveData is an observable data holder that is aware of the Android lifecycle. It only 
+                notifies active observers (when the Activity or Fragment is in the foreground), preventing 
+                crashes from updating destroyed views and reducing memory leaks.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine a doorbell with a smart camera. The camera only sends notifications to your phone 
+                when you're home and awake (active). If you're asleep or away (inactive), it queues the 
+                notifications until you're back. LiveData works the same way — it only delivers data 
+                updates when the observer is active, and resumes delivery when it becomes active again.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                LiveData is part of Android Architecture Components. It solves common problems in Android 
+                development:
+            </p>
+            <ul>
+                <li><strong>No memory leaks:</strong> Observers bound to lifecycle objects auto-cleaned up</li>
+                <li><strong>No crashes:</strong> Updates only sent to active observers</li>
+                <li><strong>Always up to date:</strong> Receives latest data when becoming active</li>
+                <li><strong>Proper configuration changes:</strong> Survives rotation with ViewModel</li>
+            </ul>
+
+            <h3>LiveData Types</h3>
+            <pre><code>// MutableLiveData — can be modified
+val _users = MutableLiveData&lt;List&lt;User&gt;&gt;()
+
+// LiveData — read-only (expose this to UI)
+val users: LiveData&lt;List&lt;User&gt;&gt; = _users
+
+// Updating value (must be on main thread)
+_users.value = listOf(user1, user2)
+
+// Or post from background thread
+_users.postValue(listOf(user1, user2))
+
+// MediatorLiveData — combines multiple sources
+val mediator = MediatorLiveData&lt;String&gt;()
+mediator.addSource(liveData1) { value -> 
+    mediator.value = combine(value, liveData2.value) 
+}</code></pre>
+
+            <h3>Observing LiveData</h3>
+            <pre><code>// In Activity/Fragment
+viewModel.users.observe(this) { users ->
+    // Only called when Activity is STARTED or RESUMED
+    adapter.submitList(users)
+}
+
+// observeForever — ignores lifecycle (use carefully)
+viewModel.users.observeForever { users ->
+    // Always receives updates — must manually remove observer!
+}</code></pre>
+
+            <h2>LiveData vs StateFlow</h2>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>LiveData</th>
+                    <th>StateFlow</th>
+                </tr>
+                <tr>
+                    <td>Requires Lifecycle</td>
+                    <td>Yes</td>
+                    <td>No (needs collection in lifecycleScope)</td>
+                </tr>
+                <tr>
+                    <td>Initial Value</td>
+                    <td>No</td>
+                    <td>Required</td>
+                </tr>
+                <tr>
+                    <td>Equality Check</td>
+                    <td>No</td>
+                    <td>Yes (consecutive equal values not emitted)</td>
+                </tr>
+                <tr>
+                    <td>Threading</td>
+                    <td>Main thread only</td>
+                    <td>Any thread (flow operators)</td>
+                </tr>
+                <tr>
+                    <td>Transformation</td>
+                    <td>Transformations.map</td>
+                    <td>Kotlin Flow operators</td>
+                </tr>
+            </table>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> For new Kotlin projects, prefer StateFlow over 
+                LiveData. StateFlow integrates better with coroutines, supports operators, and works 
+                outside Android (useful for shared Kotlin Multiplatform code). LiveData remains useful 
+                for Java projects or when you need lifecycle-aware observation without coroutines.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="viewmodel.html">ViewModel</a></li>
+                    <li><a href="coroutine.html">Coroutines</a></li>
+                    <li><a href="android-lifecycle.html">Android Lifecycle</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

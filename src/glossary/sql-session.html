@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SqlSession - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / SqlSession
+            </nav>
+
+            <h1>SqlSession</h1>
+            <p class="glossary-meta">Category: MyBatis Core | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                A SqlSession is MyBatis's primary interface for interacting with the database. Think 
+                of it as a "database conversation" — you open a session, execute some queries, and then 
+                close it. Each session is short-lived and should be closed after use to free up database 
+                connections.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine calling customer service. You dial the number (open session), talk to the 
+                representative (execute queries), and hang up (close session). You don't stay on the 
+                line forever — you make your request, get your answer, and end the call. A SqlSession 
+                works the same way: open, use, close.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                SqlSession is the core interface in MyBatis for executing SQL, getting mappers, and 
+                managing transactions. Key characteristics:
+            </p>
+            <ul>
+                <li><strong>Not thread-safe:</strong> Each thread should have its own SqlSession</li>
+                <li><strong>First-level cache:</strong> Caches results within the session</li>
+                <li><strong>Transaction scope:</strong> Each session is a transaction boundary</li>
+                <li><strong>Resource management:</strong> Must be closed to release connections</li>
+            </ul>
+
+            <h3>SqlSession Lifecycle</h3>
+            <pre><code>// 1. Create factory (done once, typically at app startup)
+SqlSessionFactory factory = new SqlSessionFactoryBuilder()
+    .build(Resources.getResourceAsStream("mybatis-config.xml"));
+
+// 2. Open session (per request/operation)
+try (SqlSession session = factory.openSession()) {
+    
+    // 3. Get mapper and execute queries
+    UserMapper mapper = session.getMapper(UserMapper.class);
+    User user = mapper.findById(1L);
+    
+    // 4. Commit if changes were made
+    session.commit();
+    
+} // 5. Auto-closed by try-with-resources
+
+// Alternative: openSession(true) for auto-commit
+try (SqlSession session = factory.openSession(true)) {
+    // Auto-commit enabled — no manual commit needed
+}</code></pre>
+
+            <h3>Executor Types</h3>
+            <table>
+                <tr>
+                    <th>Type</th>
+                    <th>Behavior</th>
+                    <th>Use Case</th>
+                </tr>
+                <tr>
+                    <td><code>SIMPLE</code></td>
+                    <td>Executes each statement directly</td>
+                    <td>Default, most common</td>
+                </tr>
+                <tr>
+                    <td><code>REUSE</code></td>
+                    <td>Reuses PreparedStatements</td>
+                    <td>Repeated similar queries</td>
+                </tr>
+                <tr>
+                    <td><code>BATCH</code></td>
+                    <td>Batches multiple statements</td>
+                    <td>Bulk insert/update</td>
+                </tr>
+            </table>
+
+            <pre><code>// Batch executor for bulk operations
+try (SqlSession session = factory.openSession(ExecutorType.BATCH)) {
+    UserMapper mapper = session.getMapper(UserMapper.class);
+    for (User user : users) {
+        mapper.insert(user);
+    }
+    session.commit();
+}</code></pre>
+
+            <div class="info-box warning">
+                <strong>Important:</strong> In Spring-managed applications, never manually create 
+                SqlSessions. Spring's MyBatis integration handles session lifecycle automatically 
+                through its transaction manager.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="mapper-interface.html">Mapper Interface</a></li>
+                    <li><a href="transaction.html">Database Transaction</a></li>
+                    <li><a href="mybatis-cache.html">MyBatis Cache</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

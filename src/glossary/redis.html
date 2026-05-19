@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redis - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Redis
+            </nav>
+
+            <h1>Redis</h1>
+            <p class="glossary-meta">Category: Database | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                Redis is an extremely fast database that stores data in memory (RAM) rather than on disk. 
+                Because memory access is much faster than disk access, Redis can retrieve data in 
+                microseconds. It's commonly used for caching — temporarily storing frequently accessed data 
+                so applications don't have to fetch it from slower databases repeatedly.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're a chef in a busy restaurant. Your main pantry (the regular database) is in 
+                the basement — it has everything but takes time to access. Redis is like having a small 
+                prep station right next to your cooking area with the most commonly used ingredients. 
+                You can grab salt, pepper, and olive oil instantly instead of running downstairs every time.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Redis (Remote Dictionary Server) is an open-source, in-memory data structure store that 
+                can be used as a database, cache, message broker, and streaming engine. It supports 
+                various data structures:
+            </p>
+            <ul>
+                <li><strong>Strings:</strong> Binary-safe strings up to 512MB</li>
+                <li><strong>Lists:</strong> Ordered collections of strings</li>
+                <li><strong>Sets:</strong> Unordered collections of unique strings</li>
+                <li><strong>Sorted Sets:</strong> Sets ordered by a score</li>
+                <li><strong>Hashes:</strong> Maps of string fields to string values</li>
+                <li><strong>Streams:</strong> Log data structure for event sourcing</li>
+                <li><strong>Bitmaps, HyperLogLogs, Geospatial indexes</strong></li>
+            </ul>
+
+            <h3>Spring Data Redis Example</h3>
+            <pre><code>@Configuration
+public class RedisConfig {
+    @Bean
+    public RedisTemplate&lt;String, Object&gt; redisTemplate(
+            RedisConnectionFactory connectionFactory) {
+        RedisTemplate&lt;String, Object&gt; template = new RedisTemplate&lt;&gt;();
+        template.setConnectionFactory(connectionFactory);
+        return template;
+    }
+}
+
+@Service
+public class CacheService {
+    private final RedisTemplate&lt;String, Object&gt; redisTemplate;
+    
+    public void cacheUser(String userId, User user) {
+        redisTemplate.opsForValue().set("user:" + userId, user, 
+            Duration.ofMinutes(30));
+    }
+    
+    public User getCachedUser(String userId) {
+        return (User) redisTemplate.opsForValue().get("user:" + userId);
+    }
+}</code></pre>
+
+            <h2>Common Use Cases</h2>
+            <ul>
+                <li><strong>Caching:</strong> Reducing database load by caching query results</li>
+                <li><strong>Session Storage:</strong> Storing user sessions in distributed systems</li>
+                <li><strong>Rate Limiting:</strong> Controlling API request rates</li>
+                <li><strong>Leaderboards:</strong> Real-time ranking with sorted sets</li>
+                <li><strong>Pub/Sub Messaging:</strong> Real-time message broadcasting</li>
+                <li><strong>Job Queues:</strong> Background task processing with lists</li>
+            </ul>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Redis persistence options (RDB snapshots, AOF logs) 
+                allow you to balance between performance and data durability. For pure cache use cases, 
+                disable persistence for maximum speed.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="jpa.html">JPA (Java Persistence API)</a></li>
+                    <li><a href="json.html">JSON</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

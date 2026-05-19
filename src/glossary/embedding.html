@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embedding - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Embedding
+            </nav>
+
+            <h1>Embedding</h1>
+            <p class="glossary-meta">Category: NLP | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                An <strong>embedding</strong> is a way to represent words (or other discrete items) as lists
+                of numbers (vectors) so that a computer can understand them. The magic is that similar words
+                end up with similar numbers.
+            </p>
+            <p>
+                For example, "king" and "queen" might be represented as:
+            </p>
+            <ul>
+                <li>king = [0.2, 0.9, 0.1, -0.3]</li>
+                <li>queen = [0.3, 0.85, 0.15, -0.25]</li>
+            </ul>
+            <p>
+                These vectors are close to each other because "king" and "queen" are similar concepts.
+                Meanwhile, "apple" might be [0.8, -0.2, 0.5, 0.1] — very different from royalty words.
+            </p>
+            <p>
+                <strong>Semantic similarity</strong> means that words with similar meanings have vectors that
+                point in similar directions. This allows AI to understand that "happy" and "joyful" are related,
+                even though they are different words.
+            </p>
+            <p>
+                All these vectors live in a <strong>vector space</strong> — a high-dimensional space where
+                mathematical operations like addition and subtraction have meaningful interpretations. The
+                famous example: <em>king - man + woman ≈ queen</em>.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine describing people by their coordinates in a city. You might use (latitude, longitude)
+                to pinpoint where they live. Now imagine instead describing people by their personality:
+                [outgoingness, creativity, kindness, ambition]. Two best friends might have very similar
+                personality vectors, while a stranger has a completely different one.
+            </p>
+            <p>
+                Word embeddings work the same way. Instead of describing words by their spelling, we describe
+                them by their "personality" — what they mean, what contexts they appear in, what other words
+                they keep company with. "Doctor" and "nurse" have similar vectors because they appear in
+                similar sentences. "Doctor" and "banana" have very different vectors.
+            </p>
+            <p>
+                The vector space analogy is like a map of meaning. Just as a city map lets you calculate
+                distances between places, a word embedding space lets you calculate "meaning distances"
+                between words. Words that are close in meaning are close in the vector space.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                An embedding is a learned mapping from discrete symbols (words, tokens, items) to continuous
+                vector spaces <em>E: V → R<sup>d</sup></em>, where <em>V</em> is the vocabulary and <em>d</em>
+                is the embedding dimension (typically 128-4096). The mapping is typically implemented as a
+                lookup table (embedding matrix) <em>W ∈ R<sup>|V|×d</sup></em>.
+            </p>
+
+            <h3>Word Embeddings</h3>
+            <p>
+                Early word embeddings like Word2Vec (Mikolov et al., 2013) and GloVe (Pennington et al., 2014)
+                learned static embeddings where each word has a single vector. Modern contextual embeddings
+                (BERT, GPT) produce dynamic vectors that depend on surrounding context — "bank" (river) and
+                "bank" (financial) have different embeddings.
+            </p>
+
+            <h3>Semantic Similarity</h3>
+            <p>
+                Similarity between embeddings is typically measured using cosine similarity:
+            </p>
+            <p style="text-align: center;">
+                <em>sim(u, v) = (u · v) / (||u|| · ||v||) = cos(θ)</em>
+            </p>
+            <p>
+                Cosine similarity ranges from -1 (opposite) to 1 (identical direction), with 0 indicating
+                orthogonality. In practice, most word embeddings yield similarities in [0, 1] due to the
+                non-negativity constraints of training objectives.
+            </p>
+
+            <h3>Vector Space Properties</h3>
+            <p>
+                Well-trained embeddings exhibit linear substructures that encode semantic and syntactic
+                relationships:
+            </p>
+            <ul>
+                <li><strong>Analogies:</strong> <em>v(king) - v(man) + v(woman) ≈ v(queen)</em></li>
+                <li><strong>Pluralization:</strong> <em>v(cats) - v(cat) ≈ v(dogs) - v(dog)</em></li>
+                <li><strong>Capital cities:</strong> <em>v(Paris) - v(France) ≈ v(Tokyo) - v(Japan)</em></li>
+            </ul>
+            <p>
+                These linear relationships emerge because the training objective (predicting context words)
+                forces the vector space to encode relational semantics as vector arithmetic.
+            </p>
+
+            <h3>Training Objectives</h3>
+            <ul>
+                <li><strong>Skip-gram (Word2Vec):</strong> Predict context words from target word; maximizes <em>log P(w<sub>context</sub> | w<sub>target</sub>)</em></li>
+                <li><strong>CBOW (Word2Vec):</strong> Predict target word from context words</li>
+                <li><strong>GloVe:</strong> Factorizes a word co-occurrence matrix; optimizes <em>w<sub>i</sub><sup>T</sup>w<sub>j</sub> + b<sub>i</sub> + b<sub>j</sub> = log(X<sub>ij</sub>)</em></li>
+                <li><strong>Masked Language Modeling (BERT):</strong> Predict masked tokens from bidirectional context</li>
+            </ul>
+
+            <pre><code># Embedding: Simple Embedding Lookup and Cosine Similarity
+
+import numpy as np
+
+# ========== 1. Simple Embedding Lookup Table ==========
+
+class SimpleEmbedding:
+    """A simple embedding layer (like nn.Embedding in PyTorch)."""
+
+    def __init__(self, vocab_size, embed_dim):
+        # Initialize with small random values
+        self.weights = np.random.randn(vocab_size, embed_dim) * 0.1
+        self.vocab_size = vocab_size
+        self.embed_dim = embed_dim
+
+    def __call__(self, indices):
+        """Look up embeddings for given indices."""
+        return self.weights[indices]
+
+    def get_vector(self, index):
+        return self.weights[index]
+
+# Create a small embedding table
+vocab_size = 1000
+embed_dim = 64
+embedding = SimpleEmbedding(vocab_size, embed_dim)
+
+# Look up embeddings for word indices [5, 10, 15]
+word_indices = np.array([5, 10, 15])
+word_embeddings = embedding(word_indices)
+print(f"Embedding shape: {word_embeddings.shape}")
+print(f"Embedding for word 5: {word_embeddings[0][:8]}...")  # first 8 dims
+
+# ========== 2. Cosine Similarity ==========
+
+def cosine_similarity(u, v):
+    """Compute cosine similarity between two vectors."""
+    dot_product = np.dot(u, v)
+    norm_u = np.linalg.norm(u)
+    norm_v = np.linalg.norm(v)
+    if norm_u == 0 or norm_v == 0:
+        return 0.0
+    return dot_product / (norm_u * norm_v)
+
+def euclidean_distance(u, v):
+    """Compute Euclidean distance between two vectors."""
+    return np.linalg.norm(u - v)
+
+# Create synthetic embeddings that mimic semantic relationships
+# In a real scenario, these would be learned from data
+np.random.seed(42)
+
+# Simulate word embeddings in a 10D space
+words = {
+    'king':     np.array([0.8, 0.6, 0.1, 0.0, 0.2, 0.1, 0.0, 0.0, 0.0, 0.0]),
+    'queen':    np.array([0.8, 0.6, 0.1, 0.0, 0.2, 0.9, 0.0, 0.0, 0.0, 0.0]),
+    'man':      np.array([0.8, 0.6, 0.1, 0.0, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0]),
+    'woman':    np.array([0.8, 0.6, 0.1, 0.0, 0.2, 0.9, 0.0, 0.0, 0.0, 0.0]),
+    'apple':    np.array([0.0, 0.0, 0.0, 0.9, 0.1, 0.0, 0.8, 0.0, 0.0, 0.0]),
+    'banana':   np.array([0.0, 0.0, 0.0, 0.9, 0.1, 0.0, 0.7, 0.0, 0.0, 0.0]),
+    'doctor':   np.array([0.3, 0.2, 0.8, 0.0, 0.0, 0.0, 0.0, 0.9, 0.0, 0.0]),
+    'nurse':    np.array([0.3, 0.2, 0.8, 0.0, 0.0, 0.0, 0.0, 0.8, 0.0, 0.0]),
+    'hospital': np.array([0.3, 0.2, 0.7, 0.0, 0.0, 0.0, 0.0, 0.9, 0.1, 0.0]),
+}
+
+print("\n" + "=" * 60)
+print("Semantic Similarity Analysis")
+print("=" * 60)
+
+# Compare similar words
+pairs = [
+    ('king', 'queen'),
+    ('king', 'man'),
+    ('apple', 'banana'),
+    ('doctor', 'nurse'),
+    ('doctor', 'hospital'),
+    ('king', 'apple'),      # unrelated
+    ('banana', 'hospital'), # unrelated
+]
+
+print(f"\n{'Word Pair':&lt;25} {'Cosine Sim':&gt;12} {'Euclidean':&gt;12}")
+print("-" * 60)
+for w1, w2 in pairs:
+    sim = cosine_similarity(words[w1], words[w2])
+    dist = euclidean_distance(words[w1], words[w2])
+    print(f"{w1 + ' - ' + w2:&lt;25} {sim:&gt;12.4f} {dist:&gt;12.4f}")
+
+# ========== 3. Vector Arithmetic (Word Analogies) ==========
+print("\n" + "=" * 60)
+print("Vector Arithmetic: king - man + woman ≈ queen")
+print("=" * 60)
+
+result_vector = words['king'] - words['man'] + words['woman']
+
+# Find the closest word to the result
+print(f"\nResult vector (first 5 dims): {result_vector[:5]}")
+print("\nSimilarity to result vector:")
+for word, vec in words.items():
+    sim = cosine_similarity(result_vector, vec)
+    print(f"  {word:&lt;10} : {sim:.4f}")
+
+print("\nNote: In this synthetic example, 'queen' and 'woman' are very")
+print("similar to the result, demonstrating how embeddings capture analogies!")
+
+# ========== 4. Embedding Visualization (2D projection) ==========
+print("\n--- 2D Projection for Visualization ---")
+
+# Simple PCA to 2D for visualization
+from numpy.linalg import svd
+
+word_list = list(words.keys())
+word_matrix = np.array([words[w] for w in word_list])
+
+# Center the data
+word_matrix_centered = word_matrix - word_matrix.mean(axis=0)
+
+# SVD for PCA
+U, S, Vt = svd(word_matrix_centered, full_matrices=False)
+word_2d = word_matrix_centered @ Vt[:2].T  # Project to 2D
+
+print("2D coordinates (from PCA projection):")
+for word, coords in zip(word_list, word_2d):
+    print(f"  {word:&lt;10} : ({coords[0]:&gt;6.3f}, {coords[1]:&gt;6.3f})")
+
+print("\nNotice how related words cluster together in the 2D space!")</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="tokenization.html">Tokenization</a></li>
+                    <li><a href="large-language-model.html">Large Language Model</a></li>
+                    <li><a href="transformer.html">Transformer</a></li>
+                    <li><a href="word2vec.html">Word2Vec</a></li>
+                    <li><a href="vector-space.html">Vector Space</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

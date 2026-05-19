@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retrofit - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Retrofit
+            </nav>
+
+            <h1>Retrofit</h1>
+            <p class="glossary-meta">Category: Android Networking | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                Retrofit is a type-safe HTTP client for Android and Java. It turns your REST API into 
+                a Java interface — you define methods with annotations describing the HTTP requests, and 
+                Retrofit generates the implementation that handles all the network details, JSON parsing, 
+                and error handling.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine ordering food through a drive-thru menu. The menu (Retrofit interface) shows 
+                exactly what's available and how to order it. You say "I'd like a burger with cheese" 
+                (method call with parameters), and the kitchen (Retrofit implementation) handles all 
+                the cooking, packaging, and delivery details. You get your food without ever seeing 
+                the kitchen.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Retrofit, developed by Square, is the de facto standard for HTTP networking in Android. 
+                It uses annotation processing to generate HTTP request implementations at compile time.
+            </p>
+
+            <h3>Retrofit Setup</h3>
+            <pre><code>// API Interface
+interface GitHubApiService {
+    
+    @GET("users/{username}")
+    suspend fun getUser(@Path("username") username: String): Response&lt;User&gt;
+    
+    @GET("users/{username}/repos")
+    suspend fun getRepos(@Path("username") username: String): List&lt;Repo&gt;
+    
+    @POST("repos/{owner}/{repo}/issues")
+    suspend fun createIssue(
+        @Path("owner") owner: String,
+        @Path("repo") repo: String,
+        @Body issue: CreateIssueRequest
+    ): Issue
+    
+    @GET("search/repositories")
+    suspend fun searchRepos(
+        @Query("q") query: String,
+        @Query("sort") sort: String = "stars",
+        @Query("page") page: Int = 1
+    ): SearchResult
+}
+
+// Retrofit instance
+val retrofit = Retrofit.Builder()
+    .baseUrl("https://api.github.com/")
+    .client(OkHttpClient.Builder()
+        .addInterceptor(HttpLoggingInterceptor().apply {
+            level = HttpLoggingInterceptor.Level.BODY
+        })
+        .build())
+    .addConverterFactory(MoshiConverterFactory.create())
+    .build()
+
+val apiService = retrofit.create(GitHubApiService::class.java)</code></pre>
+
+            <h3>Common Annotations</h3>
+            <table>
+                <tr>
+                    <th>Annotation</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><code>@GET</code></td>
+                    <td>HTTP GET request</td>
+                </tr>
+                <tr>
+                    <td><code>@POST</code></td>
+                    <td>HTTP POST request</td>
+                </tr>
+                <tr>
+                    <td><code>@PUT</code></td>
+                    <td>HTTP PUT request</td>
+                </tr>
+                <tr>
+                    <td><code>@DELETE</code></td>
+                    <td>HTTP DELETE request</td>
+                </tr>
+                <tr>
+                    <td><code>@Path</code></td>
+                    <td>URL path parameter</td>
+                </tr>
+                <tr>
+                    <td><code>@Query</code></td>
+                    <td>URL query parameter</td>
+                </tr>
+                <tr>
+                    <td><code>@Body</code></td>
+                    <td>Request body (JSON)</td>
+                </tr>
+                <tr>
+                    <td><code>@Header</code></td>
+                    <td>HTTP header</td>
+                </tr>
+            </table>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Always use <code>suspend</code> functions with 
+                Retrofit in Kotlin projects. This integrates naturally with coroutines and eliminates 
+                callback-based code. For error handling, wrap responses in a sealed class or use 
+                Retrofit's <code>Response&lt;T&gt;</code> type to access HTTP status codes.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="rest-api.html">REST API</a></li>
+                    <li><a href="json.html">JSON</a></li>
+                    <li><a href="coroutine.html">Coroutines</a></li>
+                    <li><a href="room.html">Room</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

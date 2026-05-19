@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Null Safety - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring</a>
+            <a href="../pages/mybatis-overview.html" class="nav-link">MyBatis</a>
+            <a href="../pages/mybatis-spring-overview.html" class="nav-link">MyBatis-Spring</a>
+            <a href="../pages/android-java-overview.html" class="nav-link">Android Java</a>
+            <a href="../pages/android-kotlin-overview.html" class="nav-link">Android Kotlin</a>
+            <a href="../pages/ai-overview.html" class="nav-link">AI</a>
+            <a href="index.html" class="nav-link">Glossary</a>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Null Safety
+            </nav>
+
+            <h1>Null Safety (Kotlin)</h1>
+            <p class="glossary-meta">Category: Kotlin Language | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                Null Safety is a feature of Kotlin that prevents the infamous NullPointerException 
+                (NPE) — the "billion-dollar mistake" in programming. In Kotlin, variables cannot hold 
+                null by default. If you want a variable to potentially be null, you must explicitly 
+                declare it with a <code>?</code> suffix, and the compiler forces you to handle the null 
+                case safely.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine a mailbox system. In Java, every mailbox can be empty (null), and you never 
+                know until you open it — sometimes finding nothing and your letter falls on the ground 
+                (NullPointerException). In Kotlin, most mailboxes are guaranteed to have mail (non-nullable). 
+                If a mailbox might be empty, it has a special "May Be Empty" sticker (?). The postal 
+                worker (compiler) checks every delivery — if you try to put mail in a regular mailbox 
+                without checking, they stop you and say "this one might be empty, handle that first!"
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Kotlin's type system distinguishes between nullable and non-nullable types at compile time:
+            </p>
+
+            <h3>Nullable vs Non-Nullable</h3>
+            <pre><code>// Non-nullable — can never be null
+var name: String = "John"
+name = null  // COMPILE ERROR!
+
+// Nullable — can be null
+var nickname: String? = "Johnny"
+nickname = null  // OK
+
+// The compiler tracks nullability
+fun printLength(text: String) {
+    println(text.length)  // Safe — text is never null
+}
+
+fun printLengthSafe(text: String?) {
+    // println(text.length)  // COMPILE ERROR — text might be null
+    println(text?.length)   // Safe call — prints null if text is null
+}</code></pre>
+
+            <h3>Null Safety Operators</h3>
+            <table>
+                <tr>
+                    <th>Operator</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>?.</code></td>
+                    <td>Safe call</td>
+                    <td>Returns null if receiver is null</td>
+                </tr>
+                <tr>
+                    <td><code>?:</code></td>
+                    <td>Elvis</td>
+                    <td>Returns default value if null</td>
+                </tr>
+                <tr>
+                    <td><code>!!</code></td>
+                    <td>Not-null assertion</td>
+                    <td>Throws NPE if null (avoid!)</td>
+                </tr>
+                <tr>
+                    <td><code>?.let { }</code></td>
+                    <td>Safe let</td>
+                    <td>Executes block only if not null</td>
+                </tr>
+                <tr>
+                    <td><code>as?</code></td>
+                    <td>Safe cast</td>
+                    <td>Returns null if cast fails</td>
+                </tr>
+            </table>
+
+            <h3>Practical Examples</h3>
+            <pre><code>// Safe call chain
+val city = user?.address?.city?.uppercase()
+
+// Elvis operator for defaults
+val displayName = nickname ?: username ?: "Anonymous"
+
+// Safe let for operations
+email?.let { sendNotification(it) }
+
+// Elvis with return
+val user = findUser(id) ?: return
+
+// Safe cast
+val number = value as? Int ?: 0
+
+// Collection filtering
+val nonNullNames = names.filterNotNull()
+
+// Late initialization
+lateinit var adapter: UserAdapter
+// Must be initialized before use, or UninitializedPropertyAccessException</code></pre>
+
+            <h2>Platform Types</h2>
+            <p>
+                When calling Java code from Kotlin, the compiler doesn't know if a Java reference can 
+                be null. These become "platform types" (denoted with <code>!</code>):
+            </p>
+            <pre><code>// Java method: String getName() — might return null
+val name: String = javaObject.name  // Risky — might NPE at runtime
+val safeName: String? = javaObject.name  // Safer</code></pre>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> Use <code>lateinit</code> for properties initialized 
+                in lifecycle callbacks (like onCreate), and <code>by lazy</code> for expensive 
+                initialization. Avoid <code>!!</code> — if you find yourself using it, reconsider your 
+                design. The only legitimate use is in tests or when interfacing with poorly annotated Java code.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="coroutine.html">Coroutines</a></li>
+                    <li><a href="jetpack-compose.html">Jetpack Compose</a></li>
+                    <li><a href="jvm.html">Java Virtual Machine (JVM)</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
