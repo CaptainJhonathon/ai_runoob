@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Overview - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link active">Spring Overview</a>
+            <a href="spring-core.html" class="nav-link">Spring Core</a>
+            <a href="spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="spring-data.html" class="nav-link">Spring Data</a>
+            <a href="spring-security.html" class="nav-link">Spring Security</a>
+            <a href="spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Spring Overview
+            </nav>
+
+            <h1>Spring Framework Overview</h1>
+            <p class="glossary-meta">Difficulty: Beginner | Estimated reading time: 15 minutes</p>
+
+            <h2>What is Spring?</h2>
+            <p>
+                The <strong>Spring Framework</strong> is a comprehensive, open-source 
+                <a href="../glossary/application-framework.html" class="term-link">application framework</a> 
+                for the <a href="../glossary/jvm.html" class="term-link">JVM</a> (Java Virtual Machine) 
+                that provides infrastructure support for developing Java applications. Originally created by 
+                Rod Johnson in 2002, Spring has evolved into the de facto standard for enterprise Java development.
+            </p>
+            <p>
+                At its core, Spring addresses the complexity of building enterprise applications by providing 
+                a <a href="../glossary/ioc.html" class="term-link">Inversion of Control (IoC)</a> container 
+                that manages application components (beans) and their dependencies, allowing developers to focus 
+                on business logic rather than infrastructure plumbing.
+            </p>
+
+            <h2>Why Use Spring?</h2>
+            <p>
+                Spring dominates the Java ecosystem because it solves real problems that developers face 
+                when building production-grade applications:
+            </p>
+            <ul>
+                <li>
+                    <strong>Reduced Boilerplate:</strong> Spring eliminates massive amounts of 
+                    <a href="../glossary/boilerplate-code.html" class="term-link">boilerplate code</a> 
+                    traditionally required for transaction management, database access, and web development.
+                </li>
+                <li>
+                    <strong>Modular Architecture:</strong> The framework is organized into discrete modules 
+                    (Core, Data, Web, Security, etc.), allowing you to use only what you need.
+                </li>
+                <li>
+                    <strong>Testability:</strong> Spring's dependency injection makes unit and integration 
+                    testing straightforward by allowing easy mocking of dependencies.
+                </li>
+                <li>
+                    <strong>Integration:</strong> Spring provides seamless integration with virtually every 
+                    major Java technology, from <a href="../glossary/jpa.html" class="term-link">JPA</a> 
+                    and <a href="../glossary/hibernate.html" class="term-link">Hibernate</a> to 
+                    <a href="../glossary/kafka.html" class="term-link">Kafka</a> and 
+                    <a href="../glossary/redis.html" class="term-link">Redis</a>.
+                </li>
+                <li>
+                    <strong>Community & Ecosystem:</strong> With millions of developers and extensive 
+                    documentation, finding solutions and hiring talent is easier than with niche frameworks.
+                </li>
+            </ul>
+
+            <h2>The Spring Ecosystem</h2>
+            <p>
+                "Spring" is not a single framework but a family of projects. Understanding the ecosystem 
+                helps you choose the right tools:
+            </p>
+
+            <h3>Spring Framework (Core)</h3>
+            <p>
+                The foundational project providing IoC, 
+                <a href="../glossary/aop.html" class="term-link">AOP</a> (Aspect-Oriented Programming), 
+                data access, transaction management, and the MVC web framework. All other Spring projects 
+                build upon this core.
+            </p>
+
+            <h3>Spring Boot</h3>
+            <p>
+                An opinionated layer on top of Spring Framework that provides 
+                <a href="../glossary/auto-configuration.html" class="term-link">auto-configuration</a>, 
+                embedded servers, and production-ready features (metrics, health checks) with minimal 
+                configuration. Most new Spring projects start with Boot.
+            </p>
+
+            <h3>Spring Data</h3>
+            <p>
+                Simplifies data access by providing repository abstractions over SQL and NoSQL databases. 
+                Spring Data JPA, MongoDB, Redis, and Cassandra are the most commonly used modules.
+            </p>
+
+            <h3>Spring Security</h3>
+            <p>
+                A powerful and highly customizable authentication and access-control framework. Supports 
+                form-based login, OAuth2/OIDC, JWT tokens, and method-level security annotations.
+            </p>
+
+            <h3>Spring Cloud</h3>
+            <p>
+                Tools for building distributed systems and microservices, including service discovery 
+                (Eureka, Consul), circuit breakers (Resilience4j), distributed configuration, and API gateways.
+            </p>
+
+            <div class="info-box tip">
+                <strong>Professional Tip:</strong> For new projects in 2024, the recommended stack is 
+                <strong>Spring Boot 3.x</strong> with <strong>Java 17+</strong>. Spring Boot 2.x reached 
+                end of support in November 2023.
+            </div>
+
+            <h2>Spring vs. Jakarta EE</h2>
+            <p>
+                Before Spring, <a href="../glossary/jakarta-ee.html" class="term-link">Jakarta EE</a> 
+                (formerly Java EE) was the standard for enterprise Java. Spring offered a lighter alternative 
+                that didn't require heavy application servers. Today, the lines have blurred — Spring integrates 
+                well with Jakarta EE specifications, and modern Jakarta EE (with frameworks like Quarkus and 
+                Micronaut) has adopted many Spring-inspired patterns.
+            </p>
+            <p>
+                For most greenfield projects, Spring Boot remains the pragmatic choice due to its maturity, 
+                ecosystem breadth, and developer experience.
+            </p>
+
+            <h2>Getting Started</h2>
+            <p>
+                The easiest way to start a Spring project is via <a href="https://start.spring.io" target="_blank">start.spring.io</a>, 
+                the official Spring Initializr. Select your dependencies (Web, Data JPA, Security, etc.), 
+                download the generated project, and import it into your IDE.
+            </p>
+
+            <pre><code>// A minimal Spring Boot application
+package com.example.demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}</code></pre>
+
+            <div class="info-box">
+                <strong>Note for Beginners:</strong> The <code>@SpringBootApplication</code> annotation is 
+                a convenience annotation that combines <code>@Configuration</code>, <code>@EnableAutoConfiguration</code>, 
+                and <code>@ComponentScan</code>. We'll explore what each of these means in the 
+                <a href="spring-core.html">Spring Core</a> section.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/ioc.html">Inversion of Control (IoC)</a></li>
+                    <li><a href="../glossary/di.html">Dependency Injection (DI)</a></li>
+                    <li><a href="../glossary/jvm.html">Java Virtual Machine (JVM)</a></li>
+                    <li><a href="../glossary/boilerplate-code.html">Boilerplate Code</a></li>
+                    <li><a href="../glossary/auto-configuration.html">Auto-Configuration</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

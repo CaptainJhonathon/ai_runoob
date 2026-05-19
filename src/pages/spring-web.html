@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Web & MVC - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="spring-core.html" class="nav-link">Spring Core</a>
+            <a href="spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="spring-data.html" class="nav-link">Spring Data</a>
+            <a href="spring-security.html" class="nav-link">Spring Security</a>
+            <a href="spring-web.html" class="nav-link active">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Spring Web & MVC
+            </nav>
+
+            <h1>Spring Web & MVC: Building REST APIs</h1>
+            <p class="glossary-meta">Difficulty: Intermediate | Estimated reading time: 25 minutes</p>
+
+            <h2>Spring MVC Architecture</h2>
+            <p>
+                <strong>Spring MVC</strong> (Model-View-Controller) is Spring's original web framework, 
+                built on the <a href="../glossary/servlet-api.html" class="term-link">Servlet API</a>. 
+                It follows the front controller pattern where all requests go through a central 
+                <code>DispatcherServlet</code> that delegates to handlers (controllers).
+            </p>
+
+            <h3>Request Processing Flow</h3>
+            <ol>
+                <li>Client sends HTTP request</li>
+                <li><code>DispatcherServlet</code> receives the request</li>
+                <li>HandlerMapping finds the appropriate controller method</li>
+                <li>Controller processes the request and returns a ModelAndView (or ResponseEntity)</li>
+                <li>ViewResolver renders the view (for traditional MVC) or message converter serializes JSON/XML</li>
+                <li>Response is sent to the client</li>
+            </ol>
+
+            <h2>Building REST Controllers</h2>
+            <p>
+                In modern Spring applications, controllers typically return JSON rather than HTML views. 
+                The <code>@RestController</code> annotation combines <code>@Controller</code> and 
+                <code>@ResponseBody</code>, automatically serializing return values to JSON.
+            </p>
+
+            <pre><code>@RestController
+@RequestMapping("/api/users")
+public class UserController {
+    
+    private final UserService userService;
+    
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+    
+    @GetMapping
+    public List&lt;User&gt; getAllUsers() {
+        return userService.findAll();
+    }
+    
+    @GetMapping("/{id}")
+    public ResponseEntity&lt;User&gt; getUser(@PathVariable Long id) {
+        return userService.findById(id)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
+    }
+    
+    @PostMapping
+    public ResponseEntity&lt;User&gt; createUser(@Valid @RequestBody UserRequest request) {
+        User created = userService.create(request);
+        URI location = ServletUriComponentsBuilder
+            .fromCurrentRequest()
+            .path("/{id}")
+            .buildAndExpand(created.getId())
+            .toUri();
+        
+        return ResponseEntity.created(location).body(created);
+    }
+    
+    @PutMapping("/{id}")
+    public ResponseEntity&lt;User&gt; updateUser(@PathVariable Long id,
+                                           @Valid @RequestBody UserRequest request) {
+        return ResponseEntity.ok(userService.update(id, request));
+    }
+    
+    @DeleteMapping("/{id}")
+    public ResponseEntity&lt;Void&gt; deleteUser(@PathVariable Long id) {
+        userService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+}</code></pre>
+
+            <h3>Common Annotations Explained</h3>
+            <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                <tr style="background: #f1f3f4;">
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid #dfe6e9;">Annotation</th>
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid #dfe6e9;">Purpose</th>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>@RestController</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Marks class as REST controller; combines @Controller + @ResponseBody</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>@RequestMapping</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Base path for all methods in the controller</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>@GetMapping</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Handle HTTP GET requests</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>@PostMapping</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Handle HTTP POST requests</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>@PutMapping</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Handle HTTP PUT requests</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>@DeleteMapping</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Handle HTTP DELETE requests</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>@PathVariable</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Bind URL path segment to method parameter</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>@RequestBody</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Deserialize JSON request body to object</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>@RequestParam</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Bind query parameter to method parameter</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>@Valid</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Trigger bean validation on request body</td>
+                </tr>
+            </table>
+
+            <h2>Request Validation</h2>
+            <p>
+                Spring integrates with <a href="../glossary/bean-validation.html" class="term-link">Bean Validation</a> 
+                (JSR-380) to validate request payloads declaratively:
+            </p>
+
+            <pre><code>public class UserRequest {
+    
+    @NotBlank(message = "Username is required")
+    @Size(min = 3, max = 50, message = "Username must be 3-50 characters")
+    private String username;
+    
+    @NotBlank
+    @Email(message = "Invalid email format")
+    private String email;
+    
+    @Min(18)
+    @Max(120)
+    private int age;
+    
+    // Getters and setters...
+}</code></pre>
+
+            <h2>Global Exception Handling</h2>
+            <p>
+                Use <code>@ControllerAdvice</code> to handle exceptions globally instead of repeating 
+                try-catch in every controller:
+            </p>
+
+            <pre><code>@RestControllerAdvice
+public class GlobalExceptionHandler {
+    
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleNotFound(UserNotFoundException ex) {
+        ErrorResponse error = new ErrorResponse(
+            HttpStatus.NOT_FOUND.value(),
+            ex.getMessage(),
+            Instant.now()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+    
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; handleValidationErrors(
+            MethodArgumentNotValidException ex) {
+        
+        Map&lt;String, String&gt; errors = new HashMap&lt;&gt;();
+        ex.getBindingResult().getFieldErrors().forEach(error ->
+            errors.put(error.getField(), error.getDefaultMessage())
+        );
+        return ResponseEntity.badRequest().body(errors);
+    }
+    
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleGeneric(Exception ex) {
+        ErrorResponse error = new ErrorResponse(
+            HttpStatus.INTERNAL_SERVER_ERROR.value(),
+            "An unexpected error occurred",
+            Instant.now()
+        );
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
+    }
+}</code></pre>
+
+            <h2>Spring WebFlux (Reactive)</h2>
+            <p>
+                Spring WebFlux is the reactive alternative to Spring MVC, built on 
+                <a href="../glossary/reactive-programming.html" class="term-link">Reactive Programming</a> 
+                principles. It uses Netty as the default server and supports non-blocking I/O.
+            </p>
+            <p>
+                Choose WebFlux when you need to handle a large number of concurrent connections with 
+                fewer threads, or when integrating with reactive data sources (MongoDB Reactive, Redis Reactive).
+            </p>
+
+            <pre><code>@RestController
+public class ReactiveUserController {
+    
+    @GetMapping(value = "/users/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux&lt;User&gt; streamUsers() {
+        return userRepository.findAll().delayElements(Duration.ofSeconds(1));
+    }
+    
+    @GetMapping("/users/{id}")
+    public Mono&lt;ResponseEntity&lt;User&gt;&gt; getUser(@PathVariable String id) {
+        return userRepository.findById(id)
+            .map(ResponseEntity::ok)
+            .defaultIfEmpty(ResponseEntity.notFound().build());
+    }
+}</code></pre>
+
+            <div class="info-box">
+                <strong>MVC vs WebFlux:</strong> For most applications, Spring MVC is the right choice. 
+                It has broader ecosystem support, simpler debugging, and performs well for typical workloads. 
+                WebFlux shines in specific scenarios: streaming, high concurrency, or gateway/proxy services.
+            </div>
+
+            <h2>Content Negotiation</h2>
+            <p>
+                Spring automatically handles content negotiation via the <code>Accept</code> header. 
+                Jackson is the default JSON serializer, but you can configure XML, YAML, or custom formats:
+            </p>
+
+            <pre><code>// Add Jackson XML dependency for XML support
+// Spring will automatically produce XML when Accept: application/xml
+
+@GetMapping(value = "/users/{id}", produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
+public User getUser(@PathVariable Long id) {
+    return userService.findById(id);
+}</code></pre>
+
+            <h2>CORS Configuration</h2>
+            <p>
+                <a href="../glossary/cors.html" class="term-link">Cross-Origin Resource Sharing (CORS)</a> 
+                allows web applications running at one origin to access resources from a different origin.
+            </p>
+
+            <pre><code>@Configuration
+public class CorsConfig {
+    
+    @Bean
+    public WebMvcConfigurer corsConfigurer() {
+        return new WebMvcConfigurer() {
+            @Override
+            public void addCorsMappings(CorsRegistry registry) {
+                registry.addMapping("/api/**")
+                    .allowedOrigins("http://localhost:3000")
+                    .allowedMethods("GET", "POST", "PUT", "DELETE")
+                    .allowedHeaders("*")
+                    .allowCredentials(true)
+                    .maxAge(3600);
+            }
+        };
+    }
+}</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/rest-api.html">REST API</a></li>
+                    <li><a href="../glossary/servlet-api.html">Servlet API</a></li>
+                    <li><a href="../glossary/bean-validation.html">Bean Validation</a></li>
+                    <li><a href="../glossary/reactive-programming.html">Reactive Programming</a></li>
+                    <li><a href="../glossary/cors.html">CORS</a></li>
+                    <li><a href="../glossary/json.html">JSON</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

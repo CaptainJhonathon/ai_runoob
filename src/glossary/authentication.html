@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Authentication
+            </nav>
+
+            <h1>Authentication</h1>
+            <p class="glossary-meta">Category: Security | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>Authentication</strong> is the process of proving who you are. It's like showing 
+                your ID card at an airport security checkpoint. The guard checks your ID to verify that 
+                you are who you claim to be.
+            </p>
+            <p>
+                In computer systems, authentication typically involves providing credentials — usually a 
+                username and password, but increasingly also fingerprints, face scans, or security tokens.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine entering a members-only club. At the door, the bouncer asks for your membership 
+                card. You show it, and the bouncer verifies it's genuine and matches your face. This is 
+                <strong>authentication</strong> — proving your identity. Once inside, some areas might be 
+                VIP-only. Whether you can enter those areas depends on your membership level — that's 
+                <a href="authorization.html">authorization</a>.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Authentication is the process of verifying the identity of a user, device, or system. 
+                It answers the question: <strong>"Are you who you say you are?"</strong>
+            </p>
+
+            <h3>Common Authentication Factors</h3>
+            <ul>
+                <li><strong>Something you know:</strong> Password, PIN, security question</li>
+                <li><strong>Something you have:</strong> Phone, smart card, security token</li>
+                <li><strong>Something you are:</strong> Fingerprint, face, iris (biometrics)</li>
+                <li><strong>Somewhere you are:</strong> Location-based (GPS, IP address)</li>
+            </ul>
+
+            <h3>Authentication in Spring Security</h3>
+            <p>
+                Spring Security provides a comprehensive authentication framework supporting:
+            </p>
+            <ul>
+                <li>Form-based login</li>
+                <li>HTTP Basic authentication</li>
+                <li><a href="jwt.html">JWT</a> token validation</li>
+                <li><a href="oauth2.html">OAuth2</a> / OpenID Connect</li>
+                <li><a href="ldap.html">LDAP</a> integration</li>
+                <li>Custom authentication providers</li>
+            </ul>
+
+            <h3>Basic Authentication Flow</h3>
+            <pre><code>1. Client sends credentials (username/password)
+2. AuthenticationFilter intercepts the request
+3. AuthenticationManager delegates to appropriate AuthenticationProvider
+4. Provider validates credentials against UserDetailsService
+5. On success, SecurityContext is populated with Authentication object
+6. Subsequent requests include a session cookie or token</code></pre>
+
+            <div class="info-box">
+                <strong>Authentication vs Authorization:</strong> Authentication verifies identity. 
+                Authorization determines what that identity is allowed to do. You must authenticate 
+                before you can be authorized.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="authorization.html">Authorization</a></li>
+                    <li><a href="jwt.html">JSON Web Token (JWT)</a></li>
+                    <li><a href="oauth2.html">OAuth2</a></li>
+                    <li><a href="servlet-filter.html">Servlet Filter</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

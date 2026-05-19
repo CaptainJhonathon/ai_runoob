@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Web Token (JWT) - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / JSON Web Token
+            </nav>
+
+            <h1>JSON Web Token (JWT)</h1>
+            <p class="glossary-meta">Category: Security | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                A <strong>JWT</strong> (pronounced "jot") is like a digital ID card. When you log in to 
+                a website, the server gives you a JWT. You then include this JWT in every subsequent request 
+                to prove who you are — like showing your ID card at a security checkpoint.
+            </p>
+            <p>
+                The server can verify the JWT's authenticity without needing to look up your session in a 
+                database. This makes JWTs ideal for modern, scalable applications.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine attending a multi-day conference. On day one, you check in at registration and 
+                receive a badge with your name, role, and a special hologram (signature). For the rest 
+                of the conference, you show this badge to enter sessions. The staff can verify the 
+                hologram to know it's genuine, without needing to check a master list every time. 
+                The badge is self-contained — it has all the information needed.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                JWT is an open standard (RFC 7519) for securely transmitting information between parties 
+                as a JSON object. A JWT consists of three parts separated by dots:
+            </p>
+
+            <pre><code>xxxxx.yyyyy.zzzzz
+  ↑      ↑      ↑
+Header Payload Signature</code></pre>
+
+            <h3>1. Header</h3>
+            <p>Contains the token type (JWT) and signing algorithm.</p>
+            <pre><code>{
+  "alg": "HS256",
+  "typ": "JWT"
+}</code></pre>
+
+            <h3>2. Payload (Claims)</h3>
+            <p>Contains the actual data (claims) about the user.</p>
+            <pre><code>{
+  "sub": "1234567890",
+  "name": "John Doe",
+  "role": "ADMIN",
+  "iat": 1516239022,
+  "exp": 1516242622
+}</code></pre>
+
+            <h3>3. Signature</h3>
+            <p>Ensures the token hasn't been tampered with.</p>
+            <pre><code>HMACSHA256(
+  base64UrlEncode(header) + "." +
+  base64UrlEncode(payload),
+  secret
+)</code></pre>
+
+            <h2>JWT in Spring Security</h2>
+            <p>
+                In a Spring application, JWTs are commonly used for stateless authentication:
+            </p>
+            <ol>
+                <li>User logs in with credentials</li>
+                <li>Server validates credentials and generates a JWT</li>
+                <li>Client stores the JWT (usually in localStorage or a cookie)</li>
+                <li>Client sends JWT in the <code>Authorization: Bearer &lt;token&gt;</code> header</li>
+                <li>Server validates the JWT signature and extracts user information</li>
+            </ol>
+
+            <div class="info-box warning">
+                <strong>Security Warning:</strong> Never store sensitive information in a JWT payload 
+                unless it's encrypted. The payload is Base64-encoded (not encrypted) and can be read 
+                by anyone. Only the signature prevents tampering.
+            </div>
+
+            <h2>JWT vs Session-Based Auth</h2>
+            <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                <tr style="background: #f1f3f4;">
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid #dfe6e9;">Feature</th>
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid #dfe6e9;">JWT</th>
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid #dfe6e9;">Session</th>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Server Storage</td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">None (stateless)</td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Session store required</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Scalability</td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Excellent</td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Requires shared session store</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Token Revocation</td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Difficult (need blacklist)</td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Easy (delete session)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Payload Size</td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Larger (contains claims)</td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Small (just session ID)</td>
+                </tr>
+            </table>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="authentication.html">Authentication</a></li>
+                    <li><a href="authorization.html">Authorization</a></li>
+                    <li><a href="oauth2.html">OAuth2</a></li>
+                    <li><a href="servlet-filter.html">Servlet Filter</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

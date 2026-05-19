@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OAuth2 - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / OAuth2
+            </nav>
+
+            <h1>OAuth2</h1>
+            <p class="glossary-meta">Category: Security | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>OAuth2</strong> is a protocol that lets you grant a website or app access to your 
+                information on another website, without giving them your password. It's like giving someone 
+                a valet key to your car — they can park it, but they can't access the trunk or glove box.
+            </p>
+            <p>
+                When you click "Sign in with Google" on a website, that's OAuth2 in action. The website 
+                gets permission to access basic profile info from Google, but never sees your Google password.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're staying at a hotel. You want the concierge to make a dinner reservation 
+                for you at a fancy restaurant. Instead of giving the concierge your credit card and 
+                password to the reservation system, the restaurant gives you a special token that says 
+                "this guest is authorized to make one reservation." You hand that token to the concierge. 
+                The concierge can make the reservation, but can't see your credit card or make other 
+                reservations. That's OAuth2.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                OAuth 2.0 is an authorization framework that enables applications to obtain limited access 
+                to user accounts on an HTTP service. It works by delegating user authentication to the 
+                service that hosts the user account and authorizing third-party applications to access 
+                that user account.
+            </p>
+
+            <h3>OAuth2 Roles</h3>
+            <ul>
+                <li><strong>Resource Owner:</strong> The user who owns the data</li>
+                <li><strong>Client:</strong> The application requesting access</li>
+                <li><strong>Authorization Server:</strong> Issues access tokens (e.g., Google, GitHub)</li>
+                <li><strong>Resource Server:</strong> Hosts the protected resources (often same as auth server)</li>
+            </ul>
+
+            <h3>OAuth2 Grant Types</h3>
+            <ul>
+                <li><strong>Authorization Code:</strong> Most secure; for server-side apps</li>
+                <li><strong>PKCE:</strong> Extension of Authorization Code for mobile/SPAs</li>
+                <li><strong>Client Credentials:</strong> For machine-to-machine communication</li>
+                <li><strong>Device Code:</strong> For devices with limited input capabilities</li>
+            </ul>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="authentication.html">Authentication</a></li>
+                    <li><a href="authorization.html">Authorization</a></li>
+                    <li><a href="jwt.html">JSON Web Token (JWT)</a></li>
+                    <li><a href="servlet-filter.html">Servlet Filter</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

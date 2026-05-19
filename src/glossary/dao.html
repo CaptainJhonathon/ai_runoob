@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAO (Data Access Object) - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Data Access Object (DAO)
+            </nav>
+
+            <h1>Data Access Object (DAO)</h1>
+            <p class="glossary-meta">Category: Design Pattern | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                A <strong>DAO</strong> is a design pattern that separates the code for accessing a database 
+                from the rest of your application. It's like having a dedicated librarian who handles all 
+                book-related tasks — finding books, checking them out, returning them — so the rest of the 
+                library staff can focus on helping patrons.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine a restaurant. The waiters (service layer) take orders from customers and deliver 
+                food. They don't cook the food themselves — they pass the order to the kitchen (DAO layer), 
+                which handles all the food preparation details. The waiters don't need to know how to cook; 
+                they just need to know how to communicate with the kitchen. If the restaurant changes its 
+                cooking equipment, only the kitchen staff are affected — the waiters continue working the same way.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                The DAO pattern abstracts and encapsulates all access to the data source. It manages the 
+                connection to the data source to obtain and store data, making the code independent of 
+                the data sources and vendor-specific APIs.
+            </p>
+
+            <h3>DAO Pattern Structure</h3>
+            <pre><code>// Interface - defines contract
+public interface UserDao {
+    User findById(Long id);
+    List&lt;User&gt; findAll();
+    User save(User user);
+    void delete(Long id);
+}
+
+// Implementation - handles database specifics
+@Repository
+public class UserDaoImpl implements UserDao {
+    
+    @PersistenceContext
+    private EntityManager em;
+    
+    @Override
+    public User findById(Long id) {
+        return em.find(User.class, id);
+    }
+    
+    @Override
+    public User save(User user) {
+        if (user.getId() == null) {
+            em.persist(user);
+            return user;
+        }
+        return em.merge(user);
+    }
+    
+    // ... other methods
+}</code></pre>
+
+            <h3>Spring Data JPA Simplifies DAOs</h3>
+            <p>
+                With Spring Data JPA, you don't need to write DAO implementations. Just define an interface:
+            </p>
+
+            <pre><code>public interface UserRepository extends JpaRepository&lt;User, Long&gt; {
+    Optional&lt;User&gt; findByEmail(String email);
+    List&lt;User&gt; findByActiveTrue();
+}</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="jpa.html">JPA (Java Persistence API)</a></li>
+                    <li><a href="hibernate.html">Hibernate</a></li>
+                    <li><a href="orm.html">Object-Relational Mapping (ORM)</a></li>
+                    <li><a href="transaction.html">Database Transaction</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dependency Injection (DI) - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Dependency Injection
+            </nav>
+
+            <h1>Dependency Injection (DI)</h1>
+            <p class="glossary-meta">Category: Design Pattern | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>Dependency Injection</strong> is a way of giving an object the things it needs 
+                from the outside, rather than having the object create those things itself.
+            </p>
+            <p>
+                Imagine you're building a house. Instead of the house making its own bricks, windows, 
+                and doors (which would be weird!), someone delivers them to the construction site and 
+                the builders use them. The house <em>depends</em> on bricks, windows, and doors — and 
+                those dependencies are <em>injected</em> (delivered) from outside.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Dependency Injection is a technique where an object receives other objects that it depends on, 
+                called its <strong>dependencies</strong>, rather than creating them internally. The "injection" 
+                refers to passing the dependency into the dependent object.
+            </p>
+            <p>
+                DI is the primary way that <a href="ioc.html">Inversion of Control</a> is implemented in 
+                Spring. The Spring container "injects" dependencies into beans at runtime.
+            </p>
+
+            <h3>Three Types of DI</h3>
+
+            <h3>1. Constructor Injection</h3>
+            <p>Dependencies are passed through the constructor. This is the preferred method.</p>
+            <pre><code>public class UserService {
+    private final UserRepository repository;
+    
+    public UserService(UserRepository repository) {
+        this.repository = repository;  // Injected via constructor
+    }
+}</code></pre>
+
+            <h3>2. Setter Injection</h3>
+            <p>Dependencies are passed through setter methods after object creation.</p>
+            <pre><code>public class UserService {
+    private UserRepository repository;
+    
+    public void setRepository(UserRepository repository) {
+        this.repository = repository;  // Injected via setter
+    }
+}</code></pre>
+
+            <h3>3. Field Injection</h3>
+            <p>Dependencies are injected directly into fields (usually via reflection).</p>
+            <pre><code>public class UserService {
+    @Autowired
+    private UserRepository repository;  // Injected into field
+}</code></pre>
+
+            <h2>Why Use Dependency Injection?</h2>
+            <ul>
+                <li><strong>Easier Testing:</strong> You can pass mock objects during tests</li>
+                <li><strong>Loose Coupling:</strong> Classes depend on interfaces, not concrete classes</li>
+                <li><strong>Single Responsibility:</strong> Classes focus on their job, not creating dependencies</li>
+                <li><strong>Flexibility:</strong> Swap implementations without changing the class</li>
+            </ul>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="ioc.html">Inversion of Control (IoC)</a></li>
+                    <li><a href="loose-coupling.html">Loose Coupling</a></li>
+                    <li><a href="bean.html">Spring Bean</a></li>
+                    <li><a href="application-context.html">ApplicationContext</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

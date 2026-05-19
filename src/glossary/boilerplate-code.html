@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boilerplate Code - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Boilerplate Code
+            </nav>
+
+            <h1>Boilerplate Code</h1>
+            <p class="glossary-meta">Category: Programming Concept | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>Boilerplate code</strong> refers to sections of code that are repeated in many 
+                places with little or no variation. It's the "ceremony" you have to perform before getting 
+                to the actual business logic. Think of it like filling out the same form fields every time 
+                you visit a doctor — name, address, insurance — even though they already have your records.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine writing a letter. In the old days, every letter required: your address at the top, 
+                the date, the recipient's address, a formal greeting, a closing, and your signature. The 
+                actual content of the letter might only be two sentences, but the "boilerplate" around it 
+                was substantial. Modern email templates eliminate this boilerplate — you just write the 
+                content. Similarly, frameworks like Spring Boot eliminate boilerplate code in Java applications.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                In Java enterprise development before Spring, developers had to write extensive boilerplate 
+                for common tasks:
+            </p>
+
+            <h3>Traditional JDBC (High Boilerplate)</h3>
+            <pre><code>public User findById(Long id) {
+    Connection conn = null;
+    PreparedStatement stmt = null;
+    ResultSet rs = null;
+    User user = null;
+    
+    try {
+        conn = dataSource.getConnection();
+        stmt = conn.prepareStatement("SELECT * FROM users WHERE id = ?");
+        stmt.setLong(1, id);
+        rs = stmt.executeQuery();
+        
+        if (rs.next()) {
+            user = new User();
+            user.setId(rs.getLong("id"));
+            user.setName(rs.getString("name"));
+            user.setEmail(rs.getString("email"));
+        }
+    } catch (SQLException e) {
+        throw new RuntimeException(e);
+    } finally {
+        // Must manually close everything!
+        try { if (rs != null) rs.close(); } catch (SQLException e) {}
+        try { if (stmt != null) stmt.close(); } catch (SQLException e) {}
+        try { if (conn != null) conn.close(); } catch (SQLException e) {}
+    }
+    return user;
+}</code></pre>
+
+            <h3>With Spring Data JPA (Minimal Boilerplate)</h3>
+            <pre><code>public interface UserRepository extends JpaRepository&lt;User, Long&gt; {
+    // Spring generates the implementation automatically!
+}</code></pre>
+
+            <h2>How Spring Reduces Boilerplate</h2>
+            <ul>
+                <li><strong>Spring Boot Starters:</strong> Curated dependencies with auto-configuration</li>
+                <li><strong>Spring Data:</strong> Auto-generated repository implementations</li>
+                <li><strong>Spring Security:</strong> Declarative security with annotations</li>
+                <li><strong>Lombok:</strong> Generates getters, setters, constructors at compile time</li>
+                <li><strong>Records (Java 16+):</strong> Immutable data classes with minimal syntax</li>
+            </ul>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="auto-configuration.html">Auto-Configuration</a></li>
+                    <li><a href="jpa.html">JPA (Java Persistence API)</a></li>
+                    <li><a href="dao.html">Data Access Object (DAO)</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

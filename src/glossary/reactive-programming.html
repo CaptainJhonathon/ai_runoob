@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reactive Programming - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Reactive Programming
+            </nav>
+
+            <h1>Reactive Programming</h1>
+            <p class="glossary-meta">Category: Programming Paradigm | Difficulty: Advanced</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>Reactive Programming</strong> is a way of writing code that responds to changes 
+                and events as they happen, rather than waiting and polling. Instead of asking "Is the 
+                data ready yet?" over and over, you say "Let me know when the data is ready, and I'll 
+                handle it then."
+            </p>
+            <p>
+                Think of it like ordering food at a restaurant with a buzzer. Instead of standing at 
+                the counter asking if your order is ready (blocking), you take a buzzer that will notify 
+                you when it's ready (reactive). You can do other things while waiting.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're a manager with ten employees. The traditional (blocking) approach is like 
+                standing over each employee, watching them work, and waiting for them to finish before 
+                moving to the next. You can't do anything else while waiting.
+            </p>
+            <p>
+                Reactive programming is like giving each employee a task and saying "Slack me when you're 
+                done." You can manage all ten simultaneously, and respond to their completions as they 
+                happen. You're never idle waiting — you're always productive.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Reactive Programming is an asynchronous programming paradigm oriented around data streams 
+                and the propagation of change. It follows the 
+                <a href="https://www.reactivemanifesto.org/" target="_blank">Reactive Manifesto</a> 
+                principles: Responsive, Resilient, Elastic, and Message-Driven.
+            </p>
+
+            <h3>Core Types in Project Reactor (Spring's reactive library)</h3>
+            <ul>
+                <li><strong>Mono&lt;T&gt;:</strong> Represents a stream of 0 or 1 element (like Optional)</li>
+                <li><strong>Flux&lt;T&gt;:</strong> Represents a stream of 0 to N elements (like a List)</li>
+            </ul>
+
+            <h3>Reactive Example</h3>
+            <pre><code>@RestController
+public class ReactiveUserController {
+    
+    @GetMapping("/users/{id}")
+    public Mono&lt;User&gt; getUser(@PathVariable String id) {
+        return userRepository.findById(id);  // Non-blocking
+    }
+    
+    @GetMapping(value = "/users/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux&lt;User&gt; streamUsers() {
+        return userRepository.findAll()
+            .delayElements(Duration.ofSeconds(1));
+    }
+    
+    @GetMapping("/users/combined")
+    public Mono&lt;CombinedData&gt; getCombinedData() {
+        // Parallel non-blocking calls, combined when both complete
+        return Mono.zip(
+            userService.getUser(id),
+            orderService.getOrders(id),
+            CombinedData::new
+        );
+    }
+}</code></pre>
+
+            <h3>When to Use Reactive</h3>
+            <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                <tr style="background: #f1f3f4;">
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid #dfe6e9;">Use Reactive When...</th>
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid #dfe6e9;">Use Blocking When...</th>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">High concurrency (10K+ connections)</td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Typical web application</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Streaming data</td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Simple CRUD operations</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Gateway/proxy services</td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Most business applications</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Reactive data sources (Mongo, Redis)</td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">Traditional SQL databases</td>
+                </tr>
+            </table>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="rest-api.html">REST API</a></li>
+                    <li><a href="http.html">HTTP</a></li>
+                    <li><a href="servlet-api.html">Servlet API</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inversion of Control (IoC) - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Inversion of Control
+            </nav>
+
+            <h1>Inversion of Control (IoC)</h1>
+            <p class="glossary-meta">Category: Design Pattern | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                Normally, when you write code, <strong>you</strong> are in control. You create objects, 
+                you call methods, you manage everything. <strong>Inversion of Control</strong> means 
+                flipping this around — instead of <em>your</em> code calling <em>framework</em> code, 
+                the <em>framework</em> calls <em>your</em> code.
+            </p>
+            <p>
+                Think of it like this: traditionally, you write a main program that calls library functions. 
+                With IoC, you write components (functions/classes), and a framework decides when and how to 
+                call them.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're cooking dinner. The traditional way (no IoC) is like going to the grocery 
+                store, buying ingredients, preparing everything yourself, cooking, and serving. With IoC, 
+                it's like ordering at a restaurant — you tell the kitchen what you want (your code), and 
+                the restaurant (the framework) handles sourcing ingredients, timing, cooking, and serving. 
+                You still provide the "recipe" (your business logic), but the restaurant manages the process.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                IoC is a design principle in which custom-written portions of a computer program receive 
+                the flow of control from a generic framework. In object-oriented programming, IoC means 
+                that an external component (the container) is responsible for:
+            </p>
+            <ul>
+                <li>Instantiating objects</li>
+                <li>Configuring objects</li>
+                <li>Assembling the dependencies between objects</li>
+                <li>Managing the complete lifecycle of objects</li>
+            </ul>
+
+            <h3>Traditional Code (No IoC)</h3>
+            <pre><code>public class OrderService {
+    // OrderService creates its own dependencies
+    private PaymentProcessor processor = new StripePaymentProcessor();
+    private NotificationService notifier = new EmailNotificationService();
+    
+    public void processOrder(Order order) {
+        processor.charge(order.getTotal());
+        notifier.sendConfirmation(order);
+    }
+}</code></pre>
+
+            <h3>With IoC (Dependency Injection)</h3>
+            <pre><code>public class OrderService {
+    private final PaymentProcessor processor;
+    private final NotificationService notifier;
+    
+    // Dependencies are injected from outside
+    public OrderService(PaymentProcessor processor, 
+                        NotificationService notifier) {
+        this.processor = processor;
+        this.notifier = notifier;
+    }
+    
+    public void processOrder(Order order) {
+        processor.charge(order.getTotal());
+        notifier.sendConfirmation(order);
+    }
+}</code></pre>
+
+            <h2>Benefits of IoC</h2>
+            <ul>
+                <li><strong>Loose Coupling:</strong> Components don't depend on concrete implementations</li>
+                <li><strong>Testability:</strong> Easy to inject mock dependencies for unit testing</li>
+                <li><strong>Flexibility:</strong> Swap implementations without changing consumer code</li>
+                <li><strong>Centralized Configuration:</strong> Object wiring is managed in one place</li>
+            </ul>
+
+            <h2>IoC in Spring</h2>
+            <p>
+                Spring's <a href="application-context.html">ApplicationContext</a> is an IoC container. 
+                It manages the lifecycle of application components (called "beans") and injects their 
+                dependencies according to configuration (annotations, XML, or Java config).
+            </p>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="di.html">Dependency Injection (DI)</a></li>
+                    <li><a href="application-context.html">ApplicationContext</a></li>
+                    <li><a href="loose-coupling.html">Loose Coupling</a></li>
+                    <li><a href="bean.html">Spring Bean</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

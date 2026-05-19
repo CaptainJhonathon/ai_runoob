@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApplicationContext - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / ApplicationContext
+            </nav>
+
+            <h1>ApplicationContext</h1>
+            <p class="glossary-meta">Category: Spring Core | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                The <strong>ApplicationContext</strong> is Spring's "brain." It's a container that 
+                knows about all the objects (beans) in your application, how to create them, and how 
+                they're connected to each other. When your application starts, the ApplicationContext 
+                reads your configuration, creates all the beans, wires them together, and keeps them 
+                ready for use.
+            </p>
+            <p>
+                Think of it as a smart factory manager. Instead of workers (your classes) making their 
+                own tools (dependencies), the manager (ApplicationContext) provides exactly the right 
+                tools to each worker before they start their job.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                <code>ApplicationContext</code> is an interface in the <code>org.springframework.context</code> 
+                package that extends <code>BeanFactory</code>. It provides:
+            </p>
+            <ul>
+                <li><strong>Bean factory methods:</strong> Access to application components</li>
+                <li><strong>Resource loading:</strong> Load file resources in a generic way</li>
+                <li><strong>Event publishing:</strong> Publish events to registered listeners</li>
+                <li><strong>Internationalization:</strong> Message resolution for i18n</li>
+                <li><strong>Application-layer contexts:</strong> WebApplicationContext for web apps</li>
+            </ul>
+
+            <h3>Common Implementations</h3>
+            <ul>
+                <li><code>AnnotationConfigApplicationContext</code> — For annotation-based config</li>
+                <li><code>ClassPathXmlApplicationContext</code> — For XML-based config (legacy)</li>
+                <li><code>WebApplicationContext</code> — For web applications</li>
+            </ul>
+
+            <h3>Programmatic Usage</h3>
+            <pre><code>// Creating context manually (rarely needed in Spring Boot)
+ApplicationContext context = 
+    new AnnotationConfigApplicationContext(AppConfig.class);
+
+// Retrieving a bean
+UserService userService = context.getBean(UserService.class);
+
+// Checking if a bean exists
+boolean hasBean = context.containsBean("userService");
+
+// Getting all beans of a type
+Map&lt;String, UserService&gt; services = 
+    context.getBeansOfType(UserService.class);</code></pre>
+
+            <h2>ApplicationContext in Spring Boot</h2>
+            <p>
+                In Spring Boot, you rarely create the ApplicationContext manually. It's created automatically 
+                when you call <code>SpringApplication.run()</code>. You can access it if needed:
+            </p>
+
+            <pre><code>@SpringBootApplication
+public class DemoApplication implements CommandLineRunner {
+    
+    @Autowired
+    private ApplicationContext context;
+    
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+    
+    @Override
+    public void run(String... args) {
+        // List all bean names
+        String[] beanNames = context.getBeanDefinitionNames();
+        Arrays.sort(beanNames);
+        for (String name : beanNames) {
+            System.out.println(name);
+        }
+    }
+}</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="ioc.html">Inversion of Control (IoC)</a></li>
+                    <li><a href="di.html">Dependency Injection (DI)</a></li>
+                    <li><a href="bean.html">Spring Bean</a></li>
+                    <li><a href="loose-coupling.html">Loose Coupling</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

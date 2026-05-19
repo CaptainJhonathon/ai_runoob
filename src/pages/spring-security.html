@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Security - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="spring-core.html" class="nav-link">Spring Core</a>
+            <a href="spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="spring-data.html" class="nav-link">Spring Data</a>
+            <a href="spring-security.html" class="nav-link active">Spring Security</a>
+            <a href="spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Spring Security
+            </nav>
+
+            <h1>Spring Security: Authentication & Authorization</h1>
+            <p class="glossary-meta">Difficulty: Advanced | Estimated reading time: 25 minutes</p>
+
+            <h2>What is Spring Security?</h2>
+            <p>
+                <strong>Spring Security</strong> is a powerful, highly customizable 
+                <a href="../glossary/authentication.html" class="term-link">authentication</a> and 
+                <a href="../glossary/authorization.html" class="term-link">authorization</a> framework 
+                for Java applications. It protects applications at both the web request level (URL-based 
+                security) and the method level (annotations), integrating seamlessly with Spring Boot.
+            </p>
+            <p>
+                Spring Security implements a comprehensive set of security standards: 
+                <a href="../glossary/servlet-filter.html" class="term-link">Servlet Filters</a>, 
+                <a href="../glossary/oauth2.html" class="term-link">OAuth2</a>, 
+                <a href="../glossary/oidc.html" class="term-link">OpenID Connect</a>, 
+                <a href="../glossary/saml.html" class="term-link">SAML</a>, 
+                <a href="../glossary/ldap.html" class="term-link">LDAP</a>, and more.
+            </p>
+
+            <h2>Core Security Concepts</h2>
+
+            <h3>Authentication vs Authorization</h3>
+            <ul>
+                <li>
+                    <strong>Authentication</strong> — Verifying <em>who you are</em>. "Prove your identity." 
+                    Examples: username/password, JWT token, biometric scan.
+                </li>
+                <li>
+                    <strong>Authorization</strong> — Determining <em>what you can do</em>. "What are you 
+                    allowed to access?" Examples: role-based access control (RBAC), permission-based access.
+                </li>
+            </ul>
+
+            <h2>Spring Security Filter Chain</h2>
+            <p>
+                Spring Security is built on a chain of 
+                <a href="../glossary/servlet-filter.html" class="term-link">Servlet Filters</a>. Each 
+                request passes through this chain, where filters handle authentication, authorization, 
+                CSRF protection, session management, and more.
+            </p>
+
+            <pre><code>@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+    
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+            .csrf(csrf -> csrf.disable())  // Disable for stateless APIs
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/public/**").permitAll()
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers("/api/**").authenticated()
+                .anyRequest().denyAll()
+            )
+            .httpBasic(Customizer.withDefaults())  // Basic auth for simplicity
+            .sessionManagement(session -> 
+                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            );
+        
+        return http.build();
+    }
+}</code></pre>
+
+            <div class="info-box">
+                <strong>Filter Chain Order Matters:</strong> Security filters execute in a specific order. 
+                The <code>AuthorizationFilter</code> runs after authentication filters. If a request fails 
+                at an earlier filter (e.g., CSRF), it never reaches authorization checks.
+            </div>
+
+            <h2>UserDetailsService and UserDetails</h2>
+            <p>
+                Spring Security uses <code>UserDetailsService</code> to load user-specific data during 
+                authentication. You implement this interface to integrate with your user database.
+            </p>
+
+            <pre><code>@Service
+public class CustomUserDetailsService implements UserDetailsService {
+    
+    @Autowired
+    private UserRepository userRepository;
+    
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        User user = userRepository.findByUsername(username)
+            .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
+        
+        return org.springframework.security.core.userdetails.User.builder()
+            .username(user.getUsername())
+            .password(user.getPassword())  // Must be BCrypt-encoded
+            .roles(user.getRole())         // e.g., "USER", "ADMIN"
+            .build();
+    }
+}</code></pre>
+
+            <h2>Password Encoding</h2>
+            <p>
+                Never store passwords in plain text. Spring Security provides the 
+                <code>PasswordEncoder</code> interface with implementations like <code>BCryptPasswordEncoder</code>.
+            </p>
+
+            <pre><code>@Configuration
+public class PasswordConfig {
+    
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}
+
+@Service
+public class UserService {
+    
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+    
+    public User registerUser(String username, String rawPassword) {
+        String encodedPassword = passwordEncoder.encode(rawPassword);
+        // Store encodedPassword in database
+    }
+}</code></pre>
+
+            <h2>JWT Authentication</h2>
+            <p>
+                For stateless APIs, <a href="../glossary/jwt.html" class="term-link">JSON Web Tokens (JWT)</a> 
+                are the industry standard. The client sends a JWT in the Authorization header, and the 
+                server validates it without session storage.
+            </p>
+
+            <pre><code>// JWT Filter - intercepts requests and validates tokens
+@Component
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+    
+    @Autowired
+    private JwtTokenProvider tokenProvider;
+    
+    @Override
+    protected void doFilterInternal(HttpServletRequest request,
+                                    HttpServletResponse response,
+                                    FilterChain filterChain) throws ServletException, IOException {
+        String token = extractToken(request);
+        
+        if (token != null && tokenProvider.validateToken(token)) {
+            Authentication auth = tokenProvider.getAuthentication(token);
+            SecurityContextHolder.getContext().setAuthentication(auth);
+        }
+        
+        filterChain.doFilter(request, response);
+    }
+    
+    private String extractToken(HttpServletRequest request) {
+        String bearer = request.getHeader("Authorization");
+        if (bearer != null && bearer.startsWith("Bearer ")) {
+            return bearer.substring(7);
+        }
+        return null;
+    }
+}</code></pre>
+
+            <h2>Method-Level Security</h2>
+            <p>
+                Beyond URL-based security, Spring Security can protect individual methods using annotations:
+            </p>
+
+            <pre><code>@Configuration
+@EnableMethodSecurity  // Enables @PreAuthorize, @PostAuthorize, etc.
+public class MethodSecurityConfig { }
+
+@Service
+public class OrderService {
+    
+    @PreAuthorize("hasRole('ADMIN') or #userId == authentication.principal.id")
+    public Order getOrder(Long orderId, Long userId) {
+        // Only admins or the order owner can access
+    }
+    
+    @PreAuthorize("hasAuthority('ORDER_CREATE')")
+    public Order createOrder(OrderRequest request) {
+        // Requires specific permission
+    }
+    
+    @PostAuthorize("returnObject.owner == authentication.name")
+    public Document getDocument(Long id) {
+        // Checks the returned object's owner after execution
+    }
+}</code></pre>
+
+            <h2>OAuth2 and OpenID Connect</h2>
+            <p>
+                Spring Security 6 provides first-class support for OAuth2 resource servers and clients. 
+                To secure your API as an OAuth2 resource server:
+            </p>
+
+            <pre><code>@Bean
+public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    http
+        .oauth2ResourceServer(oauth2 -> oauth2
+            .jwt(jwt -> jwt
+                .jwtAuthenticationConverter(jwtAuthenticationConverter())
+            )
+        );
+    return http.build();
+}
+
+// Configure JWT issuer URI in application.properties:
+// spring.security.oauth2.resourceserver.jwt.issuer-uri=https://auth.example.com</code></pre>
+
+            <div class="info-box tip">
+                <strong>Security Best Practices:</strong>
+                <ul>
+                    <li>Always use HTTPS in production</li>
+                    <li>Store secrets in environment variables, never in code</li>
+                    <li>Use short-lived access tokens and refresh tokens</li>
+                    <li>Implement rate limiting to prevent brute force attacks</li>
+                    <li>Keep Spring Security updated — security vulnerabilities are regularly patched</li>
+                </ul>
+            </div>
+
+            <h2>Common Security Headers</h2>
+            <p>
+                Spring Security automatically configures security headers:
+            </p>
+            <ul>
+                <li><code>X-Content-Type-Options: nosniff</code> — Prevents MIME type sniffing</li>
+                <li><code>X-Frame-Options: DENY</code> — Prevents clickjacking</li>
+                <li><code>Content-Security-Policy</code> — Mitigates XSS attacks</li>
+                <li><code>Strict-Transport-Security</code> — Enforces HTTPS</li>
+            </ul>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/authentication.html">Authentication</a></li>
+                    <li><a href="../glossary/authorization.html">Authorization</a></li>
+                    <li><a href="../glossary/jwt.html">JSON Web Token (JWT)</a></li>
+                    <li><a href="../glossary/oauth2.html">OAuth2</a></li>
+                    <li><a href="../glossary/servlet-filter.html">Servlet Filter</a></li>
+                    <li><a href="../glossary/csrf.html">CSRF (Cross-Site Request Forgery)</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

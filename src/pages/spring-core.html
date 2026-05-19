@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Core & IoC - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="spring-core.html" class="nav-link active">Spring Core</a>
+            <a href="spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="spring-data.html" class="nav-link">Spring Data</a>
+            <a href="spring-security.html" class="nav-link">Spring Security</a>
+            <a href="spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Spring Core & IoC
+            </nav>
+
+            <h1>Spring Core: IoC Container & Dependency Injection</h1>
+            <p class="glossary-meta">Difficulty: Intermediate | Estimated reading time: 25 minutes</p>
+
+            <h2>Inversion of Control (IoC)</h2>
+            <p>
+                <a href="../glossary/ioc.html" class="term-link">Inversion of Control</a> is a design 
+                principle where the control of object creation and lifecycle management is transferred 
+                from the application code to a container or framework. In traditional programming, your 
+                code creates objects directly with <code>new</code>. With IoC, the container creates objects 
+                and injects their dependencies.
+            </p>
+            <p>
+                Think of it as the "Hollywood Principle": "Don't call us, we'll call you." Instead of 
+                your code pulling in dependencies, the framework pushes them to you.
+            </p>
+
+            <h2>Dependency Injection (DI)</h2>
+            <p>
+                <a href="../glossary/di.html" class="term-link">Dependency Injection</a> is the primary 
+                mechanism through which Spring implements IoC. Rather than a class creating its own 
+                dependencies, they are "injected" from outside. This promotes 
+                <a href="../glossary/loose-coupling.html" class="term-link">loose coupling</a> and makes 
+                code significantly more testable.
+            </p>
+
+            <h3>Three Types of Dependency Injection</h3>
+
+            <h3>1. Constructor Injection (Recommended)</h3>
+            <p>
+                Dependencies are provided through the class constructor. This is the preferred approach 
+                in modern Spring because it ensures required dependencies are present at object creation 
+                and makes the class immutable.
+            </p>
+
+            <pre><code>@Service
+public class OrderService {
+    
+    private final OrderRepository orderRepository;
+    private final PaymentGateway paymentGateway;
+    
+    // Dependencies are injected via constructor
+    public OrderService(OrderRepository orderRepository, 
+                        PaymentGateway paymentGateway) {
+        this.orderRepository = orderRepository;
+        this.paymentGateway = paymentGateway;
+    }
+}</code></pre>
+
+            <div class="info-box tip">
+                <strong>Best Practice:</strong> Since Spring 4.3, you don't need <code>@Autowired</code> 
+                on constructors when there's only one constructor. Always prefer constructor injection 
+                over field or setter injection.
+            </div>
+
+            <h3>2. Setter Injection</h3>
+            <p>
+                Dependencies are provided through setter methods. Useful for optional dependencies that 
+                can be changed after object creation.
+            </p>
+
+            <pre><code>@Service
+public class NotificationService {
+    
+    private MessageFormatter formatter;
+    
+    @Autowired
+    public void setFormatter(MessageFormatter formatter) {
+        this.formatter = formatter;
+    }
+}</code></pre>
+
+            <h3>3. Field Injection</h3>
+            <p>
+                Dependencies are injected directly into fields using reflection. While concise, it's 
+                generally discouraged because it hides dependencies from the public API and makes 
+                unit testing without Spring's test context more difficult.
+            </p>
+
+            <pre><code>@Service
+public class UserService {
+    
+    @Autowired  // Field injection - avoid in new code
+    private UserRepository userRepository;
+}</code></pre>
+
+            <h2>The ApplicationContext</h2>
+            <p>
+                The <a href="../glossary/application-context.html" class="term-link">ApplicationContext</a> 
+                is Spring's advanced IoC container. It extends the basic <code>BeanFactory</code> with 
+                enterprise-specific features: internationalization, event propagation, declarative mechanisms 
+                to create a bean, and various ways to look up.
+            </p>
+            <p>
+                In Spring Boot, the <code>ApplicationContext</code> is created automatically when your 
+                application starts. You rarely interact with it directly, but understanding its role is 
+                crucial for debugging complex configuration issues.
+            </p>
+
+            <h2>Bean Configuration</h2>
+            <p>
+                Spring beans can be defined in three ways. Modern Spring Boot applications primarily use 
+                annotation-based configuration, but all three approaches are valid:
+            </p>
+
+            <h3>1. Annotation-Based Configuration (Modern Standard)</h3>
+            <pre><code>@Configuration
+public class AppConfig {
+    
+    @Bean
+    public DataSource dataSource() {
+        HikariConfig config = new HikariConfig();
+        config.setJdbcUrl("jdbc:postgresql://localhost/mydb");
+        config.setUsername("user");
+        config.setPassword("pass");
+        return new HikariDataSource(config);
+    }
+    
+    @Bean
+    public JdbcTemplate jdbcTemplate(DataSource dataSource) {
+        return new JdbcTemplate(dataSource);
+    }
+}</code></pre>
+
+            <h3>2. Component Scanning</h3>
+            <p>
+                Spring can automatically detect and register beans by scanning classpath for classes 
+                annotated with <a href="../glossary/stereotype-annotations.html" class="term-link">stereotype annotations</a>:
+            </p>
+            <ul>
+                <li><code>@Component</code> — Generic stereotype</li>
+                <li><code>@Service</code> — Business logic layer</li>
+                <li><code>@Repository</code> — Data access layer (adds exception translation)</li>
+                <li><code>@Controller</code> / <code>@RestController</code> — Web layer</li>
+            </ul>
+
+            <pre><code>@SpringBootApplication  // Includes @ComponentScan
+public class DemoApplication { ... }
+
+@Service
+public class OrderService { ... }  // Automatically detected and registered</code></pre>
+
+            <h3>3. XML Configuration (Legacy)</h3>
+            <p>
+                XML-based configuration is largely obsolete but still supported for backward compatibility. 
+                You'll encounter it in older codebases.
+            </p>
+
+            <h2>Bean Scopes</h2>
+            <p>
+                By default, Spring beans are <strong>singletons</strong> — one instance per container. 
+                Other scopes include:
+            </p>
+            <ul>
+                <li><code>singleton</code> (default) — One instance per Spring container</li>
+                <li><code>prototype</code> — New instance every time it's requested</li>
+                <li><code>request</code> — One instance per HTTP request (web only)</li>
+                <li><code>session</code> — One instance per HTTP session (web only)</li>
+                <li><code>application</code> — One instance per ServletContext (web only)</li>
+            </ul>
+
+            <pre><code>@Service
+@Scope("prototype")  // New instance on every injection
+public class ReportGenerator { ... }</code></pre>
+
+            <h2>@Configuration and Proxying</h2>
+            <p>
+                <code>@Configuration</code> classes are special. Spring creates a 
+                <a href="../glossary/cglib.html" class="term-link">CGLIB</a> proxy of the configuration 
+                class to ensure that <code>@Bean</code> methods respect bean scoping. If you call a 
+                <code>@Bean</code> method from another <code>@Bean</code> method within the same 
+                configuration class, Spring intercepts the call and returns the existing bean instance 
+                rather than creating a new one.
+            </p>
+
+            <div class="info-box warning">
+                <strong>Common Pitfall:</strong> Using <code>@Bean</code> methods in a plain 
+                <code>@Component</code> class (instead of <code>@Configuration</code>) means each call 
+                to the bean method creates a new instance, bypassing the singleton scope.
+            </div>
+
+            <h2>Bean Lifecycle</h2>
+            <p>
+                Spring manages the complete lifecycle of beans:
+            </p>
+            <ol>
+                <li>Instantiate — Create the bean object</li>
+                <li>Populate properties — Inject dependencies</li>
+                <li>Set bean name, factory, context — Call awareness interfaces if implemented</li>
+                <li>Pre-initialization — <code>BeanPostProcessor.postProcessBeforeInitialization()</code></li>
+                <li>Initialize — Call <code>@PostConstruct</code> or <code>InitializingBean.afterPropertiesSet()</code></li>
+                <li>Post-initialization — <code>BeanPostProcessor.postProcessAfterInitialization()</code></li>
+                <li>Bean is ready for use</li>
+                <li>Destroy — Call <code>@PreDestroy</code> or <code>DisposableBean.destroy()</code> on shutdown</li>
+            </ol>
+
+            <pre><code>@Service
+public class CacheService {
+    
+    private Map&lt;String, Object&gt; cache;
+    
+    @PostConstruct
+    public void init() {
+        cache = new ConcurrentHashMap&lt;&gt;();
+        // Load initial cache data
+    }
+    
+    @PreDestroy
+    public void cleanup() {
+        cache.clear();
+        // Release resources
+    }
+}</code></pre>
+
+            <h2>Profiles and Conditional Beans</h2>
+            <p>
+                Spring's <code>@Profile</code> annotation allows different bean definitions to be active 
+                in different environments (dev, test, prod). Combined with 
+                <code>@Conditional</code> annotations, this enables sophisticated configuration strategies.
+            </p>
+
+            <pre><code>@Configuration
+public class DataConfig {
+    
+    @Bean
+    @Profile("dev")
+    public DataSource devDataSource() {
+        return new EmbeddedDatabaseBuilder()
+            .setType(EmbeddedDatabaseType.H2)
+            .build();
+    }
+    
+    @Bean
+    @Profile("prod")
+    public DataSource prodDataSource() {
+        // Return production connection pool
+    }
+}</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/ioc.html">Inversion of Control (IoC)</a></li>
+                    <li><a href="../glossary/di.html">Dependency Injection (DI)</a></li>
+                    <li><a href="../glossary/application-context.html">ApplicationContext</a></li>
+                    <li><a href="../glossary/loose-coupling.html">Loose Coupling</a></li>
+                    <li><a href="../glossary/cglib.html">CGLIB</a></li>
+                    <li><a href="../glossary/stereotype-annotations.html">Stereotype Annotations</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

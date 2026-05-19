@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loose Coupling - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Loose Coupling
+            </nav>
+
+            <h1>Loose Coupling</h1>
+            <p class="glossary-meta">Category: Design Principle | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>Loose coupling</strong> means that different parts of your program don't depend 
+                heavily on each other. You can change one part without breaking the others. It's like 
+                using USB devices — you can plug in a mouse, keyboard, or phone charger to the same port. 
+                The computer doesn't need to know exactly what device it is, just that it follows the USB standard.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine a power outlet in your wall. The outlet is <strong>loosely coupled</strong> with 
+                the devices you plug in. You can plug in a lamp, a phone charger, or a laptop — the 
+                outlet doesn't care. It just provides power through a standard interface.
+            </p>
+            <p>
+                If the outlet were <strong>tightly coupled</strong>, it would be permanently wired to a 
+                specific lamp. You couldn't unplug the lamp and plug in something else without rewiring 
+                the wall.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Coupling refers to the degree of direct knowledge that one component has of another. 
+                Loose coupling is achieved by programming to interfaces rather than concrete implementations.
+            </p>
+
+            <h3>Tight Coupling (Bad)</h3>
+            <pre><code>public class OrderService {
+    // Directly depends on concrete class
+    private StripePaymentProcessor processor = new StripePaymentProcessor();
+    
+    public void process(Order order) {
+        processor.charge(order.getAmount());
+    }
+}</code></pre>
+
+            <h3>Loose Coupling (Good)</h3>
+            <pre><code>public interface PaymentProcessor {
+    void charge(BigDecimal amount);
+}
+
+public class OrderService {
+    // Depends on abstraction (interface)
+    private final PaymentProcessor processor;
+    
+    public OrderService(PaymentProcessor processor) {
+        this.processor = processor;
+    }
+    
+    public void process(Order order) {
+        processor.charge(order.getAmount());
+    }
+}</code></pre>
+
+            <h2>Benefits of Loose Coupling</h2>
+            <ul>
+                <li><strong>Testability:</strong> Easy to substitute mock implementations</li>
+                <li><strong>Maintainability:</strong> Changes in one module don't cascade</li>
+                <li><strong>Flexibility:</strong> Swap implementations without changing consumers</li>
+                <li><strong>Reusability:</strong> Components can be reused in different contexts</li>
+            </ul>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="ioc.html">Inversion of Control (IoC)</a></li>
+                    <li><a href="di.html">Dependency Injection (DI)</a></li>
+                    <li><a href="bean.html">Spring Bean</a></li>
+                    <li><a href="application-context.html">ApplicationContext</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

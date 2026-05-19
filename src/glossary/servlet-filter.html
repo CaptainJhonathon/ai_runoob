@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servlet Filter - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Servlet Filter
+            </nav>
+
+            <h1>Servlet Filter</h1>
+            <p class="glossary-meta">Category: Web Development | Difficulty: Intermediate</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                A <strong>Servlet Filter</strong> is like a security checkpoint at an airport. Every 
+                passenger (HTTP request) must pass through security before reaching their gate (your 
+                application). The filter can inspect luggage, check IDs, or even redirect passengers — 
+                all before they board.
+            </p>
+            <p>
+                In web applications, filters intercept incoming requests and outgoing responses, allowing 
+                you to perform actions like logging, authentication, compression, or modifying headers.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine a water filtration system. Water flows through multiple filters: a sediment filter 
+                removes large particles, a carbon filter removes chemicals, and a UV filter kills bacteria. 
+                Each filter processes the water and passes it to the next. Similarly, servlet filters form 
+                a chain where each filter can inspect or modify the request/response before passing it along.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                A Servlet Filter is a Java class that implements the <code>jakarta.servlet.Filter</code> 
+                interface. It intercepts requests to resources (servlets, JSPs, static content) and can:
+            </p>
+            <ul>
+                <li>Examine/modify the request before it reaches the target resource</li>
+                <li>Examine/modify the response after the target resource processes it</li>
+                <li>Block the request entirely</li>
+                <li>Redirect the request to a different resource</li>
+            </ul>
+
+            <h3>Filter Chain</h3>
+            <p>
+                Multiple filters can be chained together. Each filter calls <code>chain.doFilter()</code> 
+                to pass control to the next filter or the target resource.
+            </p>
+
+            <pre><code>@Component
+@Order(1)
+public class LoggingFilter implements Filter {
+    
+    private static final Logger logger = LoggerFactory.getLogger(LoggingFilter.class);
+    
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response,
+                         FilterChain chain) throws IOException, ServletException {
+        HttpServletRequest req = (HttpServletRequest) request;
+        logger.info("Request: {} {}", req.getMethod(), req.getRequestURI());
+        
+        long start = System.currentTimeMillis();
+        chain.doFilter(request, response);  // Pass to next filter/servlet
+        long duration = System.currentTimeMillis() - start;
+        
+        logger.info("Response: {}ms", duration);
+    }
+}</code></pre>
+
+            <h3>Spring Security Filter Chain</h3>
+            <p>
+                Spring Security is built entirely on servlet filters. The security filter chain includes:
+            </p>
+            <ul>
+                <li><code>SecurityContextPersistenceFilter</code> — Manages security context</li>
+                <li><code>UsernamePasswordAuthenticationFilter</code> — Handles form login</li>
+                <li><code>AuthorizationFilter</code> — Checks permissions</li>
+                <li><code>ExceptionTranslationFilter</code> — Handles security exceptions</li>
+            </ul>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="authentication.html">Authentication</a></li>
+                    <li><a href="authorization.html">Authorization</a></li>
+                    <li><a href="servlet-api.html">Servlet API</a></li>
+                    <li><a href="rest-api.html">REST API</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-Configuration - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Auto-Configuration
+            </nav>
+
+            <h1>Auto-Configuration</h1>
+            <p class="glossary-meta">Category: Spring Boot | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>Auto-configuration</strong> is Spring Boot's ability to automatically set up 
+                your application based on what libraries you have on your classpath. It's like having 
+                a smart home that automatically turns on the lights when you enter a room, adjusts the 
+                thermostat based on the weather, and plays your favorite music when you get home — 
+                without you configuring each device manually.
+            </p>
+            <p>
+                Add a database library to your project? Spring Boot automatically configures a connection 
+                pool. Add a web library? It sets up an embedded web server. You can always override the 
+                defaults if you need something specific.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Spring Boot auto-configuration is implemented through <code>@Conditional</code> annotations 
+                and <code>spring.factories</code> files. When your application starts, Spring Boot scans 
+                the classpath for specific classes and properties, then conditionally registers beans 
+                based on what it finds.
+            </p>
+
+            <h3>How It Works</h3>
+            <ol>
+                <li>Spring Boot scans for <code>META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports</code></li>
+                <li>Each auto-configuration class is annotated with conditions (e.g., <code>@ConditionalOnClass</code>)</li>
+                <li>If conditions are met, the configuration is applied</li>
+                <li>Your explicit configuration always overrides auto-configuration</li>
+            </ol>
+
+            <h3>Example: DataSource Auto-Configuration</h3>
+            <p>
+                When Spring Boot detects HikariCP and a JDBC driver on the classpath, it auto-configures 
+                a <code>DataSource</code> bean. You only need to provide connection properties:
+            </p>
+
+            <pre><code># application.properties — only need to configure properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/mydb
+spring.datasource.username=admin
+spring.datasource.password=secret</code></pre>
+
+            <p>Without Spring Boot, you'd need to write this configuration manually:</p>
+
+            <pre><code>@Configuration
+public class DataSourceConfig {
+    
+    @Bean
+    public DataSource dataSource() {
+        HikariConfig config = new HikariConfig();
+        config.setJdbcUrl("jdbc:postgresql://localhost:5432/mydb");
+        config.setUsername("admin");
+        config.setPassword("secret");
+        config.setMaximumPoolSize(10);
+        // ... many more settings
+        return new HikariDataSource(config);
+    }
+    
+    @Bean
+    public JdbcTemplate jdbcTemplate(DataSource dataSource) {
+        return new JdbcTemplate(dataSource);
+    }
+    
+    @Bean
+    public PlatformTransactionManager transactionManager(DataSource dataSource) {
+        return new DataSourceTransactionManager(dataSource);
+    }
+}</code></pre>
+
+            <h2>Disabling Auto-Configuration</h2>
+            <p>
+                You can exclude specific auto-configurations if they conflict with your setup:
+            </p>
+
+            <pre><code>@SpringBootApplication(exclude = {
+    DataSourceAutoConfiguration.class,
+    HibernateJpaAutoConfiguration.class
+})
+public class DemoApplication { }</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="bean.html">Spring Bean</a></li>
+                    <li><a href="application-context.html">ApplicationContext</a></li>
+                    <li><a href="ioc.html">Inversion of Control (IoC)</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

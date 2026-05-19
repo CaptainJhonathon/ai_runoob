@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORS - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / CORS
+            </nav>
+
+            <h1>CORS (Cross-Origin Resource Sharing)</h1>
+            <p class="glossary-meta">Category: Web Security | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>CORS</strong> is a security mechanism that controls which websites are allowed 
+                to make requests to your server from a web browser. By default, browsers block web pages 
+                from making requests to a different domain than the one that served the page.
+            </p>
+            <p>
+                Think of it like a building's visitor policy. If you work in Building A, you can freely 
+                access floors in Building A. But if you want to visit Building B, you need explicit 
+                permission. CORS is that permission system for web requests.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine two companies in different buildings. An employee from Company A (frontend app 
+                at <code>app.example.com</code>) wants to use the coffee machine in Company B's break 
+                room (API at <code>api.other.com</code>). By default, the security guard (browser) says 
+                "no, you're not from this building." CORS is like Company B giving Company A a guest 
+                pass that says "employees from Company A are allowed to use our coffee machine."
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                CORS is a W3C standard implemented by browsers. When a web page makes a cross-origin 
+                request (different protocol, domain, or port), the browser sends a "preflight" OPTIONS 
+                request to check if the actual request is allowed.
+            </p>
+
+            <h3>CORS Headers</h3>
+            <ul>
+                <li><code>Access-Control-Allow-Origin</code> — Which origins can access the resource</li>
+                <li><code>Access-Control-Allow-Methods</code> — Allowed HTTP methods</li>
+                <li><code>Access-Control-Allow-Headers</code> — Allowed request headers</li>
+                <li><code>Access-Control-Allow-Credentials</code> — Whether cookies are allowed</li>
+            </ul>
+
+            <h3>CORS in Spring</h3>
+            <pre><code>@Configuration
+public class CorsConfig {
+    @Bean
+    public WebMvcConfigurer corsConfigurer() {
+        return new WebMvcConfigurer() {
+            @Override
+            public void addCorsMappings(CorsRegistry registry) {
+                registry.addMapping("/api/**")
+                    .allowedOrigins("http://localhost:3000")
+                    .allowedMethods("GET", "POST", "PUT", "DELETE")
+                    .allowedHeaders("*")
+                    .allowCredentials(true);
+            }
+        };
+    }
+}</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="rest-api.html">REST API</a></li>
+                    <li><a href="http.html">HTTP</a></li>
+                    <li><a href="servlet-api.html">Servlet API</a></li>
+                    <li><a href="json.html">JSON</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

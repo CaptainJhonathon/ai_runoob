@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / JSON
+            </nav>
+
+            <h1>JSON (JavaScript Object Notation)</h1>
+            <p class="glossary-meta">Category: Data Format | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>JSON</strong> is a text format for storing and exchanging data. It's easy for 
+                humans to read and write, and easy for computers to parse. Despite its name, JSON is 
+                language-independent and used by virtually all modern programming languages.
+            </p>
+            <p>
+                Think of JSON as a universal postcard format. No matter what language someone speaks, 
+                they can read a postcard. JSON is the postcard format of the internet — simple, readable, 
+                and understood everywhere.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                JSON is built on two structures:
+            </p>
+            <ul>
+                <li><strong>Objects:</strong> Unordered collections of name/value pairs (like dictionaries)</li>
+                <li><strong>Arrays:</strong> Ordered lists of values</li>
+            </ul>
+
+            <h3>JSON Syntax</h3>
+            <pre><code>{
+  "name": "John Doe",
+  "age": 30,
+  "isActive": true,
+  "address": {
+    "street": "123 Main St",
+    "city": "New York"
+  },
+  "hobbies": ["reading", "coding", "gaming"],
+  "balance": null
+}</code></pre>
+
+            <h3>JSON in Spring</h3>
+            <p>
+                Spring Boot uses Jackson (the default JSON library) to automatically convert Java objects 
+                to JSON and vice versa:
+            </p>
+
+            <pre><code>@RestController
+public class UserController {
+    
+    @GetMapping("/users/{id}")
+    public User getUser(@PathVariable Long id) {
+        User user = userService.findById(id);
+        // Spring automatically converts User object to JSON
+        return user;
+    }
+    
+    @PostMapping("/users")
+    public User createUser(@RequestBody UserRequest request) {
+        // Spring automatically converts JSON request body to UserRequest object
+        return userService.create(request);
+    }
+}</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="rest-api.html">REST API</a></li>
+                    <li><a href="http.html">HTTP</a></li>
+                    <li><a href="servlet-api.html">Servlet API</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

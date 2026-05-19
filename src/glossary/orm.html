@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object-Relational Mapping (ORM) - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Object-Relational Mapping
+            </nav>
+
+            <h1>Object-Relational Mapping (ORM)</h1>
+            <p class="glossary-meta">Category: Data Access | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>ORM</strong> is a technique that lets you work with database data as if it were 
+                regular Java objects, without writing SQL queries. It's a bridge between the world of 
+                objects (Java) and the world of tables (databases).
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you have a filing cabinet (database) with customer records stored as paper forms 
+                (rows). ORM is like having a digital assistant who reads those paper forms and creates 
+                digital contact cards (Java objects) for you. When you update a contact card, the assistant 
+                automatically updates the paper form in the cabinet. You never have to handle the paper 
+                directly.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                ORM is a programming technique for converting data between incompatible type systems 
+                (object-oriented programming languages and relational databases). It creates a "virtual 
+                object database" that can be used from within the programming language.
+            </p>
+
+            <h3>How ORM Works</h3>
+            <ol>
+                <li>You define Java classes with annotations that map to database tables</li>
+                <li>The ORM framework generates SQL queries automatically</li>
+                <li>Query results are converted into Java objects</li>
+                <li>Object changes are tracked and synchronized with the database</li>
+            </ol>
+
+            <h3>Java ORM Frameworks</h3>
+            <ul>
+                <li><a href="hibernate.html">Hibernate</a> — The most popular JPA implementation</li>
+                <li><strong>EclipseLink</strong> — Reference JPA implementation</li>
+                <li><strong>OpenJPA</strong> — Apache's JPA implementation</li>
+            </ul>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="jpa.html">JPA (Java Persistence API)</a></li>
+                    <li><a href="hibernate.html">Hibernate</a></li>
+                    <li><a href="dao.html">Data Access Object (DAO)</a></li>
+                    <li><a href="transaction.html">Database Transaction</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JPA (Java Persistence API) - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / JPA
+            </nav>
+
+            <h1>JPA (Java Persistence API)</h1>
+            <p class="glossary-meta">Category: Data Access | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>JPA</strong> is a set of rules and conventions that lets Java objects "talk" to 
+                databases. Instead of writing raw SQL queries like <code>SELECT * FROM users</code>, you 
+                work with Java objects, and JPA automatically translates between your objects and database 
+                tables.
+            </p>
+            <p>
+                Think of JPA as a translator between Java and SQL. You speak Java (objects, classes), 
+                the database speaks SQL (tables, rows), and JPA translates back and forth.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're an English speaker visiting Japan. You don't speak Japanese, and the 
+                shopkeeper doesn't speak English. A translator (JPA) helps you communicate. You say 
+                "I want to buy this" in English, the translator converts it to Japanese, the shopkeeper 
+                responds, and the translator converts it back to English. Similarly, you manipulate Java 
+                objects, and JPA translates those operations into SQL queries.
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                JPA is a <a href="../glossary/specification.html">Java specification</a> (JSR-338) for 
+                accessing, persisting, and managing data between Java objects and a relational database. 
+                It is part of the <a href="../glossary/jakarta-ee.html">Jakarta EE</a> specification.
+            </p>
+            <p>
+                Important: JPA is only a <strong>specification</strong> (a set of interfaces and rules). 
+                You need an <strong>implementation</strong> to actually use it. The most popular JPA 
+                implementation is <a href="hibernate.html">Hibernate</a>.
+            </p>
+
+            <h3>Core JPA Concepts</h3>
+            <ul>
+                <li><strong>Entity:</strong> A Java class mapped to a database table</li>
+                <li><strong>EntityManager:</strong> The primary interface for CRUD operations</li>
+                <li><strong>Persistence Context:</strong> A cache of managed entity instances</li>
+                <li><strong>JPQL:</strong> Java Persistence Query Language — SQL-like but operates on entities</li>
+            </ul>
+
+            <h3>Basic Entity Example</h3>
+            <pre><code>@Entity
+@Table(name = "products")
+public class Product {
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @Column(nullable = false)
+    private String name;
+    
+    private BigDecimal price;
+    
+    // Getters, setters...
+}</code></pre>
+
+            <h2>JPA vs JDBC vs Hibernate</h2>
+            <ul>
+                <li><strong>JDBC:</strong> Low-level API for executing SQL directly. You write all SQL by hand.</li>
+                <li><strong>JPA:</strong> High-level specification for ORM. You work with objects, not SQL.</li>
+                <li><strong>Hibernate:</strong> An implementation of JPA. It's what actually does the work under the hood.</li>
+            </ul>
+            <p>
+                When you use Spring Data JPA, you're using JPA (the API) with Hibernate (the implementation) 
+                through Spring's convenient abstractions.
+            </p>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="hibernate.html">Hibernate</a></li>
+                    <li><a href="orm.html">Object-Relational Mapping (ORM)</a></li>
+                    <li><a href="dao.html">Data Access Object (DAO)</a></li>
+                    <li><a href="transaction.html">Database Transaction</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

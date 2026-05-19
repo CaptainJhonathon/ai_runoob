@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Data JPA - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="spring-core.html" class="nav-link">Spring Core</a>
+            <a href="spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="spring-data.html" class="nav-link active">Spring Data</a>
+            <a href="spring-security.html" class="nav-link">Spring Security</a>
+            <a href="spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Spring Data JPA
+            </nav>
+
+            <h1>Spring Data JPA: Simplified Data Access</h1>
+            <p class="glossary-meta">Difficulty: Intermediate | Estimated reading time: 20 minutes</p>
+
+            <h2>What is Spring Data JPA?</h2>
+            <p>
+                <strong>Spring Data JPA</strong> is part of the larger Spring Data family that aims to 
+                reduce the amount of boilerplate code required to implement 
+                <a href="../glossary/dao.html" class="term-link">data access layers</a> (DAO/DAL). 
+                It provides a repository abstraction over 
+                <a href="../glossary/jpa.html" class="term-link">JPA</a> (Java Persistence API), 
+                automatically generating query implementations from method names.
+            </p>
+            <p>
+                Instead of writing repetitive CRUD operations and query logic, you define an interface 
+                extending <code>JpaRepository</code>, and Spring Data generates the implementation at runtime.
+            </p>
+
+            <h2>Core Concepts</h2>
+
+            <h3>Entity Mapping</h3>
+            <p>
+                JPA entities are plain Java classes annotated to map to database tables:
+            </p>
+
+            <pre><code>@Entity
+@Table(name = "users")
+public class User {
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @Column(nullable = false, unique = true)
+    private String email;
+    
+    @Column(nullable = false)
+    private String username;
+    
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
+    
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List&lt;Order&gt; orders = new ArrayList&lt;&gt;();
+    
+    // Getters, setters, constructors...
+}</code></pre>
+
+            <div class="info-box">
+                <strong>JPA Annotation Reference:</strong>
+                <ul>
+                    <li><code>@Entity</code> — Marks the class as a JPA entity</li>
+                    <li><code>@Table</code> — Specifies the database table name</li>
+                    <li><code>@Id</code> — Marks the primary key field</li>
+                    <li><code>@GeneratedValue</code> — Configures auto-generation strategy</li>
+                    <li><code>@Column</code> — Customizes column mapping</li>
+                    <li><code>@OneToMany</code>, <code>@ManyToOne</code>, <code>@OneToOne</code> — Relationships</li>
+                </ul>
+            </div>
+
+            <h3>Repository Interface</h3>
+            <p>
+                Define your repository by extending <code>JpaRepository&lt;T, ID&gt;</code>. This interface 
+                already includes methods for common operations:
+            </p>
+
+            <pre><code>public interface UserRepository extends JpaRepository&lt;User, Long&gt; {
+    
+    // Query methods - Spring Data generates implementation automatically
+    Optional&lt;User&gt; findByEmail(String email);
+    
+    List&lt;User&gt; findByUsernameContainingIgnoreCase(String username);
+    
+    List&lt;User&gt; findByCreatedAtAfter(LocalDateTime date);
+    
+    boolean existsByEmail(String email);
+    
+    long countByUsernameStartingWith(String prefix);
+    
+    // Custom JPQL query
+    @Query("SELECT u FROM User u WHERE u.email LIKE %:domain")
+    List&lt;User&gt; findByEmailDomain(@Param("domain") String domain);
+    
+    // Native SQL query
+    @Query(value = "SELECT * FROM users WHERE created_at > :date", nativeQuery = true)
+    List&lt;User&gt; findRecentUsers(@Param("date") LocalDateTime date);
+}</code></pre>
+
+            <h2>Query Method Naming Convention</h2>
+            <p>
+                Spring Data parses method names to generate queries. The pattern is:
+            </p>
+            <p><code>findBy | readBy | queryBy | countBy | existsBy + [Property] + [Operation] + [And|Or] + ...</code></p>
+
+            <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                <tr style="background: #f1f3f4;">
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid #dfe6e9;">Keyword</th>
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid #dfe6e9;">Example</th>
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid #dfe6e9;">Generates</th>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>And</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>findByUsernameAndEmail</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">… where u.username = ?1 and u.email = ?2</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>Or</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>findByUsernameOrEmail</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">… where u.username = ?1 or u.email = ?2</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>Like</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>findByUsernameLike</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">… where u.username like ?1</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>StartingWith</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>findByUsernameStartingWith</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">… where u.username like ?1%</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>GreaterThan</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>findByAgeGreaterThan</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">… where u.age > ?1</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>OrderBy</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;"><code>findByOrderByUsernameAsc</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid #dfe6e9;">… order by u.username asc</td>
+                </tr>
+            </table>
+
+            <h2>Pagination and Sorting</h2>
+            <p>
+                Spring Data provides built-in support for pagination:
+            </p>
+
+            <pre><code>public interface ProductRepository extends JpaRepository&lt;Product, Long&gt; {
+    
+    Page&lt;Product&gt; findByCategory(String category, Pageable pageable);
+    
+    List&lt;Product&gt; findByPriceGreaterThan(BigDecimal price, Sort sort);
+}
+
+// Usage in service
+@Service
+public class ProductService {
+    
+    @Autowired
+    private ProductRepository productRepository;
+    
+    public Page&lt;Product&gt; getProducts(int page, int size, String sortBy) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy).descending());
+        return productRepository.findByCategory("ELECTRONICS", pageable);
+    }
+}</code></pre>
+
+            <h2>Transactions</h2>
+            <p>
+                Spring's <code>@Transactional</code> annotation ensures atomicity. When applied to a 
+                service method, all database operations within that method are committed together or 
+                rolled back on any exception.
+            </p>
+
+            <pre><code>@Service
+public class OrderService {
+    
+    @Autowired
+    private OrderRepository orderRepository;
+    
+    @Autowired
+    private InventoryService inventoryService;
+    
+    @Transactional
+    public Order createOrder(OrderRequest request) {
+        // Deduct inventory
+        inventoryService.deduct(request.getProductId(), request.getQuantity());
+        
+        // Save order
+        Order order = new Order(request);
+        return orderRepository.save(order);
+        
+        // Both operations succeed or both fail
+    }
+    
+    @Transactional(readOnly = true)
+    public List&lt;Order&gt; findUserOrders(Long userId) {
+        return orderRepository.findByUserId(userId);
+    }
+}</code></pre>
+
+            <div class="info-box tip">
+                <strong>Performance Tip:</strong> Mark read-only queries with 
+                <code>@Transactional(readOnly = true)</code>. This allows Hibernate to optimize by 
+                skipping dirty checking and snapshot maintenance, improving performance.
+            </div>
+
+            <h2>Lazy vs Eager Loading</h2>
+            <p>
+                JPA associations can be loaded <strong>eagerly</strong> (immediately with the parent) 
+                or <strong>lazily</strong> (on demand). The default for <code>@OneToMany</code> is lazy, 
+                which is usually preferred for performance.
+            </p>
+
+            <div class="info-box warning">
+                <strong>Common Pitfall:</strong> Accessing a lazy-loaded association outside a 
+                transaction triggers a <code>LazyInitializationException</code>. Use 
+                <code>JOIN FETCH</code> in your query or fetch the data within the transaction boundary.
+            </div>
+
+            <pre><code>// Solution: Use JOIN FETCH to load associations in one query
+@Query("SELECT u FROM User u LEFT JOIN FETCH u.orders WHERE u.id = :id")
+Optional&lt;User&gt; findByIdWithOrders(@Param("id") Long id);</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/jpa.html">JPA (Java Persistence API)</a></li>
+                    <li><a href="../glossary/hibernate.html">Hibernate</a></li>
+                    <li><a href="../glossary/dao.html">Data Access Object (DAO)</a></li>
+                    <li><a href="../glossary/orm.html">Object-Relational Mapping (ORM)</a></li>
+                    <li><a href="../glossary/transaction.html">Database Transaction</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

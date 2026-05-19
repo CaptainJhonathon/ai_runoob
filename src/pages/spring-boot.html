@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Boot - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="spring-core.html" class="nav-link">Spring Core</a>
+            <a href="spring-boot.html" class="nav-link active">Spring Boot</a>
+            <a href="spring-data.html" class="nav-link">Spring Data</a>
+            <a href="spring-security.html" class="nav-link">Spring Security</a>
+            <a href="spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="tutorial-content">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Spring Boot
+            </nav>
+
+            <h1>Spring Boot: Rapid Application Development</h1>
+            <p class="glossary-meta">Difficulty: Intermediate | Estimated reading time: 20 minutes</p>
+
+            <h2>What is Spring Boot?</h2>
+            <p>
+                <strong>Spring Boot</strong> is an opinionated extension of the Spring Framework that 
+                simplifies the setup and development of Spring applications. It provides 
+                <a href="../glossary/auto-configuration.html" class="term-link">auto-configuration</a>, 
+                embedded servers, and production-ready features out of the box, allowing developers to 
+                create standalone, production-grade applications with minimal configuration.
+            </p>
+            <p>
+                The key philosophy of Spring Boot is <strong>convention over configuration</strong>. 
+                Instead of requiring extensive XML or Java configuration, Boot makes sensible assumptions 
+                based on the classpath and provides defaults that work for most applications.
+            </p>
+
+            <h2>Key Features</h2>
+            <ul>
+                <li>
+                    <strong>Standalone Applications:</strong> Package your application as an executable 
+                    JAR with an embedded Tomcat, Jetty, or Undertow server — no need to deploy WAR files 
+                    to an external server.
+                </li>
+                <li>
+                    <strong>Auto-Configuration:</strong> Spring Boot automatically configures Spring 
+                    applications based on jar dependencies. Add <code>spring-boot-starter-data-jpa</code>, 
+                    and Boot configures a <code>DataSource</code>, <code>EntityManagerFactory</code>, and 
+                    <code>TransactionManager</code> automatically.
+                </li>
+                <li>
+                    <strong>Spring Boot Starters:</strong> Curated dependency descriptors that simplify 
+                    Maven/Gradle configuration. Instead of managing dozens of individual dependencies, 
+                    include a single starter.
+                </li>
+                <li>
+                    <strong>Production-Ready Features:</strong> Built-in health checks, metrics, 
+                    externalized configuration, and management endpoints via Spring Boot Actuator.
+                </li>
+            </ul>
+
+            <h2>Creating a Spring Boot Application</h2>
+
+            <h3>Via Spring Initializr (Recommended)</h3>
+            <p>
+                Visit <a href="https://start.spring.io" target="_blank">start.spring.io</a> and select:
+            </p>
+            <ul>
+                <li>Project: Maven or Gradle</li>
+                <li>Language: Java, Kotlin, or Groovy</li>
+                <li>Spring Boot: Latest stable version (3.x)</li>
+                <li>Dependencies: Spring Web, Spring Data JPA, H2 Database, etc.</li>
+            </ul>
+
+            <h3>Project Structure</h3>
+            <pre><code>my-application/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/example/demo/
+│   │   │       ├── DemoApplication.java    # Main entry point
+│   │   │       ├── controller/             # REST controllers
+│   │   │       ├── service/                # Business logic
+│   │   │       ├── repository/             # Data access
+│   │   │       └── model/                  # Entity classes
+│   │   └── resources/
+│   │       ├── application.properties      # Configuration
+│   │       ├── application-dev.properties  # Dev profile config
+│   │       └── static/                     # Static web assets
+│   └── test/                               # Unit & integration tests
+├── pom.xml (or build.gradle)
+└── README.md</code></pre>
+
+            <h2>The @SpringBootApplication Annotation</h2>
+            <p>
+                This single annotation is a composite of three annotations:
+            </p>
+            <ul>
+                <li><code>@Configuration</code> — Marks the class as a source of bean definitions</li>
+                <li><code>@EnableAutoConfiguration</code> — Enables Spring Boot's auto-configuration mechanism</li>
+                <li><code>@ComponentScan</code> — Scans the current package and sub-packages for Spring components</li>
+            </ul>
+
+            <pre><code>@SpringBootApplication
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}</code></pre>
+
+            <div class="info-box warning">
+                <strong>Important:</strong> Place your main application class in the root package 
+                (e.g., <code>com.example.demo</code>). <code>@ComponentScan</code> scans from the package 
+                of this class downward. If you place it in a sub-package, components in parent or sibling 
+                packages won't be detected.
+            </div>
+
+            <h2>Configuration Properties</h2>
+            <p>
+                Spring Boot externalizes configuration through <code>application.properties</code> or 
+                <code>application.yml</code>. These files support 
+                <a href="../glossary/profile.html" class="term-link">profiles</a> for environment-specific 
+                settings.
+            </p>
+
+            <pre><code># application.properties
+server.port=8080
+spring.datasource.url=jdbc:postgresql://localhost:5432/mydb
+spring.datasource.username=admin
+spring.datasource.password=secret
+spring.jpa.hibernate.ddl-auto=validate
+
+# Logging
+logging.level.org.springframework.web=DEBUG
+logging.level.com.example=INFO</code></pre>
+
+            <h3>Type-Safe Configuration with @ConfigurationProperties</h3>
+            <p>
+                For complex configurations, bind properties directly to POJOs:
+            </p>
+
+            <pre><code>@ConfigurationProperties(prefix = "app.mail")
+public class MailProperties {
+    private String host;
+    private int port = 587;
+    private String username;
+    private String password;
+    private boolean tls = true;
+    
+    // Getters and setters...
+}
+
+// Enable configuration properties
+@Configuration
+@EnableConfigurationProperties(MailProperties.class)
+public class AppConfig { }</code></pre>
+
+            <h2>Spring Boot Starters</h2>
+            <p>
+                Starters are convenient dependency descriptors. Here are the most commonly used ones:
+            </p>
+            <ul>
+                <li><code>spring-boot-starter-web</code> — Web applications with REST support</li>
+                <li><code>spring-boot-starter-data-jpa</code> — Spring Data JPA with Hibernate</li>
+                <li><code>spring-boot-starter-security</code> — Authentication and authorization</li>
+                <li><code>spring-boot-starter-test</code> — Testing utilities (JUnit, Mockito, AssertJ)</li>
+                <li><code>spring-boot-starter-actuator</code> — Production monitoring and management</li>
+                <li><code>spring-boot-starter-validation</code> — Bean Validation with Hibernate Validator</li>
+            </ul>
+
+            <h2>Spring Boot Actuator</h2>
+            <p>
+                Actuator provides production-ready features to monitor and manage your application:
+            </p>
+
+            <pre><code>// Add to pom.xml
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-actuator&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre>
+
+            <p>Common endpoints (enabled in <code>application.properties</code>):</p>
+            <ul>
+                <li><code>/actuator/health</code> — Application health status</li>
+                <li><code>/actuator/info</code> — Application information</li>
+                <li><code>/actuator/metrics</code> — JVM, CPU, memory, and custom metrics</li>
+                <li><code>/actuator/loggers</code> — View and modify log levels at runtime</li>
+            </ul>
+
+            <h2>Testing with Spring Boot</h2>
+            <p>
+                Spring Boot provides excellent testing support through <code>@SpringBootTest</code> 
+                and slice tests:
+            </p>
+
+            <pre><code>@SpringBootTest
+class OrderServiceIntegrationTest {
+    
+    @Autowired
+    private OrderService orderService;
+    
+    @Test
+    void shouldCreateOrder() {
+        Order order = orderService.createOrder(new OrderRequest(...));
+        assertThat(order.getId()).isNotNull();
+    }
+}
+
+// Slice test - only loads web layer
+@WebMvcTest(OrderController.class)
+class OrderControllerTest {
+    
+    @Autowired
+    private MockMvc mockMvc;
+    
+    @MockBean
+    private OrderService orderService;
+    
+    @Test
+    void shouldReturnOrder() throws Exception {
+        when(orderService.findById(1L)).thenReturn(new Order(...));
+        
+        mockMvc.perform(get("/orders/1"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.id").value(1));
+    }
+}</code></pre>
+
+            <div class="info-box tip">
+                <strong>Performance Tip:</strong> Use slice tests (<code>@WebMvcTest</code>, 
+                <code>@DataJpaTest</code>, <code>@JsonTest</code>) instead of <code>@SpringBootTest</code> 
+                when possible. They load only the relevant Spring context, significantly reducing test 
+                startup time.
+            </div>
+
+            <div class="related-terms">
+                <h3>Related Concepts</h3>
+                <ul>
+                    <li><a href="../glossary/auto-configuration.html">Auto-Configuration</a></li>
+                    <li><a href="../glossary/profile.html">Spring Profiles</a></li>
+                    <li><a href="../glossary/maven.html">Maven</a></li>
+                    <li><a href="../glossary/gradle.html">Gradle</a></li>
+                    <li><a href="../glossary/rest-api.html">REST API</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

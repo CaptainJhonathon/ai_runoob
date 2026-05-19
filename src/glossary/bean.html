@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Bean - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Spring Bean
+            </nav>
+
+            <h1>Spring Bean</h1>
+            <p class="glossary-meta">Category: Spring Core | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                A <strong>Spring Bean</strong> is simply a Java object that is created and managed by 
+                Spring. Instead of you creating objects with <code>new MyClass()</code>, Spring creates 
+                them for you and keeps track of them.
+            </p>
+            <p>
+                Think of it like a coffee shop. The shop (Spring) has a menu of drinks (bean definitions). 
+                When a customer orders, the barista (Spring container) makes the drink (creates the bean) 
+                according to the recipe (configuration). The shop can also customize drinks — add extra 
+                shots, change milk type (dependency injection).
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                In Spring, a <strong>bean</strong> is an object that is instantiated, assembled, and 
+                otherwise managed by a Spring IoC container. Beans are created from configuration metadata 
+                supplied to the container, which can be XML, Java annotations, or Java code.
+            </p>
+
+            <h3>Ways to Define a Bean</h3>
+
+            <h3>1. Component Scanning (Most Common)</h3>
+            <pre><code>@Service
+public class OrderService {
+    // Automatically detected and registered as a bean
+}
+
+@Repository
+public class OrderRepository {
+    // Automatically detected and registered as a bean
+}</code></pre>
+
+            <h3>2. @Bean Method in @Configuration Class</h3>
+            <pre><code>@Configuration
+public class AppConfig {
+    
+    @Bean
+    public DataSource dataSource() {
+        return new HikariDataSource();
+    }
+    
+    @Bean
+    public JdbcTemplate jdbcTemplate(DataSource dataSource) {
+        return new JdbcTemplate(dataSource);
+    }
+}</code></pre>
+
+            <h3>3. XML Configuration (Legacy)</h3>
+            <pre><code>&lt;bean id="orderService" class="com.example.OrderService"&gt;
+    &lt;property name="repository" ref="orderRepository" /&gt;
+&lt;/bean&gt;</code></pre>
+
+            <h2>Bean Scopes</h2>
+            <p>
+                By default, Spring creates only one instance of each bean (singleton). You can change this:
+            </p>
+            <ul>
+                <li><code>singleton</code> — One instance per Spring container (default)</li>
+                <li><code>prototype</code> — New instance every time it's requested</li>
+                <li><code>request</code> — One instance per HTTP request</li>
+                <li><code>session</code> — One instance per HTTP session</li>
+            </ul>
+
+            <pre><code>@Service
+@Scope("prototype")
+public class ReportGenerator {
+    // New instance created for each injection
+}</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="ioc.html">Inversion of Control (IoC)</a></li>
+                    <li><a href="di.html">Dependency Injection (DI)</a></li>
+                    <li><a href="application-context.html">ApplicationContext</a></li>
+                    <li><a href="loose-coupling.html">Loose Coupling</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

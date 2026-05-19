@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hibernate - Glossary - ai-runoob</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">ai-runoob</h1>
+            <p class="site-subtitle">Professional tutorials with beginner-friendly explanations</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="../pages/spring-overview.html" class="nav-link">Spring Overview</a>
+            <a href="../pages/spring-core.html" class="nav-link">Spring Core</a>
+            <a href="../pages/spring-boot.html" class="nav-link">Spring Boot</a>
+            <a href="../pages/spring-data.html" class="nav-link">Spring Data</a>
+            <a href="../pages/spring-security.html" class="nav-link">Spring Security</a>
+            <a href="../pages/spring-web.html" class="nav-link">Spring Web/MVC</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="glossary-term">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> / Glossary / Hibernate
+            </nav>
+
+            <h1>Hibernate</h1>
+            <p class="glossary-meta">Category: Data Access | Difficulty: Beginner</p>
+
+            <h2>Simple Explanation</h2>
+            <p>
+                <strong>Hibernate</strong> is a tool that lets Java developers work with databases using 
+                Java objects instead of writing SQL queries. It's like having a smart assistant that 
+                translates your Java instructions into database commands automatically.
+            </p>
+            <p>
+                When you save a Java object, Hibernate figures out what SQL <code>INSERT</code> statement 
+                to run. When you want to retrieve data, Hibernate runs the appropriate <code>SELECT</code> 
+                and converts the results back into Java objects for you.
+            </p>
+
+            <h2>Analogy</h2>
+            <p>
+                Imagine you're an English-speaking manager working with a Japanese warehouse. You don't 
+                speak Japanese, and the warehouse staff doesn't speak English. Hibernate is like a 
+                bilingual assistant who translates your instructions ("Ship 100 units of product X") into 
+                Japanese for the warehouse, and translates their responses back to English for you. You 
+                never need to learn Japanese (SQL) — you just work in English (Java).
+            </p>
+
+            <h2>Technical Explanation</h2>
+            <p>
+                Hibernate is an <a href="orm.html">Object-Relational Mapping (ORM)</a> framework for Java. 
+                It implements the <a href="jpa.html">JPA</a> specification while also providing its own 
+                native API with additional features.
+            </p>
+
+            <h3>What Hibernate Does</h3>
+            <ul>
+                <li><strong>Object-Relational Mapping:</strong> Maps Java classes to database tables</li>
+                <li><strong>SQL Generation:</strong> Automatically generates SQL for CRUD operations</li>
+                <li><strong>Connection Management:</strong> Handles database connections via connection pools</li>
+                <li><strong>Transaction Management:</strong> Integrates with Spring's transaction abstraction</li>
+                <li><strong>Caching:</strong> First-level (session) and second-level cache for performance</li>
+                <li><strong>Lazy Loading:</strong> Loads related data only when accessed</li>
+            </ul>
+
+            <h3>Hibernate vs JPA</h3>
+            <p>
+                <strong>JPA</strong> is the specification (the "what") — it defines interfaces and rules. 
+                <strong>Hibernate</strong> is the implementation (the "how") — it provides the actual code 
+                that makes JPA work. When you use Spring Data JPA, you're using Hibernate under the hood 
+                (by default in Spring Boot).
+            </p>
+
+            <h3>Basic Hibernate Usage</h3>
+            <pre><code>// Entity class
+@Entity
+@Table(name = "employees")
+public class Employee {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @Column(name = "full_name")
+    private String name;
+    
+    private BigDecimal salary;
+    
+    // Getters, setters...
+}
+
+// Using Hibernate directly (rare in Spring)
+Session session = sessionFactory.openSession();
+Transaction tx = session.beginTransaction();
+
+Employee emp = new Employee();
+emp.setName("Alice");
+emp.setSalary(new BigDecimal("75000"));
+
+session.save(emp);
+tx.commit();
+session.close();</code></pre>
+
+            <div class="related-terms">
+                <h3>Related Terms</h3>
+                <ul>
+                    <li><a href="jpa.html">JPA (Java Persistence API)</a></li>
+                    <li><a href="orm.html">Object-Relational Mapping (ORM)</a></li>
+                    <li><a href="dao.html">Data Access Object (DAO)</a></li>
+                    <li><a href="transaction.html">Database Transaction</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>ai-runoob — AI-powered tutorials for all skill levels</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
